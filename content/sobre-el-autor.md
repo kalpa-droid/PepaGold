@@ -2,9 +2,10 @@
 title = "Sobre José Ramiro Burgos"
 description = "Autor y fundador de Editorial Kalpagráfica. Libros infantiles y juveniles con entrega digital inmediata."
 template = "page.html"
+slug = "sobre-el-autor"
+weight = 1
 [extra]
 universe = "dual"
-weight = 1
 +++
 
 # Sobre José Ramiro Burgos

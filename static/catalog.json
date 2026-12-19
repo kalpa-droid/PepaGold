@@ -7,6 +7,7 @@
       "audio_tracks_count": 10,
       "author": "José Ramiro Burgos",
       "book_id": "el-regalo-de-la-vida",
+      "cover_image": "/img/el-regalo-de-la-vida/cover.svg",
       "json_ld": [
         {
           "@context": "https://schema.org",
@@ -141,6 +142,7 @@
       "audio_tracks_count": 0,
       "author": "José Ramiro Burgos",
       "book_id": "novela-modelo",
+      "cover_image": "/img/novela-modelo/cover.svg",
       "json_ld": [
         {
           "@context": "https://schema.org",

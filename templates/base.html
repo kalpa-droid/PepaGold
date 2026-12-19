@@ -24,7 +24,7 @@
     {% include "partials/head_seo_jsonld.html" %}
     <link rel="stylesheet" href="/main.css">
   </head>
-  <body data-universe="{{ _universe | trim }}" data-pg-utm-keys="{{ utm_keys }}">
+  <body data-universe="{{ _universe | trim }}" data-pg-utm-keys="{{ utm_keys }}" {% if config.extra.enable_sticky_cta %}class="sticky-active"{% endif %}>
     {% include "partials/meta_tracking.html" %}
 
     <header>

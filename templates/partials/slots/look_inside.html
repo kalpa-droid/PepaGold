@@ -1,28 +1,43 @@
 <section class="slot-look-inside">
   <div class="container">
     <h2>Mirá y escuchá por dentro antes de decidir</h2>
-    <div class="galeria">
+
+    <!-- Hojas A4 sobre mesa de lectura -->
+    <div class="a4-galeria">
       {% for img in page.extra.inside_preview_images %}
-        <img src="{{ img }}"
-             alt="Vista interior de {{ page.title }} — lámina A4 para imprimir"
-             loading="lazy">
+        <figure class="a4-hoja">
+          <img src="{{ img }}"
+               alt="Vista interior de {{ page.title }} — lámina A4 para imprimir"
+               loading="lazy">
+        </figure>
       {% endfor %}
     </div>
+
+    <!-- Estación de Audiolibro -->
     {% if page.extra.sample_audio_file is defined and page.extra.sample_audio_file %}
-      <div class="audio-muestra">
-        <audio controls preload="none" src="{{ page.extra.sample_audio_file }}">
+      <div class="estacion-audio">
+        <div class="estacion-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          Audiolibro con código QR
+        </div>
+        <p class="estacion-pista">10 pistas de muestra para escuchar antes de comprar</p>
+        <audio controls preload="none" src="{{ page.extra.sample_audio_file }}" class="audio-full">
           Tu navegador no soporta audio HTML5.
         </audio>
       </div>
     {% endif %}
+
+    <!-- Lector Web Capítulo 1 (Juvenil) -->
     {% if page.extra.universe == "juvenil" and page.content | length > 0 %}
       <div class="chapter-reader">
-        {% if page.extra.sample_chapter_title is defined %}
-          <h2>{{ page.extra.sample_chapter_title }}</h2>
-        {% endif %}
-        {% if page.extra.reading_time_minutes is defined %}
-          <p class="reading-time">{{ page.extra.reading_time_minutes }} min de lectura estimada</p>
-        {% endif %}
+        <div class="chapter-header">
+          {% if page.extra.sample_chapter_title is defined %}
+            <h2>{{ page.extra.sample_chapter_title }}</h2>
+          {% endif %}
+          {% if page.extra.reading_time_minutes is defined %}
+            <p class="reading-time">{{ page.extra.reading_time_minutes }} min de lectura estimada</p>
+          {% endif %}
+        </div>
         <div class="chapter-body">{{ page.content | safe }}</div>
         <div class="chapter-cta">
           <p>¿Te atrapó el primer capítulo? Seguí leyendo la novela completa hoy mismo</p>
@@ -30,19 +45,19 @@
              data-pg-checkout
              data-pg-currency="ARS"
              data-pg-value="{{ page.extra.price_ars }}"
-             class="btn btn-primary">
+             class="btn btn-primary btn-block">
             {{ ui.buttons.cta_ars }} — ${{ libro.price_ars_formatted }} ARS
           </a>
           <a href="{{ page.extra.cta_hotmart_url }}"
              data-pg-checkout
              data-pg-currency="USD"
              data-pg-value="{{ libro.price_usd_formatted }}"
-             class="btn btn-outline">
+             class="btn btn-outline btn-block">
             {{ ui.buttons.cta_usd }} — ${{ libro.price_usd_formatted }} USD
           </a>
           <a href="{{ page.extra.sample_download_url }}"
              data-pg-lead
-             class="btn btn-outline">
+             class="btn btn-outline btn-block">
             {{ ui.buttons.free_sample }}
           </a>
         </div>

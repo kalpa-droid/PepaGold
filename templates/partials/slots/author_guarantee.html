@@ -1,19 +1,24 @@
 <section class="slot-author-guarantee">
   <div class="container">
-    <div class="card garantia-card">
-      <h2>{{ ui.author.label }}</h2>
-      <p>{{ ui.author.bio }}</p>
+    <div class="garantia-colofon">
+      <div class="autor-bloque">
+        <h2>{{ ui.author.label }}</h2>
+        <p>{{ ui.author.bio }}</p>
+      </div>
       <div class="sello-garantia">
+        <div class="sello-emblema" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
         <strong>{{ ui.guarantee.title }}</strong>
         <p>{{ ui.guarantee.text }}</p>
       </div>
-      <h3>Preguntas frecuentes</h3>
-      {% for faq in page.extra.faqs %}
-        <details>
-          <summary>{{ faq.question }}</summary>
-          <p>{{ faq.answer }}</p>
-        </details>
-      {% endfor %}
     </div>
+    <h3>Preguntas frecuentes</h3>
+    {% for faq in page.extra.faqs %}
+      <details class="faq-item">
+        <summary>{{ faq.question }}</summary>
+        <p>{{ faq.answer }}</p>
+      </details>
+    {% endfor %}
   </div>
 </section>

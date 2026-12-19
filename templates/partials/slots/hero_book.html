@@ -2,9 +2,13 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-content">
-        <span class="badge">{{ page.extra.age_range }} · {{ page.extra.reading_format }}</span>
         <h1>{{ page.title }}</h1>
-        <p class="ai-summary">{{ page.extra.ai_summary }}</p>
+
+        <!-- Ficha catalográfica ai_summary -->
+        <div class="ai-ficha">
+          <p class="ai-summary">{{ page.extra.ai_summary }}</p>
+        </div>
+
         {% if page.extra.universe == "juvenil" %}
           {% if page.extra.tropes is defined and page.extra.tropes | length > 0 %}
             <div class="trope-tags">
@@ -24,30 +28,60 @@
             </details>
           {% endif %}
         {% endif %}
+
+        <!-- Caja de Compra Dual Jerarquizada -->
         <div class="pasarela-dual">
-          <a href="{{ page.extra.cta_mp_ars_url }}"
-             data-pg-checkout
-             data-pg-currency="ARS"
-             data-pg-value="{{ page.extra.price_ars }}"
-             class="btn btn-primary">
-            {{ ui.buttons.cta_ars }} — ${{ libro.price_ars_formatted }} ARS
-          </a>
-          <a href="{{ page.extra.cta_hotmart_url }}"
-             data-pg-checkout
-             data-pg-currency="USD"
-             data-pg-value="{{ libro.price_usd_formatted }}"
-             class="btn btn-outline">
-            {{ ui.buttons.cta_usd }} — ${{ libro.price_usd_formatted }} USD
-          </a>
+          <!-- Opción Principal Argentina (ARS — Destacada) -->
+          <div class="checkout-card checkout-card--ars">
+            <span class="checkout-label">Argentina · Pagás en pesos argentinos</span>
+            <span class="checkout-price">${{ libro.price_ars_formatted }} ARS</span>
+            <a href="{{ page.extra.cta_mp_ars_url }}"
+               data-pg-checkout
+               data-pg-currency="ARS"
+               data-pg-value="{{ page.extra.price_ars }}"
+               class="btn btn-primary btn-block">
+              {{ ui.buttons.cta_ars }}
+            </a>
+          </div>
+          <!-- Opción Secundaria Internacional (USD — Sobria) -->
+          <div class="checkout-card checkout-card--usd">
+            <span class="checkout-label">Internacional · Vía Hotmart</span>
+            <span class="checkout-price">${{ libro.price_usd_formatted }} USD</span>
+            <a href="{{ page.extra.cta_hotmart_url }}"
+               data-pg-checkout
+               data-pg-currency="USD"
+               data-pg-value="{{ libro.price_usd_formatted }}"
+               class="btn btn-outline btn-block">
+              {{ ui.buttons.cta_usd }}
+            </a>
+          </div>
         </div>
-        <p class="micro-confianza">
-          {{ ui.pricing.delivery }} · {{ ui.guarantee.title }} · Pago 100 % seguro
-        </p>
+
+        <!-- Tira de Micro-confianza -->
+        <div class="micro-confianza">
+          <span class="confia-item" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Entrega digital inmediata
+          </span>
+          <span class="confia-item" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Garantía de 7 días
+          </span>
+          <span class="confia-item" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            Pago 100 % seguro
+          </span>
+        </div>
       </div>
       <div class="hero-mockup">
-        <img src="{{ page.extra.pack_mockup_image }}"
-             alt="Pack desplegado de {{ page.title }} — libro, láminas A4 y código QR de audio"
-             loading="lazy">
+        <div class="mockup-frame">
+          <img src="{{ page.extra.pack_mockup_image }}"
+               alt="Pack desplegado de {{ page.title }} — libro, láminas A4 y código QR de audio"
+               loading="lazy">
+          <div class="mockup-sello">
+            {{ page.extra.age_range }} · {{ page.extra.reading_format }}
+          </div>
+        </div>
       </div>
     </div>
   </div>

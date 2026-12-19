@@ -1,9 +1,10 @@
 <section class="slot-value-stack">
   <div class="container">
     <h2>Todo lo que recibís hoy</h2>
-    <div class="grid grid-3">
+    <div class="bento-grid">
       {% for item in page.extra.value_stack %}
-        <article class="card">
+        <article class="bento-card">
+          <span class="bento-num">{{ loop.index }}</span>
           <h3>{{ item.title }}</h3>
           <p>{{ item.description }}</p>
         </article>
