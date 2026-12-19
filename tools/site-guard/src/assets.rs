@@ -99,7 +99,7 @@ pub fn verify_book_assets(
 }
 
 /// Extrae todos los nombres --pg-* definidos en un archivo SCSS.
-fn extract_pg_token_names(scss: &str) -> Vec<String> {
+pub fn extract_pg_token_names(scss: &str) -> Vec<String> {
     let mut names: Vec<String> = Vec::new();
     for line in scss.lines() {
         // Buscar patrones como --pg-nombre: valor o --pg-nombre

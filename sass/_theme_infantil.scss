@@ -1,0 +1,19 @@
+// Tema visual Universo Infantil — cálido y amigable para padres y docentes.
+// Paridad 1:1 exacta de nombres --pg-* con _theme_juvenil.scss (solo cambian los valores).
+
+[data-universe="infantil"] {
+  --pg-bg-page: #fffbf6;
+  --pg-bg-card: #fffdfa;
+  --pg-bg-elevated: #fff3e6;
+  --pg-text-main: #4a3a2e;
+  --pg-text-muted: #8a6d55;
+  --pg-border-subtle: #e8dccf;
+  --pg-accent-primary: #c8531f;
+  --pg-accent-cta: #e87a2d;
+  --pg-accent-cta-text: #ffffff;
+  --pg-badge-bg: #ffeada;
+  --pg-font-heading: "Georgia", serif;
+  --pg-font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --pg-radius-card: 12px;
+  --pg-shadow-card: 0 4px 12px rgba(200, 83, 31, 0.14);
+}

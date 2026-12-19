@@ -1,0 +1,50 @@
+{# head_seo_jsonld.html — Meta tags, OpenGraph y JSON-LD desde data/_generated_catalog.json #}
+{% set catalog = load_data(path="data/_generated_catalog.json", format="json") %}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="language" content="es-AR">
+<meta name="description" content="{{ page.description | default(value=config.description) }}">
+
+{% if page and page.extra and page.extra.book_id %}
+  <link rel="canonical" href="{{ config.base_url }}/{{ page.extra.universe }}/{{ page.extra.book_id }}/">
+{% elif section and section.title %}
+  <link rel="canonical" href="{{ config.base_url }}/{{ section.title | lower | replace(pattern=" ", replacement="-") }}/">
+{% else %}
+  <link rel="canonical" href="{{ config.base_url }}/">
+{% endif %}
+
+{% if config.extra.instagram %}
+<meta name="instagram" content="{{ config.extra.instagram }}">
+{% endif %}
+{% if config.extra.facebook %}
+<meta name="facebook" content="{{ config.extra.facebook }}">
+{% endif %}
+
+{# JSON-LD global: Organization, Person, WebSite #}
+{% if catalog.json_ld_global %}
+  <script type="application/ld+json">{{ catalog.json_ld_global.Organization | json_encode() | safe }}</script>
+  <script type="application/ld+json">{{ catalog.json_ld_global.Person | json_encode() | safe }}</script>
+  <script type="application/ld+json">{{ catalog.json_ld_global.WebSite | json_encode() | safe }}</script>
+{% endif %}
+
+{# JSON-LD por libro cuando la página actual es una ficha #}
+{% if page and page.extra and page.extra.book_id %}
+  {% set book_id = page.extra.book_id %}
+  {% for book in catalog.books %}
+    {% if book.slug == book_id %}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": {{ book.title | json_encode() | safe }},
+          "author": { "@type": "Person", "name": {{ book.author | json_encode() | safe }} },
+          "offers": [
+            { "@type": "Offer", "priceCurrency": "ARS", "price": {{ book.price_ars | json_encode() | safe }}, "availability": "https://schema.org/InStock" },
+            { "@type": "Offer", "priceCurrency": "USD", "price": {{ book.price_usd | json_encode() | safe }}, "availability": "https://schema.org/InStock" }
+          ]
+        }
+      </script>
+    {% endif %}
+  {% endfor %}
+{% endif %}

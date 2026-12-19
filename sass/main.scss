@@ -1,0 +1,182 @@
+// main.scss — Motor de renderizado estructural PepaGoldLib.
+// Importa tokens base y los dos temas de universo (paridad 1:1 de --pg-*).
+
+@use "tokens_core";
+@use "theme_infantil";
+@use "theme_juvenil";
+
+// Reset y base
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--pg-font-body);
+  color: var(--pg-text-main);
+  background: var(--pg-bg-page);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--pg-font-heading);
+  margin-top: 0;
+}
+
+a {
+  color: var(--pg-accent-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+// Layout contenedor
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+// Header
+header {
+  background: var(--pg-bg-card);
+  border-bottom: 1px solid var(--pg-border-subtle);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: var(--pg-font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pg-text-main);
+}
+
+.brand small {
+  font-family: var(--pg-font-body);
+  font-size: 0.85rem;
+  color: var(--pg-text-muted);
+  display: block;
+}
+
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: var(--pg-text-main);
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--pg-accent-primary);
+  text-decoration: none;
+}
+
+// Botones
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--pg-radius-card);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: var(--pg-font-body);
+}
+
+.btn-primary {
+  background: var(--pg-accent-cta);
+  color: var(--pg-accent-cta-text);
+}
+
+.btn-primary:hover {
+  background: var(--pg-accent-primary);
+  color: var(--pg-accent-cta-text);
+  text-decoration: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--pg-text-main);
+  border: 1px solid var(--pg-border-subtle);
+}
+
+.btn-outline:hover {
+  background: var(--pg-bg-elevated);
+  text-decoration: none;
+}
+
+// Cards
+.card {
+  background: var(--pg-bg-card);
+  border: 1px solid var(--pg-border-subtle);
+  border-radius: var(--pg-radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--pg-shadow-card);
+}
+
+// Footer
+footer {
+  background: var(--pg-bg-card);
+  border-top: 1px solid var(--pg-border-subtle);
+  padding: 2rem 0;
+  margin-top: auto;
+  color: var(--pg-text-muted);
+  font-size: 0.9rem;
+}
+
+footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+// Utilidades
+.text-muted {
+  color: var(--pg-text-muted);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--pg-badge-bg);
+  color: var(--pg-text-main);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--pg-radius-card);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

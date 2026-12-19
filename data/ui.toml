@@ -1,0 +1,54 @@
+[nav]
+inicio = "Inicio"
+infantil = "Universo Infantil"
+juvenil = "Universo Juvenil"
+sobre_el_autor = "Sobre el autor"
+contacto = "Contacto"
+
+[header]
+marca = "Editorial Kalpagráfica"
+eslogan = "Libros infantiles y juveniles — entrega digital inmediata"
+autor = "José Ramiro Burgos"
+
+[universes.infantil]
+nombre = "Universo Infantil"
+edad = "De 4 a 9 años"
+descripcion = "Lectura, audio y arte sin pantallas"
+
+[universes.juvenil]
+nombre = "Universo Juvenil"
+edad = "+13 años"
+descripcion = "Fantasía y misterio · Lectura inmersiva"
+
+[buttons]
+cta_ars = "Comprar en Pesos Argentinos"
+cta_usd = "Comprar Internacional en USD"
+free_sample = "Descargar muestra gratis"
+see_more = "Ver más"
+go_to_checkout = "Ir a la compra"
+
+[pricing]
+label_ars = "Precio en pesos argentinos"
+label_usd = "Precio en dólares"
+delivery = "Entrega digital inmediata en tu correo"
+
+[guarantee]
+title = "Garantía de 7 días"
+text = "Si el libro no cumple lo que promete, devolvemos el 100 % sin preguntas incómodas."
+
+[free_sample]
+title = "Muestra gratis"
+text_infantil = "Probá el Cuento 1 + 1 lámina A4 + 1 audio antes de comprar."
+text_juvenil = "Probá el Capítulo 1 antes de comprar."
+
+[author]
+name = "José Ramiro Burgos"
+label = "Editorial Kalpagráfica"
+bio = "José Ramiro Burgos es autor y fundador de Editorial Kalpagráfica. Escribe libros infantiles y juveniles con audiolibro, láminas para imprimir y materiales para leer en familia sin pantallas."
+
+[footer]
+rights = "© 2026 Editorial Kalpagráfica — José Ramiro Burgos. Todos los derechos reservados."
+design = "Diseño y técnica: Editorial Kalpagráfica"
+
+[legal]
+notice = "Este sitio vende libros digitales y audiolibros. Los precios se muestran en ARS y USD. La compra se procesa a través de pasarelas externas (Mercado Pago y Hotmart)."

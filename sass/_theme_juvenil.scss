@@ -1,0 +1,19 @@
+// Tema visual Universo Juvenil — editorial inmersivo para lectores adolescentes.
+// Paridad 1:1 exacta de nombres --pg-* con _theme_infantil.scss (solo cambian los valores).
+
+[data-universe="juvenil"] {
+  --pg-bg-page: #121216;
+  --pg-bg-card: #1c1c24;
+  --pg-bg-elevated: #262630;
+  --pg-text-main: #e8e4d9;
+  --pg-text-muted: #a8a096;
+  --pg-border-subtle: #3a3444;
+  --pg-accent-primary: #6a5acd;
+  --pg-accent-cta: #9b59b6;
+  --pg-accent-cta-text: #ffffff;
+  --pg-badge-bg: #2d2a38;
+  --pg-font-heading: "Playfair Display", Georgia, serif;
+  --pg-font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --pg-radius-card: 6px;
+  --pg-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.45);
+}

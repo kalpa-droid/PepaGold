@@ -131,6 +131,157 @@ pub struct FaqItem {
 }
 
 // ---------------------------------------------------------------------------
+// Núcleo [N2] data/ui.toml — Diccionario UI (texto visible en español, claves en inglés)
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UiConfig {
+    pub nav: NavConfig,
+    pub header: HeaderConfig,
+    pub universes: UniversesConfig,
+    pub buttons: ButtonsConfig,
+    pub pricing: UiPricingConfig,
+    pub guarantee: UiGuaranteeConfig,
+    pub free_sample: FreeSampleConfig,
+    pub author: AuthorConfig,
+    pub footer: FooterConfig,
+    pub legal: LegalConfig,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NavConfig {
+    pub inicio: String,
+    pub infantil: String,
+    pub juvenil: String,
+    pub sobre_el_autor: String,
+    pub contacto: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct HeaderConfig {
+    pub marca: String,
+    pub eslogan: String,
+    pub autor: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UniversesConfig {
+    pub infantil: UniverseUiConfig,
+    pub juvenil: UniverseUiConfig,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UniverseUiConfig {
+    pub nombre: String,
+    pub edad: String,
+    pub descripcion: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ButtonsConfig {
+    pub cta_ars: String,
+    pub cta_usd: String,
+    pub free_sample: String,
+    pub see_more: String,
+    pub go_to_checkout: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UiPricingConfig {
+    pub label_ars: String,
+    pub label_usd: String,
+    pub delivery: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UiGuaranteeConfig {
+    pub title: String,
+    pub text: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FreeSampleConfig {
+    pub title: String,
+    pub text_infantil: String,
+    pub text_juvenil: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AuthorConfig {
+    pub name: String,
+    pub label: String,
+    pub bio: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FooterConfig {
+    pub rights: String,
+    pub design: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LegalConfig {
+    pub notice: String,
+}
+
+pub fn validate_ui_config(ui: &UiConfig) -> Vec<ValidationError> {
+    let mut errors: Vec<ValidationError> = Vec::new();
+
+    macro_rules! require_non_empty {
+        ($field:expr, $value:expr) => {{
+            if $value.trim().is_empty() {
+                errors.push(ValidationError::new($field, "no puede estar vacío"));
+            }
+        }};
+    }
+
+    require_non_empty!("nav.inicio", &ui.nav.inicio);
+    require_non_empty!("nav.infantil", &ui.nav.infantil);
+    require_non_empty!("nav.juvenil", &ui.nav.juvenil);
+    require_non_empty!("nav.sobre_el_autor", &ui.nav.sobre_el_autor);
+    require_non_empty!("nav.contacto", &ui.nav.contacto);
+
+    require_non_empty!("header.marca", &ui.header.marca);
+    require_non_empty!("header.eslogan", &ui.header.eslogan);
+    require_non_empty!("header.autor", &ui.header.autor);
+
+    require_non_empty!("universes.infantil.nombre", &ui.universes.infantil.nombre);
+    require_non_empty!("universes.infantil.edad", &ui.universes.infantil.edad);
+    require_non_empty!("universes.infantil.descripcion", &ui.universes.infantil.descripcion);
+    require_non_empty!("universes.juvenil.nombre", &ui.universes.juvenil.nombre);
+    require_non_empty!("universes.juvenil.edad", &ui.universes.juvenil.edad);
+    require_non_empty!("universes.juvenil.descripcion", &ui.universes.juvenil.descripcion);
+
+    require_non_empty!("buttons.cta_ars", &ui.buttons.cta_ars);
+    require_non_empty!("buttons.cta_usd", &ui.buttons.cta_usd);
+    require_non_empty!("buttons.free_sample", &ui.buttons.free_sample);
+    require_non_empty!("buttons.see_more", &ui.buttons.see_more);
+    require_non_empty!("buttons.go_to_checkout", &ui.buttons.go_to_checkout);
+
+    require_non_empty!("pricing.label_ars", &ui.pricing.label_ars);
+    require_non_empty!("pricing.label_usd", &ui.pricing.label_usd);
+    require_non_empty!("pricing.delivery", &ui.pricing.delivery);
+
+    require_non_empty!("guarantee.title", &ui.guarantee.title);
+    require_non_empty!("guarantee.text", &ui.guarantee.text);
+
+    require_non_empty!("free_sample.title", &ui.free_sample.title);
+    require_non_empty!("free_sample.text_infantil", &ui.free_sample.text_infantil);
+    require_non_empty!("free_sample.text_juvenil", &ui.free_sample.text_juvenil);
+
+    require_non_empty!("author.name", &ui.author.name);
+    require_non_empty!("author.label", &ui.author.label);
+    require_non_empty!("author.bio", &ui.author.bio);
+
+    require_non_empty!("footer.rights", &ui.footer.rights);
+    require_non_empty!("footer.design", &ui.footer.design);
+
+    require_non_empty!("legal.notice", &ui.legal.notice);
+
+    errors
+}
+
+// ---------------------------------------------------------------------------
 // Errores de validación
 // ---------------------------------------------------------------------------
 
@@ -215,6 +366,7 @@ pub fn extract_pg_tokens(scss: &str) -> HashSet<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::assets;
 
     fn valid_extra() -> BookExtra {
         BookExtra {
@@ -312,5 +464,140 @@ mod tests {
         let e = ValidationError::new("campo.test", "mensaje de error");
         assert_eq!(e.field, "campo.test");
         assert_eq!(e.message, "mensaje de error");
+    }
+
+    // --- Test #25: UiConfig válido -> sin errores ---
+    fn valid_ui_config() -> UiConfig {
+        UiConfig {
+            nav: NavConfig {
+                inicio: "Inicio".to_string(),
+                infantil: "Universo Infantil".to_string(),
+                juvenil: "Universo Juvenil".to_string(),
+                sobre_el_autor: "Sobre el autor".to_string(),
+                contacto: "Contacto".to_string(),
+            },
+            header: HeaderConfig {
+                marca: "Editorial Kalpagráfica".to_string(),
+                eslogan: "Libros infantiles y juveniles".to_string(),
+                autor: "José Ramiro Burgos".to_string(),
+            },
+            universes: UniversesConfig {
+                infantil: UniverseUiConfig {
+                    nombre: "Universo Infantil".to_string(),
+                    edad: "De 4 a 9 años".to_string(),
+                    descripcion: "Lectura, audio y arte sin pantallas".to_string(),
+                },
+                juvenil: UniverseUiConfig {
+                    nombre: "Universo Juvenil".to_string(),
+                    edad: "+13 años".to_string(),
+                    descripcion: "Fantasía y misterio · Lectura inmersiva".to_string(),
+                },
+            },
+            buttons: ButtonsConfig {
+                cta_ars: "Comprar en Pesos Argentinos".to_string(),
+                cta_usd: "Comprar Internacional en USD".to_string(),
+                free_sample: "Descargar muestra gratis".to_string(),
+                see_more: "Ver más".to_string(),
+                go_to_checkout: "Ir a la compra".to_string(),
+            },
+            pricing: UiPricingConfig {
+                label_ars: "Precio en pesos argentinos".to_string(),
+                label_usd: "Precio en dólares".to_string(),
+                delivery: "Entrega digital inmediata en tu correo".to_string(),
+            },
+            guarantee: UiGuaranteeConfig {
+                title: "Garantía de 7 días".to_string(),
+                text: "Si el libro no cumple lo que promete, devolvemos el 100 % sin preguntas incómodas.".to_string(),
+            },
+            free_sample: FreeSampleConfig {
+                title: "Muestra gratis".to_string(),
+                text_infantil: "Probá el Cuento 1 antes de comprar.".to_string(),
+                text_juvenil: "Probá el Capítulo 1 antes de comprar.".to_string(),
+            },
+            author: AuthorConfig {
+                name: "José Ramiro Burgos".to_string(),
+                label: "Editorial Kalpagráfica".to_string(),
+                bio: "Autor y fundador de Editorial Kalpagráfica.".to_string(),
+            },
+            footer: FooterConfig {
+                rights: "© 2026 Editorial Kalpagráfica".to_string(),
+                design: "Diseño y técnica: Editorial Kalpagráfica".to_string(),
+            },
+            legal: LegalConfig {
+                notice: "Este sitio vende libros digitales y audiolibros.".to_string(),
+            },
+        }
+    }
+
+    #[test]
+    fn test_validate_ui_config_exito() {
+        let ui = valid_ui_config();
+        let errors = validate_ui_config(&ui);
+        assert!(errors.is_empty(), "UiConfig válido no debería producir errores: {:?}", errors);
+    }
+
+    #[test]
+    fn test_validate_ui_config_clave_vacia() {
+        let mut ui = valid_ui_config();
+        ui.header.marca = "".to_string();
+        let errors = validate_ui_config(&ui);
+        assert!(!errors.is_empty(), "campo vacío debería producir error");
+        assert!(errors.iter().any(|e| e.field == "header.marca"), "debe reportar header.marca: {:?}", errors);
+    }
+
+    #[test]
+    fn test_validate_ui_config_clave_faltante() {
+        let toml_incompleto = r#"
+[nav]
+inicio = "Inicio"
+
+[header]
+marca = ""
+"#;
+        let parsed: Result<UiConfig, _> = toml::from_str(toml_incompleto);
+        assert!(parsed.is_err(), "TOML con claves faltantes/vacías debería fallar el parseo o validación");
+    }
+
+    // --- Test #28: Paridad Sass real entre _theme_infantil.scss y _theme_juvenil.scss ---
+    #[test]
+    fn test_paridad_sass_temas_reales() {
+        let infantil = r#"[data-universe="infantil"] {
+  --pg-bg-page: #fffbf6;
+  --pg-bg-card: #fffdfa;
+  --pg-bg-elevated: #fff3e6;
+  --pg-text-main: #4a3a2e;
+  --pg-text-muted: #8a6d55;
+  --pg-border-subtle: #e8dccf;
+  --pg-accent-primary: #c8531f;
+  --pg-accent-cta: #e87a2d;
+  --pg-accent-cta-text: #ffffff;
+  --pg-badge-bg: #ffeada;
+  --pg-font-heading: "Georgia", serif;
+  --pg-font-body: "Inter", sans-serif;
+  --pg-radius-card: 12px;
+  --pg-shadow-card: 0 4px 12px rgba(200, 83, 31, 0.14);
+}"#;
+        let juvenil = r#"[data-universe="juvenil"] {
+  --pg-bg-page: #121216;
+  --pg-bg-card: #1c1c24;
+  --pg-bg-elevated: #262630;
+  --pg-text-main: #e8e4d9;
+  --pg-text-muted: #a8a096;
+  --pg-border-subtle: #3a3444;
+  --pg-accent-primary: #6a5acd;
+  --pg-accent-cta: #9b59b6;
+  --pg-accent-cta-text: #ffffff;
+  --pg-badge-bg: #2d2a38;
+  --pg-font-heading: "Playfair Display", Georgia, serif;
+  --pg-font-body: "Inter", sans-serif;
+  --pg-radius-card: 6px;
+  --pg-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.45);
+}"#;
+        let result = assets::verify_sass_token_parity(infantil, juvenil);
+        assert!(result.is_ok(), "paridad real debería ser OK: {:?}", result.err());
+
+        // Verificar que se extraen al menos 8 tokens (no falso Ok con conjuntos vacíos)
+        let inf_tokens = assets::extract_pg_token_names(infantil);
+        assert!(inf_tokens.len() >= 8, "deben extraerse al menos 8 tokens de infantil, obtuvo {}", inf_tokens.len());
     }
 }

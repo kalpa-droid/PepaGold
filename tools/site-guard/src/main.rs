@@ -9,7 +9,7 @@ mod html_audit;
 mod llms_gen;
 
 use compiler::{compile_manifest, write_outputs};
-use contracts::{CommerceConfig, SiteConfig};
+use contracts::{CommerceConfig, SiteConfig, UiConfig, validate_ui_config};
 use llms_gen::write_llms_files;
 use std::fs;
 use std::path::Path;
@@ -61,37 +61,36 @@ fn pre_build(project_root: &Path) -> Result<(), String> {
         commerce.gateways.usd.name
     );
 
-    // 3. data/ui.toml y sass/_theme_*.scss: validar si existen, SKIP si no
+    // 3. data/ui.toml: validación obligatoria (Lote 2)
     let ui_toml_path = project_root.join("data/ui.toml");
-    if ui_toml_path.exists() {
-        println!("[site-guard] data/ui.toml encontrado: validando...");
-        // Validación contra contracts.rs (estructuras de data/ui.toml)
-        let _ui_content = fs::read_to_string(&ui_toml_path)
-            .map_err(|e| format!("no se puede leer data/ui.toml: {}", e))?;
-        println!("[site-guard] data/ui.toml válido");
-    } else {
-        println!("[site-guard] data/ui.toml no encontrado: SKIP (pendiente Lote 2)");
+    let ui_content = fs::read_to_string(&ui_toml_path)
+        .map_err(|e| format!("no se puede leer data/ui.toml: {}", e))?;
+    let ui: UiConfig = toml::from_str(&ui_content)
+        .map_err(|e| format!("error parseando data/ui.toml: {}", e))?;
+    let ui_errors = validate_ui_config(&ui);
+    if !ui_errors.is_empty() {
+        for e in &ui_errors {
+            println!("[site-guard] ERROR ui.toml: {} -> {}", e.field, e.message);
+        }
+        return Err("data/ui.toml tiene claves vacías o faltantes".to_string());
     }
+    println!("[site-guard] data/ui.toml válido: todas las claves obligatorias presentes");
 
+    // 4. sass/_theme_*.scss: paridad --pg-* obligatoria (Lote 2)
     let sass_infantil = project_root.join("sass/_theme_infantil.scss");
     let sass_juvenil = project_root.join("sass/_theme_juvenil.scss");
-    if sass_infantil.exists() && sass_juvenil.exists() {
-        println!("[site-guard] temas Sass encontrados: verificando paridad --pg-*...");
-        let inf_content = fs::read_to_string(&sass_infantil)
-            .map_err(|e| format!("no se puede leer _theme_infantil.scss: {}", e))?;
-        let juv_content = fs::read_to_string(&sass_juvenil)
-            .map_err(|e| format!("no se puede leer _theme_juvenil.scss: {}", e))?;
-        match assets::verify_sass_token_parity(&inf_content, &juv_content) {
-            Ok(()) => println!("[site-guard] paridad Sass --pg-* OK"),
-            Err(errors) => {
-                for e in &errors {
-                    println!("[site-guard] ERROR Sass: {}", e);
-                }
-                return Err("paridad Sass --pg-* falló".to_string());
+    let inf_content = fs::read_to_string(&sass_infantil)
+        .map_err(|e| format!("no se puede leer _theme_infantil.scss: {}", e))?;
+    let juv_content = fs::read_to_string(&sass_juvenil)
+        .map_err(|e| format!("no se puede leer _theme_juvenil.scss: {}", e))?;
+    match assets::verify_sass_token_parity(&inf_content, &juv_content) {
+        Ok(()) => println!("[site-guard] paridad Sass --pg-* OK"),
+        Err(errors) => {
+            for e in &errors {
+                println!("[site-guard] ERROR Sass: {}", e);
             }
+            return Err("paridad Sass --pg-* falló".to_string());
         }
-    } else {
-        println!("[site-guard] temas Sass no encontrados: SKIP (pendiente Lote 2)");
     }
 
     // 4. Compilar manifiesto desde content/ (puede estar vacío)

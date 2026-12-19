@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    {% set ui = load_data(path="data/ui.toml", format="toml") %}
+    {% set commerce = load_data(path="data/commerce.toml", format="toml") %}
+
+    {% set utm_keys = commerce.utm.utm_allowed_keys | join(sep=",") %}
+
+    {% set _title %}
+      {% if page and page.title %}{{ page.title }} — {{ config.extra.brand_name }}
+      {% elif section and section.title %}{{ section.title }} — {{ config.extra.brand_name }}
+      {% else %}{{ config.title }}{% endif %}
+    {% endset %}
+
+    {% set _universe %}
+      {% block universe %}
+        {% if page and page.extra and page.extra.universe %}{{ page.extra.universe }}
+        {% elif section and section.extra and section.extra.universe %}{{ section.extra.universe }}
+        {% else %}dual{% endif %}
+      {% endblock %}
+    {% endset %}
+
+    <title>{{ _title | trim }}</title>
+    {% include "partials/head_seo_jsonld.html" %}
+    <link rel="stylesheet" href="/main.css">
+  </head>
+  <body data-universe="{{ _universe | trim }}" data-pg-utm-keys="{{ utm_keys }}">
+    {% include "partials/meta_tracking.html" %}
+
+    <header>
+      <div class="container header-inner">
+        <div class="brand">
+          {{ ui.header.marca }}
+          <small>{{ ui.header.eslogan }}</small>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="/">{{ ui.nav.inicio }}</a></li>
+            <li><a href="/infantil/">{{ ui.nav.infantil }}</a></li>
+            <li><a href="/juvenil/">{{ ui.nav.juvenil }}</a></li>
+            <li><a href="/sobre-el-autor/">{{ ui.nav.sobre_el_autor }}</a></li>
+            <li><a href="/contacto/">{{ ui.nav.contacto }}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+      <div class="container">
+        <span>{{ ui.author.label }}</span>
+        <span>{{ ui.footer.rights }}</span>
+        <span class="text-muted">{{ ui.legal.notice }}</span>
+      </div>
+    </footer>
+
+    <script src="/js/commerce.js" defer></script>
+  </body>
+</html>
