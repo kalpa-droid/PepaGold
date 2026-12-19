@@ -9,6 +9,7 @@ tools/site-guard/target/
 .agents/
 .opencode/
 .impeccable/
+.codex/
 skills-lock.json
 
 # Editor/OS

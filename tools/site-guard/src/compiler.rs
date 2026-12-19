@@ -35,6 +35,7 @@ pub struct CompiledBook {
     pub cta_hotmart_url: String,
     pub ai_summary: String,
     pub sections_enabled: Vec<String>,
+    pub cover_image: String,
     pub json_ld: Value,
 }
 
@@ -418,6 +419,7 @@ pub fn compile_manifest(
                                     cta_hotmart_url: fm.extra.cta_hotmart_url.clone(),
                                     ai_summary: fm.extra.ai_summary.clone(),
                                     sections_enabled: fm.extra.sections_enabled.clone(),
+                                    cover_image: fm.extra.cover_image.clone(),
                                     json_ld,
                                 });
                             }
@@ -465,6 +467,7 @@ pub fn compile_manifest(
                 "reading_format": b.reading_format,
                 "audio_tracks_count": b.audio_tracks_count,
                 "tropes": b.tropes,
+                "cover_image": b.cover_image,
                 "json_ld": b.json_ld,
             })
         }).collect::<Vec<_>>(),
@@ -506,6 +509,7 @@ fn assemble_jsonld(
         cta_hotmart_url: fm.extra.cta_hotmart_url.clone(),
         ai_summary: fm.extra.ai_summary.clone(),
         sections_enabled: fm.extra.sections_enabled.clone(),
+        cover_image: fm.extra.cover_image.clone(),
         json_ld: Value::Null, // placeholder, no usado aquí
     };
 

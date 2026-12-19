@@ -1,8 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
-  <rect width="400" height="500" fill="#ffffff"/>
-  <rect x="40" y="60" width="320" height="400" fill="#fffbf6" stroke="#e8dccf" stroke-width="1"/>
-  <text x="200" y="100" font-family="Georgia, serif" font-size="20" fill="#4a3a2e" text-anchor="middle">Lámina A4</text>
-  <text x="200" y="160" font-family="Inter, sans-serif" font-size="14" fill="#8a6d55" text-anchor="middle">Para imprimir y colorear</text>
-  <circle cx="200" cy="280" r="60" fill="#ffeada" stroke="#c8531f" stroke-width="2"/>
-  <text x="200" y="284" font-family="Inter, sans-serif" font-size="12" fill="#4a3a2e" text-anchor="middle">Dibujo</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 848" width="600" height="848">
+  <defs>
+    <linearGradient id="p2Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FAF5EE;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="848" fill="url(#p2Grad)" />
+  <rect x="40" y="40" width="520" height="768" fill="none" stroke="#E4D6C3" stroke-width="2" rx="6" />
+  <text x="300" y="120" font-family="Georgia, serif" font-size="20" fill="#635346" text-anchor="middle">Lámina A4 — Para colorear</text>
+  <rect x="80" y="160" width="440" height="520" fill="#FFFFFF" stroke="#A33E1B" stroke-width="1" />
+  <circle cx="220" cy="260" r="50" fill="none" stroke="#241C15" stroke-width="2" />
+  <path d="M220 210 Q250 180 280 210 Q310 240 280 270 Q250 300 220 270 Q190 240 220 210" fill="none" stroke="#241C15" stroke-width="2" />
+  <path d="M190 240 Q220 270 250 240" fill="none" stroke="#241C15" stroke-width="2" />
+  <path d="M250 240 Q280 270 310 240" fill="none" stroke="#241C15" stroke-width="2" />
+  <line x1="220" y1="330" x2="220" y2="420" stroke="#241C15" stroke-width="2" />
+  <line x1="180" y1="370" x2="260" y2="370" stroke="#241C15" stroke-width="2" />
+  <line x1="220" y1="330" x2="180" y2="370" stroke="#241C15" stroke-width="2" />
+  <line x1="220" y1="330" x2="260" y2="370" stroke="#241C15" stroke-width="2" />
+  <rect x="260" y="160" width="160" height="40" fill="#F8E5D6" />
+  <text x="340" y="180" font-family="Georgia, serif" font-size="12" fill="#635346" text-anchor="middle">Hoja ahorra-tinta</text>
+  <line x1="280" y1="200" x2="400" y2="200" stroke="#241C15" stroke-width="1" />
+  <line x1="280" y1="220" x2="380" y2="220" stroke="#241C15" stroke-width="1" />
+  <line x1="280" y1="240" x2="360" y2="240" stroke="#241C15" stroke-width="1" />
+  <text x="300" y="740" font-family="Georgia, serif" font-size="14" fill="#8a6d55" text-anchor="middle">Línea limpia · Imprime en casa</text>
+  <text x="300" y="770" font-family="Georgia, serif" font-size="14" fill="#8a6d55" text-anchor="middle">A4 · Blanco y negro o a color</text>
 </svg>

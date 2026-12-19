@@ -1,7 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
-  <rect width="400" height="500" fill="#fffbf6"/>
-  <rect x="50" y="100" width="300" height="400" fill="#ffffff" stroke="#e8dccf" stroke-width="2" rx="12"/>
-  <text x="200" y="280" font-family="Georgia, serif" font-size="24" fill="#4a3a2e" text-anchor="middle">El regalo</text>
-  <text x="200" y="320" font-family="Georgia, serif" font-size="20" fill="#c8531f" text-anchor="middle">de la vida</text>
-  <text x="200" y="360" font-family="Inter, sans-serif" font-size="14" fill="#8a6d55" text-anchor="middle">José Ramiro Burgos</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="coverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FAF5EE;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F3E9DC;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#coverGrad)" />
+  <rect x="30" y="30" width="540" height="740" fill="none" stroke="#A33E1B" stroke-width="3" />
+  <rect x="42" y="42" width="516" height="716" fill="none" stroke="#E4D6C3" stroke-width="1.5" />
+  <circle cx="420" cy="140" r="40" fill="#F8E5D6" />
+  <circle cx="420" cy="140" r="20" fill="#A33E1B" />
+  <path d="M390 110 Q420 80 450 110" fill="none" stroke="#A33E1B" stroke-width="3" stroke-linecap="round" />
+  <path d="M390 125 Q420 95 450 125" fill="none" stroke="#A33E1B" stroke-width="2" stroke-linecap="round" />
+  <text x="300" y="380" font-family="Georgia, serif" font-size="42" fill="#241C15" text-anchor="middle" font-weight="bold">El regalo de</text>
+  <text x="300" y="440" font-family="Georgia, serif" font-size="42" fill="#241C15" text-anchor="middle" font-weight="bold">la vida</text>
+  <text x="300" y="520" font-family="Georgia, serif" font-size="22" fill="#635346" text-anchor="middle">José Ramiro Burgos</text>
+  <rect x="200" y="580" width="200" height="40" fill="#A33E1B" />
+  <text x="300" y="606" font-family="Georgia, serif" font-size="16" fill="#FFFFFF" text-anchor="middle">Editorial Kalpagráfica</text>
+  <text x="300" y="720" font-family="Georgia, serif" font-size="16" fill="#635346" text-anchor="middle">De 4 a 9 años · 48 páginas · 10 pistas de audio</text>
+  <text x="300" y="750" font-family="Georgia, serif" font-size="14" fill="#8a6d55" text-anchor="middle">35 láminas A4 · Garantía 7 días</text>
 </svg>

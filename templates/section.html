@@ -20,20 +20,25 @@
     {% for book in books %}
       {% if book.universe == universe %}
         <article class="card">
-          <h3>{{ book.title }}</h3>
-          {% if universe == "infantil" %}
-            <p>{{ book.age_range }} · {{ book.reading_format }}</p>
-            {% if book.audio_tracks_count > 0 %}
-              <p>{{ book.audio_tracks_count }} pistas de audio</p>
-            {% endif %}
-          {% else %}
-            <p>{{ book.age_range }}</p>
-            {% if book.tropes | length > 0 %}
-              <p>{{ book.tropes | join(sep=", ") }}</p>
-            {% endif %}
+          {% if book.cover_image %}
+            <img src="{{ book.cover_image }}" alt="Portada de {{ book.title }}" width="200" height="267" loading="lazy" class="card-cover">
           {% endif %}
-          <p>{{ book.price_ars_formatted }} / {{ book.price_usd_formatted }}</p>
-          <a href="/{{ universe }}/{{ book.slug }}/">{{ ui.buttons.go_to_checkout }}</a>
+          <div class="card-meta">
+            <h3>{{ book.title }}</h3>
+            {% if universe == "infantil" %}
+              <p>{{ book.age_range }} · {{ book.reading_format }}</p>
+              {% if book.audio_tracks_count > 0 %}
+                <p>{{ book.audio_tracks_count }} pistas de audio</p>
+              {% endif %}
+            {% else %}
+              <p>{{ book.age_range }}</p>
+              {% if book.tropes | length > 0 %}
+                <p>{{ book.tropes | join(sep=", ") }}</p>
+              {% endif %}
+            {% endif %}
+            <p class="precio">{{ book.price_ars_formatted }} ARS · {{ book.price_usd_formatted }} USD</p>
+            <a href="/{{ universe }}/{{ book.slug }}/" class="btn">{{ ui.buttons.go_to_checkout }}</a>
+          </div>
         </article>
       {% endif %}
     {% endfor %}

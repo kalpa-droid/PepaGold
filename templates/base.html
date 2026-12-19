@@ -30,15 +30,16 @@
     <header>
       <div class="container header-inner">
         <div class="brand">
-          {{ ui.header.marca }}
-          <small>{{ ui.header.eslogan }}</small>
+          <span class="brand-name">{{ ui.header.marca }}</span>
+          <span class="brand-tag">{{ ui.header.eslogan }}</span>
+          <span class="brand-filete"></span>
         </div>
         <nav>
           <ul>
-            <li><a href="/">{{ ui.nav.inicio }}</a></li>
-            <li><a href="/infantil/">{{ ui.nav.infantil }}</a></li>
-            <li><a href="/juvenil/">{{ ui.nav.juvenil }}</a></li>
-            <li><a href="/sobre-el-autor/">{{ ui.nav.sobre_el_autor }}</a></li>
+            <li><a href="/" {% if _universe == "dual" %}class="active"{% endif %}>{{ ui.nav.inicio }}</a></li>
+            <li><a href="/infantil/" {% if _universe == "infantil" %}class="active"{% endif %}>{{ ui.nav.infantil }}</a></li>
+            <li><a href="/juvenil/" {% if _universe == "juvenil" %}class="active"{% endif %}>{{ ui.nav.juvenil }}</a></li>
+            <li><a href="/sobre-el-autor/" {% if _universe == "dual" and page and page.title == "Sobre José Ramiro Burgos" %}class="active"{% endif %}>{{ ui.nav.sobre_el_autor }}</a></li>
             <li><a href="/contacto/">{{ ui.nav.contacto }}</a></li>
           </ul>
         </nav>
@@ -51,9 +52,24 @@
 
     <footer>
       <div class="container">
-        <span>{{ ui.author.label }}</span>
-        <span>{{ ui.footer.rights }}</span>
-        <span class="text-muted">{{ ui.legal.notice }}</span>
+        <div class="footer-col">
+          <h4 class="footer-sello">Editorial Kalpagráfica</h4>
+          <p>{{ ui.author.label }}</p>
+        </div>
+        <div class="footer-col">
+          <h4>Universos</h4>
+          <a href="/infantil/">{{ ui.nav.infantil }}</a>
+          <a href="/juvenil/">{{ ui.nav.juvenil }}</a>
+          <a href="/sobre-el-autor/">{{ ui.nav.sobre_el_autor }}</a>
+        </div>
+        <div class="footer-col">
+          <h4>Confianza</h4>
+          <p>{{ ui.pricing.delivery }}</p>
+          <p>{{ ui.guarantee.title }}</p>
+          <p class="text-muted">{{ ui.legal.notice }}</p>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">{{ ui.footer.rights }} · {{ ui.footer.design }}</p>
       </div>
     </footer>
 

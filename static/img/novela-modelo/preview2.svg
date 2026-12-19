@@ -1,8 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
-  <rect width="400" height="500" fill="#1c1c24"/>
-  <rect x="40" y="60" width="320" height="400" fill="#121216" stroke="#3a3444" stroke-width="1"/>
-  <text x="200" y="100" font-family="Playfair Display, Georgia, serif" font-size="20" fill="#e8e4d9" text-anchor="middle">Mapa y Glosario</text>
-  <text x="200" y="160" font-family="Inter, sans-serif" font-size="13" fill="#a8a096" text-anchor="middle">Imprimible en A4</text>
-  <circle cx="200" cy="280" r="60" fill="#2d2a38" stroke="#9b59b6" stroke-width="2"/>
-  <text x="200" y="284" font-family="Inter, sans-serif" font-size="12" fill="#e8e4d9" text-anchor="middle">Mundo</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 848" width="600" height="848">
+  <defs>
+    <linearGradient id="np2Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#11131A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#191D28;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="848" fill="url(#np2Grad)" />
+  <rect x="40" y="40" width="520" height="768" fill="none" stroke="#2E3548" stroke-width="2" rx="6" />
+  <text x="300" y="120" font-family="Georgia, serif" font-size="20" fill="#F2EFE9" text-anchor="middle">Mapa del mundo mágico</text>
+  <rect x="80" y="160" width="440" height="480" fill="#191D28" stroke="#2E3548" stroke-width="1" rx="8" />
+  <circle cx="150" cy="220" r="30" fill="#282E40" stroke="#E09F3E" stroke-width="2" />
+  <text x="150" y="224" font-family="Georgia, serif" font-size="11" fill="#E09F3E" text-anchor="middle">Biblioteca</text>
+  <circle cx="450" cy="220" r="30" fill="#282E40" stroke="#E09F3E" stroke-width="2" />
+  <text x="450" y="224" font-family="Georgia, serif" font-size="11" fill="#E09F3E" text-anchor="middle">Torre</text>
+  <circle cx="300" cy="400" r="35" fill="#282E40" stroke="#E09F3E" stroke-width="2" />
+  <text x="300" y="404" font-family="Georgia, serif" font-size="11" fill="#E09F3E" text-anchor="middle">Bosque</text>
+  <path d="M180 250 Q300 300 420 250" fill="none" stroke="#46506B" stroke-width="2" opacity="0.6" />
+  <path d="M180 270 Q300 320 420 270" fill="none" stroke="#46506B" stroke-width="1" opacity="0.4" />
+  <line x1="150" y1="250" x2="120" y2="300" stroke="#46506B" stroke-width="1" opacity="0.5" />
+  <line x1="450" y1="250" x2="480" y2="300" stroke="#46506B" stroke-width="1" opacity="0.5" />
+  <line x1="300" y1="435" x2="300" y2="480" stroke="#46506B" stroke-width="1" opacity="0.5" />
+  <rect x="200" y="680" width="200" height="36" fill="#E09F3E" />
+  <text x="300" y="704" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="14" fill="#11131A" text-anchor="middle" font-weight="bold">Ruta del lector</text>
+  <text x="300" y="740" font-family="Georgia, serif" font-size="13" fill="#B2B8C6" text-anchor="middle">Desde la Biblioteca hasta el Bosque encantado</text>
+  <circle cx="120" cy="780" r="20" fill="#282E40" stroke="#E09F3E" stroke-width="2" />
+  <text x="120" y="786" font-family="Georgia, serif" font-size="12" fill="#E09F3E" text-anchor="middle">✦</text>
+  <circle cx="480" cy="780" r="20" fill="#282E40" stroke="#E09F3E" stroke-width="2" />
+  <text x="480" y="786" font-family="Georgia, serif" font-size="12" fill="#E09F3E" text-anchor="middle">★</text>
 </svg>

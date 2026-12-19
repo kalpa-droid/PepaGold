@@ -11,12 +11,12 @@
     <h1>{{ ui.header.marca }}</h1>
     <p>{{ ui.header.eslogan }}</p>
     <div class="dual-picker">
-      <a href="/infantil/" class="card-picker">
+      <a href="/infantil/" class="card-picker" data-tipo="infantil">
         <h3>{{ ui.universes.infantil.nombre }}</h3>
         <p class="badge">{{ ui.universes.infantil.edad }}</p>
         <p>{{ ui.universes.infantil.descripcion }}</p>
       </a>
-      <a href="/juvenil/" class="card-picker">
+      <a href="/juvenil/" class="card-picker" data-tipo="juvenil">
         <h3>{{ ui.universes.juvenil.nombre }}</h3>
         <p class="badge">{{ ui.universes.juvenil.edad }}</p>
         <p>{{ ui.universes.juvenil.descripcion }}</p>
@@ -33,10 +33,15 @@
     <div class="grid grid-2">
       {% for book in books %}
         <article class="card">
-          <h3>{{ book.title }}</h3>
-          <p>{{ book.universe }}</p>
-          <p>{{ book.price_ars_formatted }} / {{ book.price_usd_formatted }}</p>
-          <a href="/{{ book.universe }}/{{ book.slug }}/">{{ ui.buttons.go_to_checkout }}</a>
+          {% if book.cover_image %}
+            <img src="{{ book.cover_image }}" alt="Portada de {{ book.title }}" width="200" height="267" loading="lazy" class="card-cover">
+          {% endif %}
+          <div class="card-meta">
+            <h3>{{ book.title }}</h3>
+            <p>{{ book.age_range }} · {{ book.reading_format }}</p>
+            <p class="precio">{{ book.price_ars_formatted }} ARS · {{ book.price_usd_formatted }} USD</p>
+            <a href="/{{ book.universe }}/{{ book.slug }}/" class="btn">{{ ui.buttons.go_to_checkout }}</a>
+          </div>
         </article>
       {% endfor %}
     </div>
@@ -50,7 +55,7 @@
 <section class="autoridad">
   <h2>{{ ui.author.label }}</h2>
   <p>{{ ui.author.bio }}</p>
-  <a href="/sobre-el-autor/">{{ ui.nav.sobre_el_autor }}</a>
   <p>{{ ui.pricing.delivery }} · {{ ui.guarantee.title }}</p>
+  <a href="/sobre-el-autor/" class="btn">{{ ui.nav.sobre_el_autor }}</a>
 </section>
 {% endblock %}

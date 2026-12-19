@@ -1,11 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
-  <rect width="500" height="400" fill="#fffbf6"/>
-  <rect x="60" y="80" width="200" height="280" fill="#ffffff" stroke="#e8dccf" stroke-width="2" rx="8"/>
-  <rect x="280" y="60" width="180" height="260" fill="#ffeada" stroke="#c8531f" stroke-width="2" rx="8"/>
-  <rect x="280" y="60" width="180" height="60" fill="#c8531f" rx="8 8 0 0"/>
-  <text x="370" y="95" font-family="Inter, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">Láminas A4</text>
-  <text x="160" y="220" font-family="Georgia, serif" font-size="18" fill="#4a3a2e" text-anchor="middle">Pack desplegado</text>
-  <text x="160" y="250" font-family="Inter, sans-serif" font-size="12" fill="#8a6d55" text-anchor="middle">QR de audio · Diploma</text>
-  <circle cx="300" cy="320" r="20" fill="#e87a2d"/>
-  <text x="300" y="324" font-family="Inter, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">QR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="packGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FAF5EE;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F3E9DC;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#packGrad)" />
+  <rect x="100" y="80" width="200" height="280" fill="#FFFFFF" stroke="#E4D6C3" stroke-width="2" rx="8" />
+  <rect x="110" y="90" width="180" height="30" fill="#A33E1B" rx="4" />
+  <text x="200" y="108" font-family="Georgia, serif" font-size="16" fill="#FFFFFF" text-anchor="middle">El regalo de la vida</text>
+  <rect x="340" y="120" width="160" height="220" fill="#FFFFFF" stroke="#E4D6C3" stroke-width="2" rx="8" />
+  <text x="420" y="150" font-family="Georgia, serif" font-size="14" fill="#241C15" text-anchor="middle">Láminas A4</text>
+  <text x="420" y="170" font-family="Georgia, serif" font-size="12" fill="#635346" text-anchor="middle">línea limpia · ahorra-tinta</text>
+  <rect x="340" y="200" width="160" height="120" fill="#F8E5D6" stroke="#A33E1B" stroke-width="1" rx="4" />
+  <line x1="380" y1="220" x2="460" y2="220" stroke="#A33E1B" stroke-width="2" />
+  <line x1="380" y1="240" x2="460" y2="240" stroke="#A33E1B" stroke-width="2" />
+  <line x1="380" y1="260" x2="460" y2="260" stroke="#A33E1B" stroke-width="2" />
+  <rect x="540" y="140" width="120" height="160" fill="#FFFFFF" stroke="#E4D6C3" stroke-width="2" rx="8" />
+  <circle cx="600" cy="180" r="20" fill="#F8E5D6" stroke="#A33E1B" stroke-width="2" />
+  <path d="M590 165 Q600 175 610 165" fill="none" stroke="#A33E1B" stroke-width="2" />
+  <path d="M590 195 Q600 185 610 195" fill="none" stroke="#A33E1B" stroke-width="2" />
+  <text x="600" y="220" font-family="Georgia, serif" font-size="12" fill="#635346" text-anchor="middle">Audio QR</text>
+  <rect x="580" y="330" width="40" height="40" fill="#A33E1B" rx="6" />
+  <text x="600" y="356" font-family="Georgia, serif" font-size="14" fill="#FFFFFF" text-anchor="middle">10</text>
+  <text x="600" y="378" font-family="Georgia, serif" font-size="11" fill="#635346" text-anchor="middle">pistas</text>
+  <path d="M100 380 L120 360 L140 380" fill="none" stroke="#A33E1B" stroke-width="2" />
+  <text x="120" y="398" font-family="Georgia, serif" font-size="14" fill="#241C15" text-anchor="middle">Pack desplegado</text>
 </svg>
