@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid cover" role="img" aria-labelledby="scene-title mobile-desc">
+  <title id="scene-title">Living nocturno de El regalo de la vida (móvil)</title>
+  <desc id="mobile-desc">Ilustración vertical nocturna estilo libro álbum: techo de madera y ventana estrellada arriba, biblioteca con libros infantiles y sillón con manta en el medio, alfombra tejida y tablas de madera cálida abajo.</desc>
+  <defs>
+    <linearGradient id="grad-sky-m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="40%" stop-color="#1e2a38"/>
+      <stop offset="100%" stop-color="#2d3a48"/>
+    </linearGradient>
+    <linearGradient id="grad-wall-m" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a333f"/>
+      <stop offset="100%" stop-color="#3d4a58"/>
+    </linearGradient>
+    <linearGradient id="grad-floor-m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8d6e5a"/>
+      <stop offset="100%" stop-color="#a67c5e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Techo de madera y cielo nocturno arriba -->
+  <rect width="1080" height="1920" fill="url(#grad-sky-m)"/>
+  <rect x="0" y="0" width="1080" height="140" fill="#3d4a58"/>
+  <path d="M0 140 Q540 100 1080 140" fill="#2a333f"/>
+
+  <!-- Ventana con noche estrellada (arriba) -->
+  <path d="M100 220 L440 200 L460 520 L140 540 Z" fill="#1e293b" stroke="#4a5568" stroke-width="6"/>
+  <rect x="140" y="260" width="70" height="220" fill="#334155"/>
+  <rect x="240" y="260" width="50" height="220" fill="#334155"/>
+  <circle cx="220" cy="300" r="2" fill="#ffffff" opacity="0.8"/>
+  <circle cx="320" cy="260" r="1.5" fill="#ffffff" opacity="0.6"/>
+  <circle cx="380" cy="340" r="2.5" fill="#ffffff" opacity="0.9"/>
+  <circle cx="190" cy="400" r="1" fill="#ffffff" opacity="0.5"/>
+  <circle cx="420" cy="380" r="1.5" fill="#ffffff" opacity="0.7"/>
+
+  <!-- Biblioteca con cuentos (medio-alto) -->
+  <rect x="60" y="620" width="960" height="520" fill="#24303c"/>
+  <rect x="90" y="640" width="20" height="240" fill="#8a5a42"/>
+  <rect x="115" y="660" width="16" height="220" fill="#6b4a3a"/>
+  <rect x="135" y="620" width="22" height="260" fill="#9c6b4e"/>
+  <rect x="160" y="680" width="18" height="200" fill="#5d4037"/>
+  <rect x="182" y="640" width="20" height="240" fill="#7a523a"/>
+  <rect x="206" y="660" width="16" height="220" fill="#6b4a3a"/>
+  <rect x="226" y="620" width="18" height="260" fill="#8d6e63"/>
+  <rect x="248" y="680" width="20" height="220" fill="#5d4037"/>
+  <!-- Planta colgante -->
+  <path d="M700 600 Q760 600 780 650 Q800 700 740 740" fill="none" stroke="#6b8e5a" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="780" cy="650" rx="20" ry="12" fill="#5a7d4a"/>
+  <ellipse cx="740" cy="740" rx="26" ry="15" fill="#6b8e5a"/>
+
+  <!-- Sillón mullido (medio) -->
+  <path d="M300 1220 Q230 1220 200 1300 Q180 1380 220 1450 Q280 1500 360 1450 Q400 1380 380 1300 Q350 1220 300 1220 Z" fill="#5d4037"/>
+  <path d="M240 1300 Q260 1200 300 1180 Q340 1180 380 1200 Q420 1300 390 1350 Q350 1400 310 1370 Q270 1350 240 1300 Z" fill="#8d6e63"/>
+  <!-- Manta tejida -->
+  <path d="M280 1320 Q300 1280 340 1260 Q380 1240 420 1260 Q460 1280 440 1320 Q400 1360 340 1380 Q300 1340 280 1320 Z" fill="#bc8a5a" opacity="0.85"/>
+
+  <!-- Mesita de luz vacía -->
+  <rect x="440" y="1250" width="200" height="120" fill="#795548" rx="16"/>
+  <rect x="500" y="1320" width="80" height="40" fill="#6d4c41" rx="10"/>
+
+  <!-- Alfombra ovalada -->
+  <ellipse cx="540" cy="1680" rx="360" ry="110" fill="#8d6e63" opacity="0.72"/>
+  <ellipse cx="540" cy="1680" rx="320" ry="80" fill="#a67c5e" opacity="0.55"/>
+
+  <!-- Tablas de madera cálida del piso (abajo) -->
+  <rect x="0" y="1780" width="360" height="140" fill="#8d6e63"/>
+  <rect x="360" y="1780" width="360" height="140" fill="#a67c5e"/>
+  <rect x="720" y="1780" width="360" height="140" fill="#8d6e63"/>
+
+  <!-- Penumbra nocturna en bordes -->
+  <rect x="0" y="0" width="1080" height="120" fill="#000000" opacity="0.45"/>
+  <rect x="0" y="1800" width="1080" height="120" fill="#000000" opacity="0.55"/>
+  <rect x="0" y="0" width="80" height="1920" fill="#000000" opacity="0.3"/>
+  <rect x="1000" y="0" width="80" height="1920" fill="#000000" opacity="0.3"/>
+</svg>

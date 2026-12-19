@@ -27,6 +27,10 @@
   <body data-universe="{{ _universe | trim }}" data-pg-utm-keys="{{ utm_keys }}" {% if config.extra.enable_sticky_cta %}class="sticky-active"{% endif %}>
     {% include "partials/meta_tracking.html" %}
 
+    {% if _universe | trim == "dual" or _universe | trim == "infantil" %}
+      {% include "partials/lamp_scene.html" %}
+    {% endif %}
+
     <header>
       <div class="container header-inner">
         <div class="brand">

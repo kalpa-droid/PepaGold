@@ -40,4 +40,13 @@
   --pg-radius-card: 12px;
   --pg-shadow-card: 0 4px 20px rgba(30,27,24,0.06);
   --pg-shadow-elevated: 0 12px 32px rgba(30,27,24,0.12);
+  /* --- Lámpara Ritual (Lote M2) --- */
+  --pg-lamp: 0.72;
+  --pg-lamp-min: 0.18;
+  --pg-lamp-max: 1.0;
+  --pg-scroll-progress: 0;
+  --pg-lamp-night: rgba(11, 14, 26, 0.84);
+  --pg-lamp-halo: rgba(255, 198, 105, 0.35);
+  --pg-lamp-glow: rgba(255, 180, 75, 0.22);
+  --pg-lamp-paper: rgba(253, 248, 240, 0.94);
 }

@@ -18,4 +18,13 @@
   --pg-radius-card: 10px;
   --pg-shadow-card: 0 10px 28px rgba(0,0,0,0.45);
   --pg-shadow-elevated: 0 16px 40px rgba(0,0,0,0.65);
+  /* --- Lámpara Ritual (Lote M2) — tokens en paridad 1:1; el backdrop no se muestra en Juvenil --- */
+  --pg-lamp: 0.55;
+  --pg-lamp-min: 0.18;
+  --pg-lamp-max: 1.0;
+  --pg-scroll-progress: 0;
+  --pg-lamp-night: rgba(11, 14, 26, 0.90);
+  --pg-lamp-halo: rgba(255, 198, 105, 0.10);
+  --pg-lamp-glow: rgba(255, 180, 75, 0.08);
+  --pg-lamp-paper: rgba(25, 29, 40, 0.90);
 }
