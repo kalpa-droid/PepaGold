@@ -1430,8 +1430,12 @@ body.sticky-active {
   padding-bottom: 130px;
 }
 
-// ---------- Lote M2: Ritual de la Lámpara — fondo continuo, penumbra y lámpara interactiva ----------
-/* Fondo continuo del living (solo dual e infantil; Juvenil no lo inyecta) */
+// ---------- Lote M2-Fix: Ritual de la Lámpara — escena real, header cristal, tarjetas orgánicas ----------
+
+/* ===== Tokens de escena (paridad 1:1 en los 3 temas) ===== */
+/* definidos en _tokens_core.scss, _theme_infantil.scss, _theme_juvenil.scss */
+
+/* ===== Fondo continuo del living (solo dual e infantil) ===== */
 [data-universe="dual"] .lamp-living-backdrop,
 [data-universe="infantil"] .lamp-living-backdrop {
   position: fixed;
@@ -1445,7 +1449,6 @@ body.sticky-active {
 [data-universe="infantil"] .lamp-scene-inner {
   height: 132vh;
   width: 100%;
-  /* Scroll continuo: de techo/ventana (arriba) a alfombra/piso (abajo) */
   transform: translate3d(0, calc(var(--pg-scroll-progress, 0) * -24vh), 0);
   will-change: transform;
 }
@@ -1465,9 +1468,63 @@ body.sticky-active {
   transition: background 0.4s ease, opacity 0.4s ease;
 }
 
-/* Contenido siempre encima del fondo living */
-[data-universe="dual"] header,
-[data-universe="infantil"] header,
+/* ===== Header Cristal Nocturno (siempre primero, sticky top:0, z-index 20) ===== */
+[data-universe="dual"] header.header-cristal,
+[data-universe="infantil"] header.header-cristal {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(18, 16, 22, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 204, 128, 0.18);
+}
+
+[data-universe="dual"] header.header-cristal .header-inner,
+[data-universe="infantil"] header.header-cristal .header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+[data-universe="dual"] header.header-cristal .brand,
+[data-universe="infantil"] header.header-cristal .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+[data-universe="dual"] header.header-cristal .brand-logo,
+[data-universe="infantil"] header.header-cristal .brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+[data-universe="dual"] header.header-cristal .brand-name,
+[data-universe="infantil"] header.header-cristal .brand-name {
+  color: #FAF3E8;
+  font-family: var(--pg-font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+[data-universe="dual"] header.header-cristal nav a,
+[data-universe="infantil"] header.header-cristal nav a {
+  color: #E6D7C3;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+[data-universe="dual"] header.header-cristal nav a.active,
+[data-universe="infantil"] header.header-cristal nav a.active {
+  color: #FFB347;
+}
+
+/* ===== Contenido encima del fondo living ===== */
 [data-universe="dual"] main,
 [data-universe="infantil"] main,
 [data-universe="dual"] footer,
@@ -1476,85 +1533,72 @@ body.sticky-active {
   z-index: 2;
 }
 
-/* Header y footer con cristal cálido translúcido (ver la casa alrededor) */
-[data-universe="dual"] header,
-[data-universe="infantil"] header,
-[data-universe="dual"] footer,
-[data-universe="infantil"] footer {
-  background: color-mix(in srgb, var(--pg-bg-page), transparent 12%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+/* ===== Eliminar cajas cuadradas que tapan la casa ===== */
+[data-universe="dual"] main,
+[data-universe="infantil"] main,
+[data-universe="dual"] .hero-dual,
+[data-universe="infantil"] .hero-dual,
+[data-universe="dual"] .destacados,
+[data-universe="infantil"] .destacados,
+[data-universe="dual"] .autoridad,
+[data-universe="infantil"] .autoridad,
+[data-universe="dual"] .slot-*,
+[data-universe="infantil"] .slot-* {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-/* Tarjetas integradas pero ultra-legibles sobre la penumbra (solo dual e infantil) */
-[data-universe="dual"] .card,
-[data-universe="infantil"] .card,
-[data-universe="dual"] .card-picker,
-[data-universe="infantil"] .card-picker,
-[data-universe="dual"] .bento-card,
-[data-universe="infantil"] .bento-card,
-[data-universe="dual"] .checkout-card,
-[data-universe="infantil"] .checkout-card,
-[data-universe="dual"] .slot-lead,
-[data-universe="infantil"] .slot-lead,
-[data-universe="dual"] .lead-cupon,
-[data-universe="infantil"] .lead-cupon,
-[data-universe="dual"] .estacion-audio,
-[data-universe="infantil"] .estacion-audio,
-[data-universe="dual"] .garantia-colofon,
-[data-universe="infantil"] .garantia-colofon,
-[data-universe="dual"] .sello-garantia,
-[data-universe="infantil"] .sello-garantia {
-  background: var(--pg-lamp-paper) !important;
-  border-color: color-mix(in srgb, var(--pg-border-strong), #FFB347 calc(var(--pg-lamp) * 45%)) !important;
-  box-shadow:
-    0 12px 34px rgba(8, 10, 18, 0.36),
-    0 0 calc(28px * var(--pg-lamp)) var(--pg-lamp-glow) !important;
-  position: relative;
-  z-index: 2;
+/* ===== Títulos sobre fondo nocturno: color crema + text-shadow (contraste AAA) ===== */
+[data-universe="dual"] .hero-dual .hero-titulo-inmersion,
+[data-universe="infantil"] .hero-dual .hero-titulo-inmersion,
+[data-universe="dual"] .destacados > h2,
+[data-universe="infantil"] .destacados > h2,
+[data-universe="dual"] .autoridad > h2,
+[data-universe="infantil"] .autoridad > h2,
+[data-universe="dual"] .universe-header,
+[data-universe="infantil"] .universe-header {
+  color: #FFF6E8 !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65) !important;
 }
 
-/* Lightbox de láminas A4 siempre encima del fondo living */
-[data-universe="dual"] dialog.lightbox,
-[data-universe="infantil"] dialog.lightbox {
-  z-index: 50 !important;
+[data-universe="dual"] .hero-dual .hero-bajada,
+[data-universe="infantil"] .hero-dual .hero-bajada,
+[data-universe="dual"] .destacados > p,
+[data-universe="infantil"] .destacados > p,
+[data-universe="dual"] .autoridad > p,
+[data-universe="infantil"] .autoridad > p {
+  color: #EADBC8 !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55) !important;
 }
 
-/* Escena inaugural inmersiva (justo debajo del <header>) */
-[data-universe="dual"] .lamp-opening,
-[data-universe="infantil"] .lamp-opening {
+/* ===== Lámpara protagonista integrada debajo del header (transparente, cero caja) ===== */
+[data-universe="dual"] .lamp-stage,
+[data-universe="infantil"] .lamp-stage {
   position: relative;
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 0 2rem 0;
+  gap: 0.75rem;
+  padding: 0.75rem 0 1.5rem 0;
   max-width: 1000px;
   margin: 0 auto;
-}
-
-[data-universe="dual"] .lamp-visual,
-[data-universe="infantil"] .lamp-visual {
-  width: 140px;
-  height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 [data-universe="dual"] .lamp-svg,
 [data-universe="infantil"] .lamp-svg {
   width: 100%;
+  max-width: 200px;
   height: auto;
   display: block;
+  filter: drop-shadow(0 0 14px rgba(255, 179, 71, 0.45));
 }
 
-[data-universe="dual"] .lamp-bulb,
-[data-universe="infantil"] .lamp-bulb {
-  transition: opacity 0.4s ease;
-}
-
+/* Píldora orgánica para controles de brillo */
 [data-universe="dual"] .lamp-controls,
 [data-universe="infantil"] .lamp-controls {
   display: flex;
@@ -1562,7 +1606,11 @@ body.sticky-active {
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  max-width: 320px;
+  max-width: 340px;
+  background: rgba(24, 19, 16, 0.68);
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgba(255, 204, 128, 0.18);
 }
 
 [data-universe="dual"] .lamp-label,
@@ -1570,17 +1618,33 @@ body.sticky-active {
   margin: 0;
   font-family: var(--pg-font-heading);
   font-size: 0.95rem;
-  color: var(--pg-text-main);
+  color: #F8EAD6;
   text-align: center;
 }
 
+/* Input range estilizado: sin borde celeste nativo, pista dorada, perilla ámbar */
 [data-universe="dual"] .lamp-range,
 [data-universe="infantil"] .lamp-range {
   width: 100%;
   height: 6px;
   border-radius: 3px;
-  background: var(--pg-border-subtle);
-  accent-color: var(--pg-accent-primary);
+  background: rgba(255, 200, 120, 0.28);
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  accent-color: #FFB347;
+  cursor: pointer;
+}
+
+[data-universe="dual"] .lamp-range::-webkit-slider-thumb,
+[data-universe="infantil"] .lamp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFB347;
+  border: 2px solid #FFF6E8;
+  box-shadow: 0 0 8px rgba(255, 179, 71, 0.5);
   cursor: pointer;
 }
 
@@ -1593,9 +1657,9 @@ body.sticky-active {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 2px solid var(--pg-border-strong);
-  background: var(--pg-lamp-paper);
-  color: var(--pg-text-main);
+  border: 2px solid rgba(255, 204, 128, 0.35);
+  background: rgba(253, 248, 240, 0.94);
+  color: #241C15;
   z-index: 30;
   cursor: pointer;
   display: flex;
@@ -1610,7 +1674,7 @@ body.sticky-active {
 [data-universe="dual"] .lamp-float-toggle:focus,
 [data-universe="infantil"] .lamp-float-toggle:focus {
   transform: scale(1.08);
-  box-shadow: 0 6px 16px var(--pg-lamp-glow);
+  box-shadow: 0 6px 16px rgba(255, 179, 71, 0.45);
   outline: none;
 }
 
@@ -1618,11 +1682,116 @@ body.sticky-active {
 [data-universe="infantil"] .lamp-float-toggle svg {
   width: 22px;
   height: 22px;
+  fill: #241C15;
 }
 
-/* Juvenil: sin backdrop, sin lámpara, sin tarjetas crema — todo intacto */
+/* ===== Tarjetas orgánicas flotantes sobre el living (solo dual e infantil) ===== */
+[data-universe="dual"] .card,
+[data-universe="infantil"] .card,
+[data-universe="dual"] .card-picker[data-tipo="infantil"],
+[data-universe="infantil"] .card-picker[data-tipo="infantil"],
+[data-universe="dual"] .bento-card,
+[data-universe="infantil"] .bento-card,
+[data-universe="dual"] .checkout-card,
+[data-universe="infantil"] .checkout-card,
+[data-universe="dual"] .lead-cupon,
+[data-universe="infantil"] .lead-cupon,
+[data-universe="dual"] .estacion-audio,
+[data-universe="infantil"] .estacion-audio,
+[data-universe="dual"] .garantia-colofon,
+[data-universe="infantil"] .garantia-colofon,
+[data-universe="dual"] .sello-garantia,
+[data-universe="infantil"] .sello-garantia {
+  background: rgba(252, 245, 233, 0.94) !important;
+  border: 1px solid color-mix(in srgb, var(--pg-border-strong), #FFB347 calc(var(--pg-lamp) * 45%)) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 12px 34px rgba(8, 10, 18, 0.36),
+    0 0 calc(24px * var(--pg-lamp)) rgba(255, 180, 75, calc(0.20 * var(--pg-lamp))) !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* Texto dentro de tarjetas de papel crema: siempre oscuro, sin text-shadow */
+[data-universe="dual"] .card *,
+[data-universe="infantil"] .card *,
+[data-universe="dual"] .card-picker[data-tipo="infantil"] *,
+[data-universe="infantil"] .card-picker[data-tipo="infantil"] *,
+[data-universe="dual"] .bento-card *,
+[data-universe="infantil"] .bento-card *,
+[data-universe="dual"] .checkout-card *,
+[data-universe="infantil"] .checkout-card *,
+[data-universe="dual"] .lead-cupon *,
+[data-universe="infantil"] .lead-cupon *,
+[data-universe="dual"] .estacion-audio *,
+[data-universe="infantil"] .estacion-audio *,
+[data-universe="dual"] .garantia-colofon *,
+[data-universe="infantil"] .garantia-colofon *,
+[data-universe="dual"] .sello-garantia *,
+[data-universe="infantil"] .sello-garantia * {
+  text-shadow: none !important;
+}
+
+[data-universe="dual"] .card h3,
+[data-universe="infantil"] .card h3,
+[data-universe="dual"] .card-picker[data-tipo="infantil"] h3,
+[data-universe="infantil"] .card-picker[data-tipo="infantil"] h3,
+[data-universe="dual"] .bento-card h3,
+[data-universe="infantil"] .bento-card h3,
+[data-universe="dual"] .checkout-card h3,
+[data-universe="infantil"] .checkout-card h3,
+[data-universe="dual"] .lead-cupon h2,
+[data-universe="infantil"] .lead-cupon h2 {
+  color: #241C15 !important;
+}
+
+[data-universe="dual"] .card p,
+[data-universe="infantil"] .card p,
+[data-universe="dual"] .card-picker[data-tipo="infantil"] p,
+[data-universe="infantil"] .card-picker[data-tipo="infantil"] p,
+[data-universe="dual"] .bento-card p,
+[data-universe="infantil"] .bento-card p,
+[data-universe="dual"] .checkout-card p,
+[data-universe="infantil"] .checkout-card p,
+[data-universe="dual"] .estacion-audio p,
+[data-universe="infantil"] .estacion-audio p,
+[data-universe="dual"] .garantia-colofon p,
+[data-universe="infantil"] .garantia-colofon p,
+[data-universe="dual"] .sello-garantia p,
+[data-universe="infantil"] .sello-garantia p {
+  color: #5C4B3B !important;
+}
+
+/* ===== Reparación obligatoria: tarjeta Juvenil conserva fondo nocturno ===== */
+[data-universe="dual"] .card-picker[data-tipo="juvenil"],
+[data-universe="infantil"] .card-picker[data-tipo="juvenil"] {
+  background: rgba(22, 25, 36, 0.94) !important;
+  border: 1px solid #E09F3E !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-universe="dual"] .card-picker[data-tipo="juvenil"] h3,
+[data-universe="infantil"] .card-picker[data-tipo="juvenil"] h3 {
+  color: #F2EFE9 !important;
+}
+
+[data-universe="dual"] .card-picker[data-tipo="juvenil"] p,
+[data-universe="infantil"] .card-picker[data-tipo="juvenil"] p,
+[data-universe="dual"] .card-picker[data-tipo="juvenil"] .badge,
+[data-universe="infantil"] .card-picker[data-tipo="juvenil"] .badge {
+  color: #B2B8C6 !important;
+}
+
+/* ===== Lightbox de láminas A4 siempre encima del fondo living ===== */
+[data-universe="dual"] dialog.lightbox,
+[data-universe="infantil"] dialog.lightbox {
+  z-index: 50 !important;
+}
+
+/* ===== Juvenil: sin backdrop, sin lámpara — todo intacto ===== */
 [data-universe="juvenil"] .lamp-living-backdrop,
-[data-universe="juvenil"] .lamp-opening,
+[data-universe="juvenil"] .lamp-stage,
 [data-universe="juvenil"] .lamp-float-toggle,
 [data-universe="juvenil"] .lamp-night-mask {
   display: none !important;

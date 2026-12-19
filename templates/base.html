@@ -27,17 +27,11 @@
   <body data-universe="{{ _universe | trim }}" data-pg-utm-keys="{{ utm_keys }}" {% if config.extra.enable_sticky_cta %}class="sticky-active"{% endif %}>
     {% include "partials/meta_tracking.html" %}
 
-    {% if _universe | trim == "dual" or _universe | trim == "infantil" %}
-      {% include "partials/lamp_scene.html" %}
-    {% endif %}
-
-    <header>
+    <header class="header-cristal">
       <div class="container header-inner">
         <div class="brand">
-          <img src="/img/brand/kalpa-logo.webp" alt="Logo de Editorial Kalpagráfica" width="72" height="72" loading="lazy" class="brand-logo">
+          <img src="/img/brand/kalpa-logo.webp" alt="Logo de Editorial Kalpagráfica" width="36" height="36" loading="lazy" class="brand-logo brand-logo-cristal">
           <span class="brand-name">{{ ui.header.marca }}</span>
-          <span class="brand-tag">{{ ui.header.eslogan }}</span>
-          <span class="brand-filete"></span>
         </div>
         <nav>
           <ul>
@@ -50,6 +44,10 @@
         </nav>
       </div>
     </header>
+
+    {% if _universe | trim == "dual" or _universe | trim == "infantil" %}
+      {% include "partials/lamp_scene.html" %}
+    {% endif %}
 
     <main class="container">
       {% block content %}{% endblock %}

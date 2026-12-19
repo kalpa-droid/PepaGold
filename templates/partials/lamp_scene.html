@@ -3,8 +3,8 @@
   <div class="lamp-living-backdrop" aria-hidden="true">
     <div class="lamp-scene-inner">
       <picture>
-        <source media="(max-width: 768px)" srcset="/img/scene/living-mobile.svg">
-        <img src="/img/scene/living-desktop.svg"
+        <source media="(max-width: 768px)" srcset="/img/scene/living-mobile.webp">
+        <img src="/img/scene/living-desktop.webp"
              alt="Ilustración nocturna de un living acogedor iluminado por una lámpara de lectura"
              width="1920" height="1080"
              loading="lazy"
@@ -15,41 +15,40 @@
     </div>
   </div>
 
-  <!-- Escena inaugural inmersiva: justo debajo del <header>, arriba del todo -->
-  <div class="lamp-opening">
-    <div class="lamp-visual">
-      <!-- Lámpara ilustrada SVG artesanal: base de madera, pantalla cónica crema, bombilla brillante, cordón clicable -->
-      <svg class="lamp-svg" viewBox="0 0 320 360" aria-label="Lámpara de lectura interactiva" role="img">
-        <defs>
-          <radialGradient id="lamp-bulb-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff7d6" stop-opacity="1"/>
-            <stop offset="60%" stop-color="#ffd493" stop-opacity="0.7"/>
-            <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="lamp-screen-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff9e6"/>
-            <stop offset="100%" stop-color="#ffe08a"/>
-          </linearGradient>
-          <linearGradient id="lamp-base-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color:#8d6e63"/>
-            <stop offset="100%" stop-color:#6d4c41"/>
-          </linearGradient>
-        </defs>
-        <!-- Base de madera torneada -->
-        <path d="M110 340 Q120 330 160 330 Q200 330 210 340 L215 350 L105 350 Z" fill="url(#lamp-base-grad)"/>
-        <ellipse cx="160" cy="330" rx="50" ry="14" fill="#6d4c41" opacity="0.6"/>
-        <!-- Pie -->
-        <rect x="145" y="310" width="30" height="30" fill="url(#lamp-base-grad)" rx="4"/>
-        <!-- Pantalla cónica de tela crema -->
-        <path d="M90 140 L230 140 L200 100 L120 100 Z" fill="url(#lamp-screen-grad)" stroke="#d4a373" stroke-width="2"/>
-        <!-- Bombilla interior brillante -->
-        <circle cx="160" cy="130" r="22" fill="url(#lamp-bulb-glow)" class="lamp-bulb"/>
-        <circle cx="160" cy="130" r="8" fill="#fffef0" class="lamp-filament"/>
-        <!-- Cordón / tirador colgante (clicable) -->
-        <path d="M160 162 L160 210 L140 220 Q160 230 180 220 L180 210 L160 162 Z" fill="#5d4037" class="lamp-cord" style="cursor:pointer"/>
-        <circle cx="160" cy="225" r="9" fill="#8d6e63" class="lamp-pull" style="cursor:pointer"/>
-      </svg>
-    </div>
+  <!-- Lámpara protagonista integrada justo debajo del <header> sticky -->
+  <div class="lamp-stage" aria-label="Lámpara de lectura protagonista">
+    <!-- Lámpara ilustrada SVG artesanal: base de madera, pantalla cónica crema, bombilla brillante, cordón clicable -->
+    <svg class="lamp-svg" viewBox="0 0 320 360" aria-label="Lámpara de lectura interactiva" role="img">
+      <defs>
+        <radialGradient id="lamp-bulb-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff7d6" stop-opacity="1"/>
+          <stop offset="60%" stop-color="#ffd493" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lamp-screen-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff9e6"/>
+          <stop offset="100%" stop-color="#ffe08a"/>
+        </linearGradient>
+        <linearGradient id="lamp-base-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color:#8d6e63"/>
+          <stop offset="100%" stop-color:#6d4c41"/>
+        </linearGradient>
+      </defs>
+      <!-- Base de madera torneada -->
+      <path d="M110 340 Q120 330 160 330 Q200 330 210 340 L215 350 L105 350 Z" fill="url(#lamp-base-grad)"/>
+      <ellipse cx="160" cy="330" rx="50" ry="14" fill="#6d4c41" opacity="0.6"/>
+      <!-- Pie -->
+      <rect x="145" y="310" width="30" height="30" fill="url(#lamp-base-grad)" rx="4"/>
+      <!-- Pantalla cónica de tela crema -->
+      <path d="M90 140 L230 140 L200 100 L120 100 Z" fill="url(#lamp-screen-grad)" stroke="#d4a373" stroke-width="2"/>
+      <!-- Bombilla interior brillante -->
+      <circle cx="160" cy="130" r="22" fill="url(#lamp-bulb-glow)" class="lamp-bulb"/>
+      <circle cx="160" cy="130" r="8" fill="#fffef0" class="lamp-filament"/>
+      <!-- Cordón / tirador colgante (clicable) -->
+      <path d="M160 162 L160 210 L140 220 Q160 230 180 220 L180 210 L160 162 Z" fill="#5d4037" class="lamp-cord" style="cursor:pointer"/>
+      <circle cx="160" cy="225" r="9" fill="#8d6e63" class="lamp-pull" style="cursor:pointer"/>
+    </svg>
+    <!-- Controles de brillo en píldora orgánica -->
     <div class="lamp-controls">
       <p class="lamp-label" id="lamp-label">Encendé o regulá la luz de lectura</p>
       <input type="range" min="18" max="100" value="72" class="lamp-range"
