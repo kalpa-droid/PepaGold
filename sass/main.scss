@@ -453,20 +453,28 @@ details p {
 
 .chapter-reader h2 {
   font-family: var(--pg-font-heading);
-  font-size: 1.75rem;
+  font-size: clamp(0.8rem, 3vw, 1rem);
   margin-bottom: 0.5rem;
   color: var(--pg-text-main);
   line-height: 1.15;
   overflow-wrap: break-word;
   word-break: break-word;
+  width: 100%;
+}
+
+.chapter-body h1 {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(0.8rem, 3vw, 1.25rem);
+  margin: 1.5rem 0 1rem;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  width: 100%;
 }
 
 @media (max-width: 480px) {
-  .chapter-reader h2 {
-    font-size: 1.2rem;
-  }
   .chapter-reader {
-    padding: 1.5rem;
+    padding: 1rem;
   }
 }
 
@@ -1386,6 +1394,7 @@ footer .container {
   box-shadow: var(--pg-shadow-elevated);
   z-index: 200;
   padding-bottom: env(safe-area-inset-bottom, 0);
+  transition: transform 0.25s ease, visibility 0.25s ease;
 }
 
 .sticky-bar {
