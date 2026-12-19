@@ -453,10 +453,10 @@ details p {
 
 .chapter-reader h2 {
   font-family: var(--pg-font-heading);
-  font-size: clamp(0.8rem, 3vw, 1rem);
+  font-size: clamp(1.25rem, 3.2vw, 1.75rem);
   margin-bottom: 0.5rem;
   color: var(--pg-text-main);
-  line-height: 1.15;
+  line-height: 1.25;
   overflow-wrap: break-word;
   word-break: break-word;
   width: 100%;
