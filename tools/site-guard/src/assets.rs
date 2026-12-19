@@ -41,7 +41,8 @@ pub fn verify_book_assets(
     ];
 
     for (field, path_str) in paths_to_check {
-        let full_path = static_dir.join(path_str);
+        let clean_path = path_str.strip_prefix('/').unwrap_or(path_str);
+        let full_path = static_dir.join(clean_path);
         if !full_path.exists() {
             errors.push(ValidationError::new(
                 field,
@@ -58,7 +59,8 @@ pub fn verify_book_assets(
     }
 
     for (i, preview) in book.inside_preview_images.iter().enumerate() {
-        let full_path = static_dir.join(preview);
+        let clean_path = preview.strip_prefix('/').unwrap_or(preview);
+        let full_path = static_dir.join(clean_path);
         if !full_path.exists() {
             errors.push(ValidationError::new(
                 &format!("extra.inside_preview_images[{}]", i),
@@ -75,7 +77,8 @@ pub fn verify_book_assets(
     }
 
     if let Some(audio) = &book.sample_audio_file {
-        let full_path = static_dir.join(audio);
+        let clean_path = audio.strip_prefix('/').unwrap_or(audio);
+        let full_path = static_dir.join(clean_path);
         if !full_path.exists() {
             errors.push(ValidationError::new(
                 "extra.sample_audio_file",

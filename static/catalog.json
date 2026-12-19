@@ -1,7 +1,142 @@
 {
   "author": "José Ramiro Burgos",
   "base_url": "https://pepagold.com.ar",
-  "books": [],
+  "books": [
+    {
+      "age_range": "De 4 a 9 años",
+      "audio_tracks_count": 10,
+      "author": "José Ramiro Burgos",
+      "book_id": "el-regalo-de-la-vida",
+      "json_ld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Book",
+          "author": {
+            "@type": "Person",
+            "name": "José Ramiro Burgos"
+          },
+          "bookFormat": null,
+          "inLanguage": "es-AR",
+          "isbn": null,
+          "name": "El regalo de la vida",
+          "numberOfPages": null
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "brand": {
+            "@type": "Brand",
+            "name": "José Ramiro Burgos"
+          },
+          "name": "El regalo de la vida",
+          "offers": [
+            {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "price": "24.900",
+              "priceCurrency": "ARS",
+              "seller": {
+                "@type": "Organization",
+                "name": "Mercado Pago / Transferencia"
+              },
+              "url": "https://mpago.la/el-regalo-de-la-vida"
+            },
+            {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "price": "21.00",
+              "priceCurrency": "USD",
+              "seller": {
+                "@type": "Organization",
+                "name": "Hotmart"
+              },
+              "url": "https://jrbucco2018.hotmart.host/el-regalo-de-la-vida-libro-de-cuentos-para-leer-colorear-y-escuchar-sin-pantallas-4-a-9-anos-57cc87b5-9efd-4732-a38f-024d06d3f9a2"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "item": null,
+              "name": "Inicio",
+              "position": 1
+            },
+            {
+              "@type": "ListItem",
+              "item": null,
+              "name": "Universo Infantil",
+              "position": 2
+            },
+            {
+              "@type": "ListItem",
+              "item": null,
+              "name": "el-regalo-de-la-vida",
+              "position": 3
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Audiobook",
+          "author": {
+            "@type": "Person",
+            "name": "José Ramiro Burgos"
+          },
+          "name": "El regalo de la vida"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Recibís el libro digital, el audiolibro y las láminas A4 por correo de forma inmediata, justo después de la compra."
+              },
+              "name": "¿Cómo recibo el material tras pagar?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Desde Argentina pagás en ARS por Mercado Pago/Transferencia; desde el exterior pagás en USD por Hotmart. Sin sorpresas de impuestos internacionales."
+              },
+              "name": "¿Cómo pago en pesos argentinos desde Argentina y desde el exterior?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Las láminas son de línea limpia, diseñadas para ahorrar tinta. Funcionan en cualquier impresora, en blanco y negro o a color."
+              },
+              "name": "¿Cuánta tinta consumen las láminas A4 y necesito impresora a color?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Escaneá el código QR para escuchar las pistas. Si el libro no cumple lo que promete, devolvemos el 100 % sin preguntas incómodas en 7 días."
+              },
+              "name": "¿Cómo funciona el audiolibro con QR y la garantía de 7 días?"
+            }
+          ]
+        }
+      ],
+      "price_ars": "24.900",
+      "price_ars_formatted": "24.900",
+      "price_usd": "21.00",
+      "price_usd_formatted": "21.00",
+      "reading_format": "PDF Imprimible A4 + Audiolibro QR",
+      "slug": "el-regalo-de-la-vida",
+      "title": "El regalo de la vida",
+      "tropes": null,
+      "universe": "infantil"
+    }
+  ],
   "brand": "Editorial Kalpagráfica",
   "json_ld_global": {
     "Organization": {
@@ -26,5 +161,5 @@
       "url": "https://pepagold.com.ar"
     }
   },
-  "total_books": 0
+  "total_books": 1
 }

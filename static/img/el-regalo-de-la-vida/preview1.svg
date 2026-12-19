@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#ffffff"/>
+  <rect x="40" y="60" width="320" height="400" fill="#fffbf6" stroke="#e8dccf" stroke-width="1"/>
+  <text x="200" y="100" font-family="Georgia, serif" font-size="20" fill="#4a3a2e" text-anchor="middle">Cuento 1</text>
+  <text x="200" y="160" font-family="Inter, sans-serif" font-size="14" fill="#8a6d55" text-anchor="middle">Página interior de muestra</text>
+  <rect x="80" y="200" width="240" height="200" fill="#ffeada" stroke="#c8531f" stroke-width="1"/>
+</svg>

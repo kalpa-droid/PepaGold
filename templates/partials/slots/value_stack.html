@@ -1,0 +1,27 @@
+<section class="slot-value-stack">
+  <div class="container">
+    <h2>Todo lo que recibís hoy</h2>
+    <div class="grid grid-3">
+      {% for item in page.extra.value_stack %}
+        <article class="card">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+    <table class="comparativa">
+      <thead>
+        <tr>
+          <th>Salida o juguete descartable</th>
+          <th>Semanas de ritual compartido sin pantallas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Un solo uso, se olvida rápido</td>
+          <td>Lectura, audio y arte en familia, una y otra vez</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

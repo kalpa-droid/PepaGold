@@ -1,0 +1,19 @@
+<section class="slot-look-inside">
+  <div class="container">
+    <h2>Mirá y escuchá por dentro antes de decidir</h2>
+    <div class="galeria">
+      {% for img in page.extra.inside_preview_images %}
+        <img src="{{ img }}"
+             alt="Vista interior de {{ page.title }} — lámina A4 para imprimir"
+             loading="lazy">
+      {% endfor %}
+    </div>
+    {% if page.extra.sample_audio_file %}
+      <div class="audio-muestra">
+        <audio controls preload="none" src="{{ page.extra.sample_audio_file }}">
+          Tu navegador no soporta audio HTML5.
+        </audio>
+      </div>
+    {% endif %}
+  </div>
+</section>

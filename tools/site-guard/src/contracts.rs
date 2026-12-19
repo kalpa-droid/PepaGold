@@ -369,6 +369,7 @@ mod tests {
     use crate::assets;
     use crate::compiler::compile_manifest;
     use std::fs;
+    use std::path::Path;
     use std::path::PathBuf;
 
     fn valid_extra() -> BookExtra {
@@ -810,5 +811,76 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
 
         // limpiar
         let _ = fs::remove_dir_all(&tmp);
+    }
+
+    // --- Test #30: JSON-LD válido en ficha real de el-regalo-de-la-vida ---
+    #[test]
+    fn test_jsonld_el_regalo_de_la_vida() {
+        let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(2)
+            .unwrap_or(Path::new("."));
+        let html_path = project_root.join("public/infantil/el-regalo-de-la-vida/index.html");
+        assert!(html_path.exists(), "public/ debe existir: corri `zola build` antes de cargo test");
+        let html = std::fs::read_to_string(&html_path)
+            .expect("no se pudo leer public/infantil/el-regalo-de-la-vida/index.html");
+        // Al menos un bloque JSON-LD
+        let jsonld_count = html.matches("<script type=\"application/ld+json\">").count();
+        assert!(jsonld_count > 0, "debe haber al menos un bloque JSON-LD en la ficha");
+        // Cero llaves {{ sin renderizar
+        assert!(!html.contains("{{"), "no debe haber llaves {{ sin renderizar");
+        assert!(!html.contains("}}"), "no debe haber llaves }} sin renderizar");
+        // Esquemas esperados
+        assert!(html.contains("\"@type\": \"Book\"") || html.contains("\"@type\":\"Book\""),
+            "debe contener esquema Book");
+        assert!(html.contains("\"@type\": \"Product\"") || html.contains("\"@type\":\"Product\""),
+            "debe contener esquema Product");
+        assert!(html.contains("\"@type\": \"Audiobook\"") || html.contains("\"@type\":\"Audiobook\""),
+            "debe contener esquema Audiobook");
+        assert!(html.contains("\"@type\": \"FAQPage\"") || html.contains("\"@type\":\"FAQPage\""),
+            "debe contener esquema FAQPage");
+        // Precios formateados presentes
+        assert!(html.contains("24.900"), "HTML debe contener precio ARS formateado 24.900");
+        assert!(html.contains("21.00"), "HTML debe contener precio USD formateado 21.00");
+    }
+
+    // --- Test #31: Paridad CompiledManifest + llms.txt/llms-full.txt + HTML real ---
+    #[test]
+    fn test_paridad_llms_y_html_el_regalo_de_la_vida() {
+        let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(2)
+            .unwrap_or(Path::new("."));
+        let llms_txt = std::fs::read_to_string(project_root.join("static/llms.txt"))
+            .expect("static/llms.txt debe existir: corri --pre-build antes de cargo test");
+        assert!(llms_txt.contains("el-regalo-de-la-vida"),
+            "llms.txt debe listar el libro el-regalo-de-la-vida");
+        assert!(llms_txt.contains("infantil"),
+            "llms.txt debe indicar universo infantil");
+
+        let llms_full = std::fs::read_to_string(project_root.join("static/llms-full.txt"))
+            .expect("static/llms-full.txt debe existir: corri --pre-build antes de cargo test");
+        assert!(llms_full.contains("El regalo de la vida"),
+            "llms-full.txt debe contener el título del libro");
+        assert!(llms_full.contains("24.900"),
+            "llms-full.txt debe contener precio ARS 24.900");
+        assert!(llms_full.contains("21.00"),
+            "llms-full.txt debe contener precio USD 21.00");
+
+        let html_path = project_root.join("public/infantil/el-regalo-de-la-vida/index.html");
+        let html = std::fs::read_to_string(&html_path)
+            .expect("public/ debe existir: corri `zola build` antes de cargo test");
+        assert!(html.contains("El regalo de la vida"),
+            "HTML debe contener el título del libro");
+        assert!(html.contains("24.900"),
+            "HTML debe contener precio ARS formateado 24.900");
+        assert!(html.contains("21.00"),
+            "HTML debe contener precio USD formateado 21.00");
+        assert!(html.contains("data-pg-view-content"),
+            "HTML debe contener marcador data-pg-view-content para ViewContent");
+        assert!(html.contains("data-pg-checkout"),
+            "HTML debe contener enlaces data-pg-checkout para InitiateCheckout");
+        assert!(html.contains("data-pg-lead"),
+            "HTML debe contener enlace data-pg-lead para evento Lead");
     }
 }

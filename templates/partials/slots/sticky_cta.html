@@ -1,0 +1,15 @@
+{% if config.extra.enable_sticky_cta %}
+<section class="slot-sticky-cta">
+  <div class="container sticky-bar">
+    <span>{{ page.title }}</span>
+    <span>{{ libro.price_ars_formatted }} ARS / ${{ libro.price_usd_formatted }} USD</span>
+    <a href="{{ page.extra.cta_mp_ars_url }}"
+       data-pg-checkout
+       data-pg-currency="ARS"
+       data-pg-value="{{ page.extra.price_ars }}"
+       class="btn btn-primary">
+      {{ ui.buttons.go_to_checkout }}
+    </a>
+  </div>
+</section>
+{% endif %}

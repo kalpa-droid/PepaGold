@@ -19,6 +19,7 @@ use std::path::Path;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CompiledBook {
     pub slug: String,
+    pub book_id: String,
     pub universe: String,
     pub title: String,
     pub author: String,
@@ -401,6 +402,7 @@ pub fn compile_manifest(
 
                                 compiled_books.push(CompiledBook {
                                     slug,
+                                    book_id: fm.extra.book_id.clone(),
                                     universe: fm.extra.universe.clone(),
                                     title: fm.title.clone(),
                                     author: fm.extra.author.clone(),
@@ -451,11 +453,19 @@ pub fn compile_manifest(
         "books": compiled_books.iter().map(|b| {
             json!({
                 "slug": b.slug,
+                "book_id": &b.book_id,
                 "universe": b.universe,
                 "title": b.title,
                 "author": b.author,
                 "price_ars": b.price_ars_formatted,
                 "price_usd": b.price_usd_formatted,
+                "price_ars_formatted": b.price_ars_formatted,
+                "price_usd_formatted": b.price_usd_formatted,
+                "age_range": b.age_range,
+                "reading_format": b.reading_format,
+                "audio_tracks_count": b.audio_tracks_count,
+                "tropes": b.tropes,
+                "json_ld": b.json_ld,
             })
         }).collect::<Vec<_>>(),
         "json_ld_global": global_json_ld,
@@ -480,6 +490,7 @@ fn assemble_jsonld(
 ) -> Value {
     let book = CompiledBook {
         slug: slug.to_string(),
+        book_id: fm.extra.book_id.clone(),
         universe: fm.extra.universe.clone(),
         title: fm.title.clone(),
         author: fm.extra.author.clone(),

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#fffbf6"/>
+  <rect x="50" y="100" width="300" height="400" fill="#ffffff" stroke="#e8dccf" stroke-width="2" rx="12"/>
+  <text x="200" y="280" font-family="Georgia, serif" font-size="24" fill="#4a3a2e" text-anchor="middle">El regalo</text>
+  <text x="200" y="320" font-family="Georgia, serif" font-size="20" fill="#c8531f" text-anchor="middle">de la vida</text>
+  <text x="200" y="360" font-family="Inter, sans-serif" font-size="14" fill="#8a6d55" text-anchor="middle">José Ramiro Burgos</text>
+</svg>

@@ -33,23 +33,15 @@
   <script type="application/ld+json">{{ catalog.json_ld_global.WebSite | json_encode() | safe }}</script>
 {% endif %}
 
-{# JSON-LD por libro cuando la página actual es una ficha #}
+{# JSON-LD completo por libro cuando la página actual es una ficha (compilado por Rust) #}
 {% if page and page.extra and page.extra.book_id %}
-  {% set book_id = page.extra.book_id %}
+  {% set_global libro_json_ld = false %}
   {% for book in catalog.books %}
-    {% if book.slug == book_id %}
-      <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "Product",
-          "name": {{ book.title | json_encode() | safe }},
-          "author": { "@type": "Person", "name": {{ book.author | json_encode() | safe }} },
-          "offers": [
-            { "@type": "Offer", "priceCurrency": "ARS", "price": {{ book.price_ars | json_encode() | safe }}, "availability": "https://schema.org/InStock" },
-            { "@type": "Offer", "priceCurrency": "USD", "price": {{ book.price_usd | json_encode() | safe }}, "availability": "https://schema.org/InStock" }
-          ]
-        }
-      </script>
+    {% if book.book_id == page.extra.book_id %}
+      {% set_global libro_json_ld = book.json_ld %}
     {% endif %}
   {% endfor %}
+  {% if libro_json_ld %}
+    <script type="application/ld+json">{{ libro_json_ld | json_encode() | safe }}</script>
+  {% endif %}
 {% endif %}

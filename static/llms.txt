@@ -1,8 +1,8 @@
 ## Editorial Kalpagráfica
 Autor: José Ramiro Burgos
 Base URL: https://pepagold.com.ar
-Total de libros: 0
+Total de libros: 1
 
 ## Libros disponibles
 
-(ningún libro registrado aún)
+- el-regalo-de-la-vida | infantil | El regalo de la vida | 24.900 | 21.00

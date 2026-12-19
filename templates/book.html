@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block universe %}{{ page.extra.universe }}{% endblock %}
+
+{% block content %}
+{% set ui = load_data(path="data/ui.toml", format="toml") %}
+{% set commerce = load_data(path="data/commerce.toml", format="toml") %}
+
+{% set catalog = load_data(path="data/_generated_catalog.json", format="json") %}
+{% set books = catalog.books | default(value=[]) %}
+
+{% set_global libro = false %}
+{% for book in books %}
+  {% if book.book_id == page.extra.book_id %}
+    {% set_global libro = book %}
+  {% endif %}
+{% endfor %}
+
+{% if libro %}
+  <div data-pg-view-content
+       data-pg-content-ids="{{ page.extra.book_id }}"
+       data-pg-value="{{ libro.price_ars }}"
+       data-pg-currency="ARS"
+       style="display:none;">
+  </div>
+{% endif %}
+
+{% if "hero" in page.extra.sections_enabled %}
+  {% include "partials/slots/hero_book.html" %}
+{% endif %}
+{% if "value_stack" in page.extra.sections_enabled %}
+  {% include "partials/slots/value_stack.html" %}
+{% endif %}
+{% if "look_inside" in page.extra.sections_enabled %}
+  {% include "partials/slots/look_inside.html" %}
+{% endif %}
+{% if "lead_capture_sample" in page.extra.sections_enabled %}
+  {% include "partials/slots/lead_capture_sample.html" %}
+{% endif %}
+{% if "author_guarantee" in page.extra.sections_enabled %}
+  {% include "partials/slots/author_guarantee.html" %}
+{% endif %}
+{% if "sticky_cta" in page.extra.sections_enabled %}
+  {% include "partials/slots/sticky_cta.html" %}
+{% endif %}
+{% endblock %}

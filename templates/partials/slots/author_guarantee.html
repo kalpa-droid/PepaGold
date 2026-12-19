@@ -1,0 +1,19 @@
+<section class="slot-author-guarantee">
+  <div class="container">
+    <div class="card garantia-card">
+      <h2>{{ ui.author.label }}</h2>
+      <p>{{ ui.author.bio }}</p>
+      <div class="sello-garantia">
+        <strong>{{ ui.guarantee.title }}</strong>
+        <p>{{ ui.guarantee.text }}</p>
+      </div>
+      <h3>Preguntas frecuentes</h3>
+      {% for faq in page.extra.faqs %}
+        <details>
+          <summary>{{ faq.question }}</summary>
+          <p>{{ faq.answer }}</p>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

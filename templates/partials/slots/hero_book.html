@@ -1,0 +1,35 @@
+<section class="slot-hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <span class="badge">{{ page.extra.age_range }} · {{ page.extra.reading_format }}</span>
+        <h1>{{ page.title }}</h1>
+        <p class="ai-summary">{{ page.extra.ai_summary }}</p>
+        <div class="pasarela-dual">
+          <a href="{{ page.extra.cta_mp_ars_url }}"
+             data-pg-checkout
+             data-pg-currency="ARS"
+             data-pg-value="{{ page.extra.price_ars }}"
+             class="btn btn-primary">
+            {{ ui.buttons.cta_ars }} — ${{ libro.price_ars_formatted }} ARS
+          </a>
+          <a href="{{ page.extra.cta_hotmart_url }}"
+             data-pg-checkout
+             data-pg-currency="USD"
+             data-pg-value="{{ page.extra.price_usd_cents }}"
+             class="btn btn-outline">
+            {{ ui.buttons.cta_usd }} — ${{ libro.price_usd_formatted }} USD
+          </a>
+        </div>
+        <p class="micro-confianza">
+          {{ ui.pricing.delivery }} · {{ ui.guarantee.title }} · Pago 100 % seguro
+        </p>
+      </div>
+      <div class="hero-mockup">
+        <img src="{{ page.extra.pack_mockup_image }}"
+             alt="Pack desplegado de {{ page.title }} — libro, láminas A4 y código QR de audio"
+             loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>

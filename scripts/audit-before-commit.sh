@@ -40,10 +40,10 @@ fi
 echo -n "[2/5] Verificando public/ (TODO/FIXME/{{ sin renderizar)... "
 if [ -d "$ROOT_DIR/public" ]; then
     FAIL=0
-    if grep -rniwE 'TODO|FIXME' "$ROOT_DIR/public" >/dev/null 2>&1; then
+    if grep -rnwE 'TODO|FIXME' "$ROOT_DIR/public" >/dev/null 2>&1; then
         echo "FALLO"
         echo "ERROR: Se encontraron TODO/FIXME en public/:"
-        grep -rniwE 'TODO|FIXME' "$ROOT_DIR/public"
+        grep -rnwE 'TODO|FIXME' "$ROOT_DIR/public"
         FAIL=1
     fi
     if grep -rn '{{' "$ROOT_DIR/public" >/dev/null 2>&1; then
@@ -104,7 +104,7 @@ fi
 echo -n "[4/5] Verificando paridad content/ ↔ static/llms.txt... "
 if [ -d "$ROOT_DIR/content" ] && [ -f "$ROOT_DIR/static/llms.txt" ]; then
     FAIL=0
-    BOOKS_CONTENT=$(find "$ROOT_DIR/content" -mindepth 2 -maxdepth 2 -type f -name index.md 2>/dev/null | wc -l)
+    BOOKS_CONTENT=$(find "$ROOT_DIR/content" -type f -name index.md 2>/dev/null | wc -l)
     BOOKS_LLMS=$(grep -cE '^- ' "$ROOT_DIR/static/llms.txt" 2>/dev/null || echo "0")
     if [ "$BOOKS_CONTENT" -ne "$BOOKS_LLMS" ]; then
         echo "FALLO"

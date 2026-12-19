@@ -1,0 +1,19 @@
+<section class="slot-lead">
+  <div class="container">
+    <div class="card lead-card">
+      <h2>{{ ui.free_sample.title }}</h2>
+      <p>
+        {% if page.extra.universe == "infantil" %}
+          {{ ui.free_sample.text_infantil }}
+        {% else %}
+          {{ ui.free_sample.text_juvenil }}
+        {% endif %}
+      </p>
+      <a href="{{ page.extra.sample_download_url }}"
+         data-pg-lead
+         class="btn btn-primary">
+        {{ ui.buttons.free_sample }}
+      </a>
+    </div>
+  </div>
+</section>

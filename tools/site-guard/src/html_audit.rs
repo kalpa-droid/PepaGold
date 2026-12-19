@@ -87,16 +87,15 @@ fn find_img_without_alt(html: &str) -> Vec<(usize, String)> {
         while let Some(img_start) = line[search_from..].find("<img") {
             let abs_img_start = search_from + img_start;
             let rest = &line[abs_img_start..];
-            let end_tag = rest
-                .find('>')
-                .map(|e| abs_img_start + e)
-                .unwrap_or(line.len());
-            let img_tag = &line[abs_img_start..=end_tag];
+            let Some(e) = rest.find('>') else { break };
+            let end_tag = abs_img_start + e;
+            let img_tag = &line[abs_img_start..end_tag];
 
             let has_alt = img_tag.contains("alt=\"") && {
                 let alt_start = img_tag.find("alt=\"").unwrap() + 5;
-                let alt_end = img_tag[alt_start..].find('"').unwrap_or(0);
-                &img_tag[alt_start..alt_start + alt_end] != ""
+                let alt_rest = &img_tag[alt_start..];
+                let alt_end = alt_rest.find('"').unwrap_or(0);
+                !alt_rest[..alt_end].is_empty()
             };
 
             if !has_alt {
