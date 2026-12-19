@@ -22,6 +22,10 @@ pub struct CompiledBook {
     pub universe: String,
     pub title: String,
     pub author: String,
+    pub age_range: String,
+    pub reading_format: String,
+    pub audio_tracks_count: u32,
+    pub tropes: Option<Vec<String>>,
     pub price_ars: u64,
     pub price_usd_cents: u32,
     pub price_ars_formatted: String,
@@ -364,6 +368,15 @@ pub fn compile_manifest(
                         continue;
                     }
                     if deep_path.extension().map_or(false, |e| e == "md") {
+                        // Solo fichas de libros reales: content/<universo>/<slug>/index.md
+                        // Ignora explícitamente _index.md y páginas institucionales.
+                        let file_name = deep_path
+                            .file_name()
+                            .and_then(|n| n.to_str())
+                            .unwrap_or("");
+                        if file_name != "index.md" {
+                            continue;
+                        }
                         match read_frontmatter(&deep_path) {
                             Ok(fm) => {
                                 let fm_errors = validate_frontmatter(&fm);
@@ -391,6 +404,10 @@ pub fn compile_manifest(
                                     universe: fm.extra.universe.clone(),
                                     title: fm.title.clone(),
                                     author: fm.extra.author.clone(),
+                                    age_range: fm.extra.age_range.clone(),
+                                    reading_format: fm.extra.reading_format.clone(),
+                                    audio_tracks_count: fm.extra.audio_tracks_count,
+                                    tropes: fm.extra.tropes.clone(),
                                     price_ars: fm.extra.price_ars,
                                     price_usd_cents: fm.extra.price_usd_cents,
                                     price_ars_formatted: format_price_ars(fm.extra.price_ars),
@@ -466,6 +483,10 @@ fn assemble_jsonld(
         universe: fm.extra.universe.clone(),
         title: fm.title.clone(),
         author: fm.extra.author.clone(),
+        age_range: fm.extra.age_range.clone(),
+        reading_format: fm.extra.reading_format.clone(),
+        audio_tracks_count: fm.extra.audio_tracks_count,
+        tropes: fm.extra.tropes.clone(),
         price_ars: fm.extra.price_ars,
         price_usd_cents: fm.extra.price_usd_cents,
         price_ars_formatted: format_price_ars(fm.extra.price_ars),

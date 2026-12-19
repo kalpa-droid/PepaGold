@@ -367,6 +367,9 @@ pub fn extract_pg_tokens(scss: &str) -> HashSet<String> {
 mod tests {
     use super::*;
     use crate::assets;
+    use crate::compiler::compile_manifest;
+    use std::fs;
+    use std::path::PathBuf;
 
     fn valid_extra() -> BookExtra {
         BookExtra {
@@ -599,5 +602,213 @@ marca = ""
         // Verificar que se extraen al menos 8 tokens (no falso Ok con conjuntos vacíos)
         let inf_tokens = assets::extract_pg_token_names(infantil);
         assert!(inf_tokens.len() >= 8, "deben extraerse al menos 8 tokens de infantil, obtuvo {}", inf_tokens.len());
+    }
+
+    // --- Test #29: compiler ignora _index.md y páginas institucionales ---
+    fn test_site_config() -> SiteConfig {
+        SiteConfig {
+            base_url: "https://pepagold.com.ar".to_string(),
+            title: "Editorial Kalpagráfica".to_string(),
+            description: "desc".to_string(),
+            default_language: "es".to_string(),
+            compile_sass: true,
+            generate_sitemap: true,
+            build_search_index: false,
+            extra: SiteExtra {
+                brand_name: "Editorial Kalpagráfica".to_string(),
+                author_name: "José Ramiro Burgos".to_string(),
+                default_locale: "es_AR".to_string(),
+                meta_pixel_id: "".to_string(),
+                enable_sticky_cta: true,
+                enable_utm_passthrough: true,
+                instagram: "".to_string(),
+                facebook: "".to_string(),
+            },
+        }
+    }
+
+    fn test_commerce_config() -> CommerceConfig {
+        CommerceConfig {
+            gateways: GatewaysConfig {
+                ars: GatewayConfig {
+                    name: "Mercado Pago".to_string(),
+                    label: "Comprar en Pesos Argentinos".to_string(),
+                    currency: "ARS".to_string(),
+                },
+                usd: GatewayConfig {
+                    name: "Hotmart".to_string(),
+                    label: "Comprar Internacional en USD".to_string(),
+                    currency: "USD".to_string(),
+                },
+            },
+            guarantee: GuaranteeConfig {
+                days: 7,
+                refund_text: "reembolso 100 %".to_string(),
+                delivery: "email inmediato".to_string(),
+            },
+            pricing: PricingConfig {
+                price_usd_cents_default: 2100,
+            },
+            utm: UtmConfig {
+                utm_allowed_keys: vec![
+                    "utm_source".to_string(),
+                    "utm_medium".to_string(),
+                    "utm_campaign".to_string(),
+                    "utm_content".to_string(),
+                    "utm_term".to_string(),
+                    "fbclid".to_string(),
+                    "src".to_string(),
+                ],
+            },
+        }
+    }
+
+    fn write_fixture_book(content_dir: &PathBuf, universe: &str, slug: &str) {
+        let dir = content_dir.join(universe).join(slug);
+        fs::create_dir_all(&dir).unwrap();
+        let fm = format!(
+            r#"+++
+title = "Mi libro de prueba"
+description = "Descripción de prueba."
+template = "book.html"
+[extra]
+book_id = "{}"
+author = "José Ramiro Burgos"
+universe = "{}"
+age_range = "4 a 9 años"
+reading_format = "libro impreso + digital"
+pages_count = 48
+audio_tracks_count = 10
+ai_summary = "Un libro entrañable para niños de cuatro a nueve años que enseña valores de amistad y respeto. Incluye cuarenta y ocho páginas ilustradas, diez pistas de audio para escuchar antes de dormir, treinta y cinco láminas para imprimir y colorear, y un diploma al finalizar la lectura. Ideal para compartir en familia sin pantallas."
+price_ars = 21000
+price_usd_cents = 2100
+cta_mp_ars_url = "https://mpago.la/2pagos"
+cta_hotmart_url = "https://hotmart.com/book"
+sample_download_url = "https://pepagold.com.ar/sample.pdf"
+cover_image = "static/img/cover.jpg"
+pack_mockup_image = "static/img/pack.jpg"
+inside_preview_images = ["static/img/preview1.jpg"]
+sample_audio_file = "static/img/audio.mp3"
+sections_enabled = ["hero", "value_stack"]
+value_stack = [{{ title = "7 cuentos", description = "en letra grande" }}]
+faqs = [{{ question = "¿Qué incluye?", answer = "Incluye libro y audiolibro." }}]
++++
+"#,
+            slug, universe
+        );
+        fs::write(dir.join("index.md"), fm).unwrap();
+    }
+
+    #[test]
+    fn test_compiler_ignores_index_md_and_institutional_pages() {
+        let tmp = std::env::temp_dir().join(format!("test_compiler_{}", std::process::id()));
+        let content_dir = tmp.join("content");
+        let data_dir = tmp.join("data");
+
+        // Crear directorios
+        fs::create_dir_all(content_dir.join("infantil")).unwrap();
+        fs::create_dir_all(content_dir.join("juvenil")).unwrap();
+        fs::create_dir_all(&data_dir).unwrap();
+
+        // config.toml válido
+        fs::write(
+            tmp.join("config.toml"),
+            r#"base_url = "https://pepagold.com.ar"
+title = "Editorial Kalpagráfica"
+description = "desc"
+default_language = "es"
+compile_sass = true
+generate_sitemap = true
+build_search_index = false
+
+[extra]
+brand_name = "Editorial Kalpagráfica"
+author_name = "José Ramiro Burgos"
+default_locale = "es_AR"
+meta_pixel_id = ""
+enable_sticky_cta = true
+enable_utm_passthrough = true
+instagram = ""
+facebook = ""
+"#,
+        )
+        .unwrap();
+
+        // data/commerce.toml válido
+        fs::write(
+            data_dir.join("commerce.toml"),
+            r#"[gateways.ars]
+name = "Mercado Pago"
+label = "Comprar en Pesos Argentinos"
+currency = "ARS"
+
+[gateways.usd]
+name = "Hotmart"
+label = "Comprar Internacional en USD"
+currency = "USD"
+
+[guarantee]
+days = 7
+refund_text = "reembolso 100 %"
+delivery = "email inmediato"
+
+[pricing]
+price_usd_cents_default = 2100
+
+[utm]
+utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "src"]
+"#,
+        )
+        .unwrap();
+
+        // _index.md en raíz (debe ser ignorado: no es index.md dentro de universe/slug/)
+        fs::write(
+            content_dir.join("_index.md"),
+            "+++\ntitle = \"Portada\"\n[extra]\nuniverse = \"dual\"\n+++\n",
+        )
+        .unwrap();
+
+        // infantil/_index.md (debe ser ignorado: nombre _index.md)
+        fs::write(
+            content_dir.join("infantil/_index.md"),
+            "+++\ntitle = \"Universo Infantil\"\n[extra]\nuniverse = \"infantil\"\n+++\n",
+        )
+        .unwrap();
+
+        // juvenil/_index.md (debe ser ignorado: nombre _index.md)
+        fs::write(
+            content_dir.join("juvenil/_index.md"),
+            "+++\ntitle = \"Universo Juvenil\"\n[extra]\nuniverse = \"juvenil\"\n+++\n",
+        )
+        .unwrap();
+
+        // sobre-el-autor.md en raíz de content/ (debe ser ignorado: no alcanza el nivel profundo)
+        fs::write(
+            content_dir.join("sobre-el-autor.md"),
+            "+++\ntitle = \"Sobre el autor\"\n[extra]\nuniverse = \"dual\"\n+++\n",
+        )
+        .unwrap();
+
+        // Ficha de libro real (debe ser parseada)
+        write_fixture_book(&content_dir, "infantil", "mi-libro");
+
+        let config = test_site_config();
+        let commerce = test_commerce_config();
+
+        let result = compile_manifest(&config, &commerce, &tmp);
+        assert!(result.is_ok(), "compile_manifest no debería fallar: {:?}", result.err());
+
+        let manifest = result.unwrap();
+        assert_eq!(
+            manifest.total,
+            1,
+            "debe haber exactamente 1 libro (mi-libro), obtuvo {}",
+            manifest.total
+        );
+        assert_eq!(manifest.books[0].slug, "mi-libro");
+        assert_eq!(manifest.books[0].universe, "infantil");
+
+        // limpiar
+        let _ = fs::remove_dir_all(&tmp);
     }
 }

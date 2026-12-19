@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block universe %}dual{% endblock %}
+
+{% block content %}
+{% set ui = load_data(path="data/ui.toml", format="toml") %}
+{% set commerce = load_data(path="data/commerce.toml", format="toml") %}
+
+<section class="hero-dual">
+  <div class="container">
+    <h1>{{ ui.header.marca }}</h1>
+    <p>{{ ui.header.eslogan }}</p>
+    <div class="dual-picker">
+      <a href="/infantil/" class="card-picker">
+        <h3>{{ ui.universes.infantil.nombre }}</h3>
+        <p class="badge">{{ ui.universes.infantil.edad }}</p>
+        <p>{{ ui.universes.infantil.descripcion }}</p>
+      </a>
+      <a href="/juvenil/" class="card-picker">
+        <h3>{{ ui.universes.juvenil.nombre }}</h3>
+        <p class="badge">{{ ui.universes.juvenil.edad }}</p>
+        <p>{{ ui.universes.juvenil.descripcion }}</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% set catalog = load_data(path="data/_generated_catalog.json", format="json") %}
+{% set books = catalog.books | default(value=[]) %}
+{% if books | length > 0 %}
+  <section class="destacados">
+    <h2>Obras destacadas</h2>
+    <div class="grid grid-2">
+      {% for book in books %}
+        <article class="card">
+          <h3>{{ book.title }}</h3>
+          <p>{{ book.universe }}</p>
+          <p>{{ book.price_ars_formatted }} / {{ book.price_usd_formatted }}</p>
+          <a href="/{{ book.universe }}/{{ book.slug }}/">{{ ui.buttons.go_to_checkout }}</a>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% else %}
+  <section class="vacio">
+    <p>Próximamente nuevas obras en este catálogo.</p>
+  </section>
+{% endif %}
+
+<section class="autoridad">
+  <h2>{{ ui.author.label }}</h2>
+  <p>{{ ui.author.bio }}</p>
+  <a href="/sobre-el-autor/">{{ ui.nav.sobre_el_autor }}</a>
+  <p>{{ ui.pricing.delivery }} · {{ ui.guarantee.title }}</p>
+</section>
+{% endblock %}

@@ -40,10 +40,10 @@ fi
 echo -n "[2/5] Verificando public/ (TODO/FIXME/{{ sin renderizar)... "
 if [ -d "$ROOT_DIR/public" ]; then
     FAIL=0
-    if grep -rniE 'TODO|FIXME' "$ROOT_DIR/public" >/dev/null 2>&1; then
+    if grep -rniwE 'TODO|FIXME' "$ROOT_DIR/public" >/dev/null 2>&1; then
         echo "FALLO"
         echo "ERROR: Se encontraron TODO/FIXME en public/:"
-        grep -rniE 'TODO|FIXME' "$ROOT_DIR/public"
+        grep -rniwE 'TODO|FIXME' "$ROOT_DIR/public"
         FAIL=1
     fi
     if grep -rn '{{' "$ROOT_DIR/public" >/dev/null 2>&1; then

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block universe %}{% if page and page.extra and page.extra.universe %}{{ page.extra.universe }}{% else %}dual{% endif %}{% endblock %}
+
+{% block content %}
+{% set ui = load_data(path="data/ui.toml", format="toml") %}
+{% set commerce = load_data(path="data/commerce.toml", format="toml") %}
+
+<article class="page-content">
+  <h1>{{ page.title }}</h1>
+  {{ page.content | safe }}
+  <section class="confianza">
+    <h2>Confianza comercial</h2>
+    <p>{{ ui.pricing.delivery }}</p>
+    <p>{{ ui.guarantee.text }}</p>
+  </section>
+  <div class="accesos-directos">
+    <a href="/infantil/">{{ ui.nav.infantil }}</a>
+    <a href="/juvenil/">{{ ui.nav.juvenil }}</a>
+  </div>
+</article>
+{% endblock %}

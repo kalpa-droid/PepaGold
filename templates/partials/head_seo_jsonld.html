@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="language" content="es-AR">
-<meta name="description" content="{{ page.description | default(value=config.description) }}">
+{% set _meta_desc %}
+  {% if page and page.description %}{{ page.description }}
+  {% elif section and section.description %}{{ section.description }}
+  {% else %}{{ config.description }}{% endif %}
+{% endset %}
+<meta name="description" content="{{ _meta_desc | trim }}">
 
 {% if page and page.extra and page.extra.book_id %}
   <link rel="canonical" href="{{ config.base_url }}/{{ page.extra.universe }}/{{ page.extra.book_id }}/">
 {% elif section and section.title %}
-  <link rel="canonical" href="{{ config.base_url }}/{{ section.title | lower | replace(pattern=" ", replacement="-") }}/">
+  <link rel="canonical" href="{{ config.base_url }}/{{ section.title | lower | replace(from=" ", to="-") }}/">
 {% else %}
   <link rel="canonical" href="{{ config.base_url }}/">
 {% endif %}

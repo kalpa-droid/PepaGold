@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block universe %}{{ section.extra.universe }}{% endblock %}
+
+{% block content %}
+{% set ui = load_data(path="data/ui.toml", format="toml") %}
+{% set commerce = load_data(path="data/commerce.toml", format="toml") %}
+
+{% set catalog = load_data(path="data/_generated_catalog.json", format="json") %}
+{% set books = catalog.books | default(value=[]) %}
+{% set universe = section.extra.universe %}
+
+<header class="universe-header">
+  <h1>{{ section.title }}</h1>
+  <p>{{ section.description }}</p>
+</header>
+
+{% if books | length > 0 %}
+  <div class="grid grid-3">
+    {% for book in books %}
+      {% if book.universe == universe %}
+        <article class="card">
+          <h3>{{ book.title }}</h3>
+          {% if universe == "infantil" %}
+            <p>{{ book.age_range }} · {{ book.reading_format }}</p>
+            {% if book.audio_tracks_count > 0 %}
+              <p>{{ book.audio_tracks_count }} pistas de audio</p>
+            {% endif %}
+          {% else %}
+            <p>{{ book.age_range }}</p>
+            {% if book.tropes | length > 0 %}
+              <p>{{ book.tropes | join(sep=", ") }}</p>
+            {% endif %}
+          {% endif %}
+          <p>{{ book.price_ars_formatted }} / {{ book.price_usd_formatted }}</p>
+          <a href="/{{ universe }}/{{ book.slug }}/">{{ ui.buttons.go_to_checkout }}</a>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="vacio">
+    <p>Próximamente nuevas obras en este catálogo.</p>
+  </section>
+{% endif %}
+{% endblock %}
