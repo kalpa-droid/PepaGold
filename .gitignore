@@ -1,0 +1,14 @@
+# Ignorar directorio de generación estática (Zola)
+public/
+
+# Ignorar caché y binarios de compilación del motor Rust
+tools/site-guard/target/
+
+# Ignorar entornos virtuales de Python y archivos temporales
+.venv/
+venv/
+.env
+
+# Ignorar caché de Python
+__pycache__/
+*.pyc
