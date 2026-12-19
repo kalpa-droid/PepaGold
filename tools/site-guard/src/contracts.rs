@@ -970,4 +970,77 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
         assert!(html.contains("data-pg-checkout"), "HTML juvenil debe contener data-pg-checkout");
         assert!(html.contains("data-pg-lead"), "HTML juvenil debe contener data-pg-lead");
     }
+
+    // --- Test #34: static/robots.txt habilita bots IA y declara Sitemap coherente con config.toml ---
+    #[test]
+    fn test_robots_txt_habilita_bots_ia_y_sitemap_coincide_con_base_url() {
+        let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(2)
+            .unwrap_or(Path::new("."));
+        let robots_path = project_root.join("static/robots.txt");
+        assert!(robots_path.exists(), "static/robots.txt debe existir");
+        let robots = std::fs::read_to_string(&robots_path)
+            .expect("no se pudo leer static/robots.txt");
+
+        // Permite indexación completa
+        assert!(robots.contains("User-agent: *"), "robots.txt debe declarar User-agent: *");
+        assert!(robots.contains("Allow: /"), "robots.txt debe declarar Allow: /");
+
+        // Bots de respuesta IA (GEO/AEO) habilitados explícitamente
+        for bot in ["OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot"] {
+            assert!(
+                robots.contains(&format!("User-agent: {}\nAllow: /", bot)),
+                "robots.txt debe habilitar explícitamente {bot} con Allow: /"
+            );
+        }
+
+        // Sin Disallow: / global
+        assert!(!robots.contains("Disallow: /"), "robots.txt no debe contener Disallow: / global");
+
+        // Sitemap coincidente con base_url de config.toml
+        let config = std::fs::read_to_string(project_root.join("config.toml"))
+            .expect("no se pudo leer config.toml");
+        let base_url = config
+            .lines()
+            .find(|l| l.trim_start().starts_with("base_url ="))
+            .and_then(|l| l.split('=').nth(1))
+            .map(|v| v.trim().trim_matches('"'))
+            .expect("config.toml debe definir base_url");
+        assert!(
+            robots.contains(&format!("Sitemap: {base_url}/sitemap.xml")),
+            "robots.txt debe declarar Sitemap: {base_url}/sitemap.xml"
+        );
+    }
+
+    // --- Test #35: static/_headers con cabeceras de seguridad, CSP compatible con Meta Pixel y check-all.sh existe ---
+    #[test]
+    fn test_headers_seguridad_csp_facebook_y_check_all_existe() {
+        let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(2)
+            .unwrap_or(Path::new("."));
+        let headers_path = project_root.join("static/_headers");
+        assert!(headers_path.exists(), "static/_headers debe existir");
+        let headers = std::fs::read_to_string(&headers_path)
+            .expect("no se pudo leer static/_headers");
+
+        // Cabeceras de seguridad obligatorias
+        assert!(headers.contains("X-Content-Type-Options: nosniff"),
+            "static/_headers debe incluir X-Content-Type-Options: nosniff");
+        assert!(headers.contains("Referrer-Policy: strict-origin-when-cross-origin"),
+            "static/_headers debe incluir Referrer-Policy: strict-origin-when-cross-origin");
+
+        // Si define CSP, no debe bloquear connect.facebook.net (Píxel de Meta)
+        if headers.contains("Content-Security-Policy:") {
+            assert!(
+                headers.contains("connect.facebook.net"),
+                "CSP definida pero no permite connect.facebook.net: rompería el Píxel de Meta"
+            );
+        }
+
+        // Script maestro check-all.sh debe existir
+        let check_all_path = project_root.join("scripts/check-all.sh");
+        assert!(check_all_path.exists(), "scripts/check-all.sh debe existir");
+    }
 }
