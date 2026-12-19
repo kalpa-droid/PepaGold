@@ -116,6 +116,10 @@ pub struct BookExtra {
     pub sample_chapter_title: Option<String>,
     #[serde(default)]
     pub reading_time_minutes: Option<u32>,
+    #[serde(default)]
+    pub preview_video_file: Option<String>,
+    #[serde(default)]
+    pub preview_video_poster: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -405,6 +409,8 @@ mod tests {
             content_warnings: None,
             sample_chapter_title: None,
             reading_time_minutes: None,
+            preview_video_file: None,
+            preview_video_poster: None,
         }
     }
 
@@ -1042,5 +1048,48 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
         // Script maestro check-all.sh debe existir
         let check_all_path = project_root.join("scripts/check-all.sh");
         assert!(check_all_path.exists(), "scripts/check-all.sh debe existir");
+    }
+
+    // --- Test #36: preview_video_file y preview_video_poster opcionales ---
+    #[test]
+    fn test_preview_video_file_y_poster_opcionales() {
+        let mut extra = valid_extra();
+        extra.preview_video_file = Some("/video/el-regalo-de-la-vida/trailer-30s.mp4".to_string());
+        extra.preview_video_poster = Some("/video/el-regalo-de-la-vida/poster.webp".to_string());
+        assert_eq!(
+            extra.preview_video_file.as_deref(),
+            Some("/video/el-regalo-de-la-vida/trailer-30s.mp4")
+        );
+        assert_eq!(
+            extra.preview_video_poster.as_deref(),
+            Some("/video/el-regalo-de-la-vida/poster.webp")
+        );
+
+        // Default None cuando faltan en el TOML del frontmatter
+        let toml_sin_video = r#"
+book_id = "el-regalo-de-la-vida"
+author = "José Ramiro Burgos"
+universe = "infantil"
+age_range = "4 a 9 años"
+reading_format = "digital"
+pages_count = 30
+audio_tracks_count = 5
+ai_summary = "resumen de prueba con exactamente cuarenta y cinco palabras para validar el rango permitido"
+price_ars = 15000
+price_usd_cents = 2100
+cta_mp_ars_url = "https://mpago.la/x"
+cta_hotmart_url = "https://hotmart.com/x"
+sample_download_url = "https://example.com/sample.pdf"
+cover_image = "img/cover.jpg"
+pack_mockup_image = "img/pack.jpg"
+inside_preview_images = ["img/preview1.jpg"]
+sample_audio_file = "img/audio.mp3"
+sections_enabled = ["hero"]
+value_stack = [{ title = "Item 1", description = "Desc 1" }]
+faqs = [{ question = "Pregunta 1", answer = "Respuesta 1" }]
+"#;
+        let extra_sin: BookExtra = toml::from_str(toml_sin_video).unwrap();
+        assert_eq!(extra_sin.preview_video_file, None);
+        assert_eq!(extra_sin.preview_video_poster, None);
     }
 }

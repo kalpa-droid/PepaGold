@@ -94,6 +94,30 @@ pub fn verify_book_assets(
         }
     }
 
+    // Validación física de los assets de video (tráiler y póster) bajo static/
+    for (field, video) in [
+        ("extra.preview_video_file", &book.preview_video_file),
+        ("extra.preview_video_poster", &book.preview_video_poster),
+    ] {
+        if let Some(video_path) = video {
+            let clean_path = video_path.strip_prefix('/').unwrap_or(video_path);
+            let full_path = static_dir.join(clean_path);
+            if !full_path.exists() {
+                errors.push(ValidationError::new(
+                    field,
+                    &format!("archivo de video no encontrado en static/: {}", video_path),
+                ));
+            } else if let Ok(metadata) = std::fs::metadata(&full_path) {
+                if metadata.len() == 0 {
+                    errors.push(ValidationError::new(
+                        field,
+                        &format!("archivo de video con 0 bytes en static/: {}", video_path),
+                    ));
+                }
+            }
+        }
+    }
+
     if errors.is_empty() {
         Ok(())
     } else {
@@ -212,6 +236,8 @@ mod tests {
             content_warnings: None,
             sample_chapter_title: None,
             reading_time_minutes: None,
+            preview_video_file: None,
+            preview_video_poster: None,
         }
     }
 

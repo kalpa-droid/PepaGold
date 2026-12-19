@@ -4,6 +4,9 @@ public/
 # Dependencias y build de Rust
 tools/site-guard/target/
 
+# Carpeta temporal de descarga e inspección de assets (nunca versionar)
+_inbox/
+
 # Carpetas temporales de skills (no versionar en el repositorio editorial)
 .taste-skill/
 .agents/

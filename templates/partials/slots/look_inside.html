@@ -2,25 +2,48 @@
   <div class="container">
     <h2>Mirá y escuchá por dentro antes de decidir</h2>
 
-    <!-- Hojas A4 sobre mesa de lectura -->
+    <!-- Video comercial (tráiler 30s) -->
+    {% if page.extra.preview_video_file is defined and page.extra.preview_video_file %}
+      <div class="video-presentacion">
+        <video controls preload="none" playsinline poster="{{ page.extra.preview_video_poster }}"
+               class="video-trailer">
+          <source src="{{ page.extra.preview_video_file }}" type="video/mp4">
+          Tu navegador no soporta video HTML5.
+        </video>
+      </div>
+    {% endif %}
+
+    <!-- Galería interactiva de las 5 vistas interiores reales (A4, sin recortes) -->
     <div class="a4-galeria">
       {% for img in page.extra.inside_preview_images %}
         <figure class="a4-hoja">
-          <img src="{{ img }}"
-               alt="Vista interior de {{ page.title }} — lámina A4 para imprimir"
-               loading="lazy">
+          <button class="lightbox-trigger" aria-label="Ampliar vista interior" data-src="{{ img }}">
+            <img src="{{ img }}"
+                 alt="Vista interior de {{ page.title }} — lámina A4 para imprimir"
+                 loading="lazy"
+                 width="900" height="1273">
+          </button>
         </figure>
       {% endfor %}
     </div>
 
-    <!-- Estación de Audiolibro -->
+    <!-- Lightbox ligero y accesible para leer letra grande y preguntas -->
+    <dialog class="lightbox" aria-labelledby="lightbox-titulo" aria-modal="true">
+      <div class="lightbox-contenedor">
+        <h3 id="lightbox-titulo" class="sr-only">Vista ampliada de lámina A4</h3>
+        <button class="lightbox-cerrar" aria-label="Cerrar vista ampliada">✕</button>
+        <img class="lightbox-imagen" src="" alt="Vista ampliada de la lámina">
+      </div>
+    </dialog>
+
+    <!-- Estación de Audiolibro real (muestra de 90s del Cuento 1) -->
     {% if page.extra.sample_audio_file is defined and page.extra.sample_audio_file %}
       <div class="estacion-audio">
         <div class="estacion-badge">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           Audiolibro con código QR
         </div>
-        <p class="estacion-pista">10 pistas de muestra para escuchar antes de comprar</p>
+        <p class="estacion-pista">Muestra de 90 segundos del Cuento 1: El tesoro del museo</p>
         <audio controls preload="none" src="{{ page.extra.sample_audio_file }}" class="audio-full">
           Tu navegador no soporta audio HTML5.
         </audio>
@@ -65,3 +88,28 @@
     {% endif %}
   </div>
 </section>
+
+<script>
+  (function () {
+    var dialog = document.querySelector('dialog.lightbox');
+    var triggers = document.querySelectorAll('.lightbox-trigger');
+    var img = dialog.querySelector('.lightbox-imagen');
+    var cerrar = dialog.querySelector('.lightbox-cerrar');
+    if (!dialog || !img || !cerrar) return;
+    triggers.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        img.src = t.dataset.src;
+        img.alt = t.querySelector('img').alt;
+        dialog.showModal();
+      });
+    });
+    cerrar.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dialog.open) dialog.close();
+    });
+  })();
+</script>

@@ -16,7 +16,7 @@ Total de libros: 2
   Precio USD: 21.00
   URL MP: https://mpago.la/el-regalo-de-la-vida
   URL Hotmart: https://jrbucco2018.hotmart.host/el-regalo-de-la-vida-libro-de-cuentos-para-leer-colorear-y-escuchar-sin-pantallas-4-a-9-anos-57cc87b5-9efd-4732-a38f-024d06d3f9a2
-  IA Resumen: El regalo de la vida de José Ramiro Burgos, sello Editorial Kalpagráfica, libro infantil para niños de 4 a 9 años con 48 páginas en letra grande, 10 pistas de audiolibro narradas con código QR, 35 láminas A4 ahorra-tinta para imprimir, 7 guías de charla familiar, 7 juegos sin pantallas y entrega digital inmediata por correo con garantía de 7 días.
+  IA Resumen: El regalo de la vida de José Ramiro Burgos, sello Editorial Kalpagráfica, libro infantil para niños de 4 a 9 años con 56 páginas en letra grande, 10 pistas de audiolibro narradas con código QR, 35 láminas A4 ahorra-tinta para imprimir, 7 guías de charla familiar, 7 juegos sin pantallas y entrega digital inmediata por correo con garantía de 7 días.
   Secciones: ["hero", "value_stack", "look_inside", "lead_capture_sample", "author_guarantee", "sticky_cta"]
 
 - novela-modelo

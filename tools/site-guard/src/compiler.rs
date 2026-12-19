@@ -463,6 +463,8 @@ pub fn compile_manifest(
                 "price_usd": b.price_usd_formatted,
                 "price_ars_formatted": b.price_ars_formatted,
                 "price_usd_formatted": b.price_usd_formatted,
+                "cta_mp_ars_url": b.cta_mp_ars_url.clone(),
+                "cta_hotmart_url": b.cta_hotmart_url.clone(),
                 "age_range": b.age_range,
                 "reading_format": b.reading_format,
                 "audio_tracks_count": b.audio_tracks_count,

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block universe %}infantil{% endblock %}
+
+{% block content %}
+{% set ui = load_data(path="data/ui.toml", format="toml") %}
+{% set commerce = load_data(path="data/commerce.toml", format="toml") %}
+
+{% set catalog = load_data(path="data/_generated_catalog.json", format="json") %}
+{% set books = catalog.books | default(value=[]) %}
+
+{% set_global libro = false %}
+{% for book in books %}
+  {% if book.book_id == page.extra.book_id %}
+    {% set_global libro = book %}
+  {% endif %}
+{% endfor %}
+
+<article class="muestra-gratis">
+  <header class="muestra-header">
+    <div class="container">
+      <a href="/infantil/el-regalo-de-la-vida/" class="btn btn-outline btn-volver">← Volver a la ficha del libro</a>
+      <h1>Muestra Gratis — {{ page.title }}</h1>
+      <p class="muestra-subtitulo">Probá el Cuento 1 completo antes de comprar.</p>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Estación de audio: cuento completo -->
+    <section class="modulo-audio">
+      <h2>🎧 Escuchá el Cuento 1 completo</h2>
+      <p>El tesoro del museo — audiolibro narrado por José Ramiro Burgos.</p>
+      <audio controls preload="none" src="{{ page.extra.full_story_audio }}" class="audio-completo">
+        Tu navegador no soporta audio HTML5.
+      </audio>
+    </section>
+
+    <!-- Galería de páginas del Cuento 1 + lámina + guía -->
+    <section class="modulo-paginas">
+      <h2>📖 Las páginas del Cuento 1 para leer en grande</h2>
+      <div class="a4-galeria">
+        {% set paginas_muestra = [
+          "/img/el-regalo-de-la-vida/preview-cuento.webp",
+          "/img/el-regalo-de-la-vida/preview-lamina.webp",
+          "/img/el-regalo-de-la-vida/preview-guia.webp"
+        ] %}
+        {% for img in paginas_muestra %}
+          <figure class="a4-hoja">
+            <button class="lightbox-trigger" aria-label="Ampliar página" data-src="{{ img }}">
+              <img src="{{ img }}" alt="Página del Cuento 1 — letra grande para primeros lectores" loading="lazy" width="900" height="1273">
+            </button>
+          </figure>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Lightbox ligero y accesible para leer letra grande y preguntas -->
+    <dialog class="lightbox" aria-labelledby="lightbox-titulo" aria-modal="true">
+      <div class="lightbox-contenedor">
+        <h3 id="lightbox-titulo" class="sr-only">Vista ampliada de página A4</h3>
+        <button class="lightbox-cerrar" aria-label="Cerrar vista ampliada">✕</button>
+        <img class="lightbox-imagen" src="" alt="Vista ampliada de la página">
+      </div>
+    </dialog>
+
+    <!-- Descarga 1 clic del PDF -->
+    <section class="modulo-pdf">
+      <h2>📄 Descargá la Muestra Gratis (PDF A4 para imprimir)</h2>
+      <p>Todas las páginas del Cuento 1 + la lámina del museo + la guía de charla y juego de 5 minutos. Listo para imprimir en casa.</p>
+      <a href="{{ page.extra.pdf_url }}"
+         data-pg-lead
+         class="btn btn-primary btn-block btn-pdf">
+        ↓ Descargar Muestra Gratis en PDF (A4)
+      </a>
+    </section>
+
+    <!-- Caja directa de compra ARS / USD (sin hardcodear precios ni URLs) -->
+    {% if libro %}
+      <section class="modulo-compra">
+        <h2>¿Te gustó el Cuento 1?</h2>
+        <p>Llevate hoy los 7 cuentos + 35 láminas + 10 pistas completas del audiolibro.</p>
+        <div class="compra-dual">
+          <a href="{{ libro.cta_mp_ars_url }}"
+             data-pg-checkout
+             data-pg-currency="ARS"
+             data-pg-value="{{ libro.price_ars }}"
+             class="btn btn-primary btn-block">
+            {{ ui.buttons.cta_ars }} — ${{ libro.price_ars_formatted }} ARS
+          </a>
+          <a href="{{ libro.cta_hotmart_url }}"
+             data-pg-checkout
+             data-pg-currency="USD"
+             data-pg-value="{{ libro.price_usd }}"
+             class="btn btn-outline btn-block">
+            {{ ui.buttons.cta_usd }} — ${{ libro.price_usd_formatted }} USD
+          </a>
+        </div>
+        <p class="texto-garantía">{{ ui.guarantee.text }}</p>
+      </section>
+    {% else %}
+      <p class="texto-vacio">La ficha del libro no está disponible en este momento.</p>
+    {% endif %}
+
+  </div>
+</article>
+
+<script>
+  (function () {
+    var dialog = document.querySelector('dialog.lightbox');
+    var triggers = document.querySelectorAll('.lightbox-trigger');
+    var img = dialog ? dialog.querySelector('.lightbox-imagen') : null;
+    var cerrar = dialog ? dialog.querySelector('.lightbox-cerrar') : null;
+    if (!dialog || !img || !cerrar) return;
+    triggers.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        img.src = t.dataset.src;
+        img.alt = t.querySelector('img').alt;
+        dialog.showModal();
+      });
+    });
+    cerrar.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dialog.open) dialog.close();
+    });
+  })();
+</script>
+
+{% endblock %}

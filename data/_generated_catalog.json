@@ -7,7 +7,9 @@
       "audio_tracks_count": 10,
       "author": "José Ramiro Burgos",
       "book_id": "el-regalo-de-la-vida",
-      "cover_image": "/img/el-regalo-de-la-vida/cover.svg",
+      "cover_image": "/img/el-regalo-de-la-vida/cover.webp",
+      "cta_hotmart_url": "https://jrbucco2018.hotmart.host/el-regalo-de-la-vida-libro-de-cuentos-para-leer-colorear-y-escuchar-sin-pantallas-4-a-9-anos-57cc87b5-9efd-4732-a38f-024d06d3f9a2",
+      "cta_mp_ars_url": "https://mpago.la/el-regalo-de-la-vida",
       "json_ld": [
         {
           "@context": "https://schema.org",
@@ -143,6 +145,8 @@
       "author": "José Ramiro Burgos",
       "book_id": "novela-modelo",
       "cover_image": "/img/novela-modelo/cover.svg",
+      "cta_hotmart_url": "https://jrbucco2018.hotmart.host/novela-modelo-juvenil-misterio-fantasia-adolescentes",
+      "cta_mp_ars_url": "https://mpago.la/novela-modelo",
       "json_ld": [
         {
           "@context": "https://schema.org",
