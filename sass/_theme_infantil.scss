@@ -2,18 +2,20 @@
 // Paridad 1:1 exacta de nombres --pg-* con _theme_juvenil.scss (solo cambian los valores).
 
 [data-universe="infantil"] {
-  --pg-bg-page: #fffbf6;
-  --pg-bg-card: #fffdfa;
-  --pg-bg-elevated: #fff3e6;
-  --pg-text-main: #4a3a2e;
-  --pg-text-muted: #8a6d55;
-  --pg-border-subtle: #e8dccf;
-  --pg-accent-primary: #c8531f;
-  --pg-accent-cta: #e87a2d;
-  --pg-accent-cta-text: #ffffff;
-  --pg-badge-bg: #ffeada;
-  --pg-font-heading: "Georgia", serif;
-  --pg-font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --pg-radius-card: 12px;
-  --pg-shadow-card: 0 4px 12px rgba(200, 83, 31, 0.14);
+  --pg-bg-page: #FAF5EE;
+  --pg-bg-card: #FFFFFF;
+  --pg-bg-elevated: #F3E9DC;
+  --pg-text-main: #241C15;
+  --pg-text-muted: #635346;
+  --pg-border-subtle: #E4D6C3;
+  --pg-border-strong: #CFAF93;
+  --pg-accent-primary: #B84A24;
+  --pg-accent-cta: #1B6B40;
+  --pg-accent-cta-text: #FFFFFF;
+  --pg-badge-bg: #F8E5D6;
+  --pg-font-heading: "Newsreader", Georgia, serif;
+  --pg-font-body: "Figtree", system-ui, sans-serif;
+  --pg-radius-card: 16px;
+  --pg-shadow-card: 0 6px 24px rgba(36,28,21,0.08);
+  --pg-shadow-elevated: 0 14px 36px rgba(184,74,36,0.14);
 }

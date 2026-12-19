@@ -1,14 +1,18 @@
-# Ignorar directorio de generación estática (Zola)
+# Directorio generado por Zola
 public/
 
-# Ignorar caché y binarios de compilación del motor Rust
+# Dependencias y build de Rust
 tools/site-guard/target/
 
-# Ignorar entornos virtuales de Python y archivos temporales
-.venv/
-venv/
-.env
+# Carpetas temporales de skills (no versionar en el repositorio editorial)
+.taste-skill/
+.agents/
+.opencode/
+.impeccable/
+skills-lock.json
 
-# Ignorar caché de Python
-__pycache__/
-*.pyc
+# Editor/OS
+.DS_Store
+*.swp
+*.swo
+*~

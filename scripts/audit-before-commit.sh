@@ -46,10 +46,10 @@ if [ -d "$ROOT_DIR/public" ]; then
         grep -rnwE 'TODO|FIXME' "$ROOT_DIR/public"
         FAIL=1
     fi
-    if grep -rn '{{' "$ROOT_DIR/public" >/dev/null 2>&1; then
+    if grep -rn --binary-files=without-match '{{' "$ROOT_DIR/public" >/dev/null 2>&1; then
         echo "FALLO"
         echo "ERROR: Se encontraron llaves {{ sin renderizar en public/:"
-        grep -rn '{{' "$ROOT_DIR/public"
+        grep -rn --binary-files=without-match '{{' "$ROOT_DIR/public"
         FAIL=1
     fi
     if [ "$FAIL" -eq 0 ]; then

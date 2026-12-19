@@ -1,18 +1,43 @@
 // Tokens base del sistema de diseño PepaGoldLib.
 // Todos los nombres llevan prefijo --pg- y se redefinen 1:1 en cada tema.
+// Tipografías auto-alojadas (CERO Google Fonts externo).
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader/latin.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque/latin.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree/latin.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+  font-style: normal;
+}
+
 :root {
-  --pg-bg-page: #ffffff;
-  --pg-bg-card: #fafafa;
-  --pg-bg-elevated: #f5f5f5;
-  --pg-text-main: #1a1a1a;
-  --pg-text-muted: #666666;
-  --pg-border-subtle: #e0e0e0;
-  --pg-accent-primary: #2c5f2d;
-  --pg-accent-cta: #c8531f;
-  --pg-accent-cta-text: #ffffff;
-  --pg-badge-bg: #e8f0e9;
-  --pg-font-heading: "Georgia", serif;
-  --pg-font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --pg-radius-card: 8px;
-  --pg-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --pg-bg-page: #F7F4EE;
+  --pg-bg-card: #FFFFFF;
+  --pg-bg-elevated: #EFEAE0;
+  --pg-text-main: #1E1B18;
+  --pg-text-muted: #5C554D;
+  --pg-border-subtle: #DDD5C7;
+  --pg-border-strong: #BFAEA0;
+  --pg-accent-primary: #1F5C3F;
+  --pg-accent-cta: #1F5C3F;
+  --pg-accent-cta-text: #FFFFFF;
+  --pg-badge-bg: #E7EFEA;
+  --pg-font-heading: "Newsreader", Georgia, serif;
+  --pg-font-body: "Figtree", system-ui, sans-serif;
+  --pg-radius-card: 12px;
+  --pg-shadow-card: 0 4px 20px rgba(30,27,24,0.06);
+  --pg-shadow-elevated: 0 12px 32px rgba(30,27,24,0.12);
 }

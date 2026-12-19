@@ -2,18 +2,20 @@
 // Paridad 1:1 exacta de nombres --pg-* con _theme_infantil.scss (solo cambian los valores).
 
 [data-universe="juvenil"] {
-  --pg-bg-page: #121216;
-  --pg-bg-card: #1c1c24;
-  --pg-bg-elevated: #262630;
-  --pg-text-main: #e8e4d9;
-  --pg-text-muted: #a8a096;
-  --pg-border-subtle: #3a3444;
-  --pg-accent-primary: #6a5acd;
-  --pg-accent-cta: #9b59b6;
-  --pg-accent-cta-text: #ffffff;
-  --pg-badge-bg: #2d2a38;
-  --pg-font-heading: "Playfair Display", Georgia, serif;
-  --pg-font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --pg-radius-card: 6px;
-  --pg-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --pg-bg-page: #11131A;
+  --pg-bg-card: #191D28;
+  --pg-bg-elevated: #232837;
+  --pg-text-main: #F2EFE9;
+  --pg-text-muted: #B2B8C6;
+  --pg-border-subtle: #2E3548;
+  --pg-border-strong: #46506B;
+  --pg-accent-primary: #E09F3E;
+  --pg-accent-cta: #E09F3E;
+  --pg-accent-cta-text: #11131A;
+  --pg-badge-bg: #282E40;
+  --pg-font-heading: "Bricolage Grotesque", system-ui, sans-serif;
+  --pg-font-body: "Figtree", system-ui, sans-serif;
+  --pg-radius-card: 10px;
+  --pg-shadow-card: 0 10px 28px rgba(0,0,0,0.45);
+  --pg-shadow-elevated: 0 16px 40px rgba(0,0,0,0.65);
 }
