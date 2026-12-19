@@ -4,7 +4,7 @@ Base URL: https://pepagold.com.ar
 Píxel Meta: 
 Garantía: 7 días
 Entrega: Entrega digital inmediata en tu correo
-Total de libros: 1
+Total de libros: 2
 
 ## Catálogo completo
 
@@ -17,5 +17,16 @@ Total de libros: 1
   URL MP: https://mpago.la/el-regalo-de-la-vida
   URL Hotmart: https://jrbucco2018.hotmart.host/el-regalo-de-la-vida-libro-de-cuentos-para-leer-colorear-y-escuchar-sin-pantallas-4-a-9-anos-57cc87b5-9efd-4732-a38f-024d06d3f9a2
   IA Resumen: El regalo de la vida de José Ramiro Burgos, sello Editorial Kalpagráfica, libro infantil para niños de 4 a 9 años con 48 páginas en letra grande, 10 pistas de audiolibro narradas con código QR, 35 láminas A4 ahorra-tinta para imprimir, 7 guías de charla familiar, 7 juegos sin pantallas y entrega digital inmediata por correo con garantía de 7 días.
+  Secciones: ["hero", "value_stack", "look_inside", "lead_capture_sample", "author_guarantee", "sticky_cta"]
+
+- novela-modelo
+  Universo: juvenil
+  Título: Novela Modelo Juvenil
+  Autor: José Ramiro Burgos
+  Precio ARS: 18.900
+  Precio USD: 15.00
+  URL MP: https://mpago.la/novela-modelo
+  URL Hotmart: https://jrbucco2018.hotmart.host/novela-modelo-juvenil-misterio-fantasia-adolescentes
+  IA Resumen: Novela modelo de José Ramiro Burgos, sello Editorial Kalpagráfica, ficción juvenil para lectores +13 años de misterio y fantasía con 240 páginas en formato EPUB + PDF Editorial Digital sin DRM, tropos de enemigos a amantes y escuela de magia, entrega inmediata por correo y garantía de 7 días sin preguntas.
   Secciones: ["hero", "value_stack", "look_inside", "lead_capture_sample", "author_guarantee", "sticky_cta"]
 

@@ -135,6 +135,136 @@
       "title": "El regalo de la vida",
       "tropes": null,
       "universe": "infantil"
+    },
+    {
+      "age_range": "+13 años",
+      "audio_tracks_count": 0,
+      "author": "José Ramiro Burgos",
+      "book_id": "novela-modelo",
+      "json_ld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Book",
+          "author": {
+            "@type": "Person",
+            "name": "José Ramiro Burgos"
+          },
+          "bookFormat": null,
+          "inLanguage": "es-AR",
+          "isbn": null,
+          "name": "Novela Modelo Juvenil",
+          "numberOfPages": null
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "brand": {
+            "@type": "Brand",
+            "name": "José Ramiro Burgos"
+          },
+          "name": "Novela Modelo Juvenil",
+          "offers": [
+            {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "price": "18.900",
+              "priceCurrency": "ARS",
+              "seller": {
+                "@type": "Organization",
+                "name": "Mercado Pago / Transferencia"
+              },
+              "url": "https://mpago.la/novela-modelo"
+            },
+            {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "price": "15.00",
+              "priceCurrency": "USD",
+              "seller": {
+                "@type": "Organization",
+                "name": "Hotmart"
+              },
+              "url": "https://jrbucco2018.hotmart.host/novela-modelo-juvenil-misterio-fantasia-adolescentes"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "item": null,
+              "name": "Inicio",
+              "position": 1
+            },
+            {
+              "@type": "ListItem",
+              "item": null,
+              "name": "Universo Juvenil",
+              "position": 2
+            },
+            {
+              "@type": "ListItem",
+              "item": null,
+              "name": "novela-modelo",
+              "position": 3
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Recibís EPUB y PDF sin DRM por correo, listos para leer en celular, tablet o computadora."
+              },
+              "name": "¿En qué formato recibo la novela?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí, podés leer el Capítulo 1 completo acá mismo antes de decidir comprar la novela entera."
+              },
+              "name": "¿El Capítulo 1 es gratis?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La novela tiene advertencias suaves de peligro y duelo juvenil, adecuadas para lectores +13 años."
+              },
+              "name": "¿Hay contenido sensible para adolescentes?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Es inmediata: recibís los archivos por correo justo después de completar la compra."
+              },
+              "name": "¿Cuánto tarda la entrega?"
+            }
+          ]
+        }
+      ],
+      "price_ars": "18.900",
+      "price_ars_formatted": "18.900",
+      "price_usd": "15.00",
+      "price_usd_formatted": "15.00",
+      "reading_format": "EPUB + PDF Editorial Digital",
+      "slug": "novela-modelo",
+      "title": "Novela Modelo Juvenil",
+      "tropes": [
+        "Enemigos a amantes",
+        "Escuela de magia",
+        "Misterio del pueblo",
+        "Amistad leal"
+      ],
+      "universe": "juvenil"
     }
   ],
   "brand": "Editorial Kalpagráfica",
@@ -161,5 +291,5 @@
       "url": "https://pepagold.com.ar"
     }
   },
-  "total_books": 1
+  "total_books": 2
 }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#1c1c24"/>
+  <rect x="40" y="60" width="320" height="400" fill="#121216" stroke="#3a3444" stroke-width="1"/>
+  <text x="200" y="100" font-family="Playfair Display, Georgia, serif" font-size="20" fill="#e8e4d9" text-anchor="middle">Capítulo 1</text>
+  <text x="200" y="160" font-family="Inter, sans-serif" font-size="13" fill="#a8a096" text-anchor="middle">Vista interior juvenil</text>
+  <rect x="80" y="200" width="240" height="200" fill="#2d2a38" stroke="#6a5acd" stroke-width="1"/>
+</svg>

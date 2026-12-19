@@ -254,10 +254,10 @@ fn validate_frontmatter(fm: &BookFrontmatter) -> Vec<ValidationError> {
         ));
     }
 
-    if fm.extra.audio_tracks_count == 0 {
+    if fm.extra.audio_tracks_count > 0 && fm.extra.sample_audio_file.is_none() {
         errors.push(ValidationError::new(
             "extra.audio_tracks_count",
-            "debe ser mayor a 0",
+            "debe tener sample_audio_file cuando audio_tracks_count > 0",
         ));
     }
 

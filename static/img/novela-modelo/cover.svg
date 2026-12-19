@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#121216"/>
+  <rect x="50" y="100" width="300" height="400" fill="#1c1c24" stroke="#3a3444" stroke-width="2" rx="8"/>
+  <text x="200" y="260" font-family="Playfair Display, Georgia, serif" font-size="22" fill="#e8e4d9" text-anchor="middle">Novela Modelo</text>
+  <text x="200" y="300" font-family="Playfair Display, Georgia, serif" font-size="18" fill="#9b59b6" text-anchor="middle">Juvenil</text>
+  <text x="200" y="340" font-family="Inter, sans-serif" font-size="14" fill="#a8a096" text-anchor="middle">José Ramiro Burgos</text>
+  <text x="200" y="370" font-family="Inter, sans-serif" font-size="12" fill="#6a5acd" text-anchor="middle">Misterio · Fantasía · +13 años</text>
+</svg>

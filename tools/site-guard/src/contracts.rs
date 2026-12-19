@@ -368,6 +368,7 @@ mod tests {
     use super::*;
     use crate::assets;
     use crate::compiler::compile_manifest;
+    use serde_json::Value;
     use std::fs;
     use std::path::Path;
     use std::path::PathBuf;
@@ -882,5 +883,91 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
             "HTML debe contener enlaces data-pg-checkout para InitiateCheckout");
         assert!(html.contains("data-pg-lead"),
             "HTML debe contener enlace data-pg-lead para evento Lead");
+    }
+
+    // --- Test #32: Ficha juvenil novela-modelo — campos juveniles, JSON-LD sin Audiobook ---
+    #[test]
+    fn test_jsonld_novela_modelo_juvenil() {
+        let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(2)
+            .unwrap_or(Path::new("."));
+        let html_path = project_root.join("public/juvenil/novela-modelo/index.html");
+        assert!(html_path.exists(), "public/ debe existir: corri `zola build` antes de cargo test");
+        let html = std::fs::read_to_string(&html_path)
+            .expect("no se pudo leer public/juvenil/novela-modelo/index.html");
+        // Cero llaves sin renderizar
+        assert!(!html.contains("{{"), "no debe haber llaves {{ sin renderizar");
+        assert!(!html.contains("}}"), "no debe haber llaves }} sin renderizar");
+        // Esquemas esperados
+        assert!(html.contains("\"@type\": \"Book\"") || html.contains("\"@type\":\"Book\""),
+            "debe contener esquema Book");
+        assert!(html.contains("\"@type\": \"Product\"") || html.contains("\"@type\":\"Product\""),
+            "debe contener esquema Product");
+        assert!(!html.contains("\"@type\": \"Audiobook\"") && !html.contains("\"@type\":\"Audiobook\""),
+            "NO debe contener esquema Audiobook (audio_tracks_count = 0)");
+        assert!(html.contains("\"@type\": \"FAQPage\"") || html.contains("\"@type\":\"FAQPage\""),
+            "debe contener esquema FAQPage");
+        // Campos juveniles presentes en HTML
+        assert!(html.contains("Enemigos a amantes"), "debe contener tropo 'Enemigos a amantes'");
+        assert!(html.contains("Escuela de magia"), "debe contener tropo 'Escuela de magia'");
+        assert!(html.contains("Advertencias de contenido"), "debe contener bloque de advertencias");
+        assert!(html.contains("La puerta entre los libros"), "debe contener título del Capítulo 1");
+        assert!(html.contains("6 min de lectura estimada"), "debe contener tiempo de lectura");
+        assert!(html.contains("¿Te atrapó el primer capítulo?"), "debe contener CTA de cierre de capítulo");
+        // Precios formateados (unidades reales, no centavos)
+        assert!(html.contains("18.900"), "HTML debe contener precio ARS formateado 18.900");
+        assert!(html.contains("15.00"), "HTML debe contener precio USD formateado 15.00");
+        // data-pg-value en USD debe ser 15.00, no 1500
+        assert!(html.contains("data-pg-value=\"15.00\""), "data-pg-value USD debe ser 15.00");
+        assert!(!html.contains("data-pg-value=\"1500\""), "data-pg-value USD no debe ser 1500 centavos");
+    }
+
+    // --- Test #33: Paridad multi-universo — exactamente 2 libros ---
+    #[test]
+    fn test_paridad_multi_universo_dos_libros() {
+        let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(2)
+            .unwrap_or(Path::new("."));
+        // llms.txt: exactamente 2 libros
+        let llms_txt = std::fs::read_to_string(project_root.join("static/llms.txt"))
+            .expect("static/llms.txt debe existir: corri --pre-build antes de cargo test");
+        assert!(llms_txt.contains("el-regalo-de-la-vida"), "llms.txt debe listar el libro infantil");
+        assert!(llms_txt.contains("novela-modelo"), "llms.txt debe listar el libro juvenil");
+        assert!(llms_txt.contains("infantil"), "llms.txt debe indicar universo infantil");
+        assert!(llms_txt.contains("juvenil"), "llms.txt debe indicar universo juvenil");
+        // Contar líneas de libros (empiezan con "- ")
+        let book_lines: Vec<&str> = llms_txt.lines().filter(|l| l.starts_with("- ")).collect();
+        assert_eq!(book_lines.len(), 2, "llms.txt debe listar exactamente 2 libros, obtuvo {}", book_lines.len());
+
+        // llms-full.txt: ambos títulos y precios exactos
+        let llms_full = std::fs::read_to_string(project_root.join("static/llms-full.txt"))
+            .expect("static/llms-full.txt debe existir: corri --pre-build antes de cargo test");
+        assert!(llms_full.contains("El regalo de la vida"), "llms-full.txt debe contener título infantil");
+        assert!(llms_full.contains("Novela Modelo Juvenil"), "llms-full.txt debe contener título juvenil");
+        assert!(llms_full.contains("24.900"), "llms-full.txt debe contener precio ARS infantil 24.900");
+        assert!(llms_full.contains("21.00"), "llms-full.txt debe contener precio USD infantil 21.00");
+        assert!(llms_full.contains("18.900"), "llms-full.txt debe contener precio ARS juvenil 18.900");
+        assert!(llms_full.contains("15.00"), "llms-full.txt debe contener precio USD juvenil 15.00");
+
+        // catalog.json: válido y con 2 entradas
+        let catalog_json = std::fs::read_to_string(project_root.join("static/catalog.json"))
+            .expect("static/catalog.json debe existir: corri --pre-build antes de cargo test");
+        let catalog: serde_json::Value = serde_json::from_str(&catalog_json)
+            .expect("static/catalog.json debe ser JSON válido");
+        let books = catalog.get("books").and_then(|b| b.as_array())
+            .expect("catalog.json debe tener campo 'books' como array");
+        assert_eq!(books.len(), 2, "catalog.json debe tener exactamente 2 libros, obtuvo {}", books.len());
+
+        // HTML juvenil: título, precios, marcadores de tracking
+        let html_path = project_root.join("public/juvenil/novela-modelo/index.html");
+        let html = std::fs::read_to_string(&html_path)
+            .expect("no se pudo leer public/juvenil/novela-modelo/index.html");
+        assert!(html.contains("Novela Modelo Juvenil"), "HTML juvenil debe contener el título");
+        assert!(html.contains("18.900"), "HTML juvenil debe contener precio ARS 18.900");
+        assert!(html.contains("15.00"), "HTML juvenil debe contener precio USD 15.00");
+        assert!(html.contains("data-pg-checkout"), "HTML juvenil debe contener data-pg-checkout");
+        assert!(html.contains("data-pg-lead"), "HTML juvenil debe contener data-pg-lead");
     }
 }

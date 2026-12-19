@@ -8,11 +8,44 @@
              loading="lazy">
       {% endfor %}
     </div>
-    {% if page.extra.sample_audio_file %}
+    {% if page.extra.sample_audio_file is defined and page.extra.sample_audio_file %}
       <div class="audio-muestra">
         <audio controls preload="none" src="{{ page.extra.sample_audio_file }}">
           Tu navegador no soporta audio HTML5.
         </audio>
+      </div>
+    {% endif %}
+    {% if page.extra.universe == "juvenil" and page.content | length > 0 %}
+      <div class="chapter-reader">
+        {% if page.extra.sample_chapter_title is defined %}
+          <h2>{{ page.extra.sample_chapter_title }}</h2>
+        {% endif %}
+        {% if page.extra.reading_time_minutes is defined %}
+          <p class="reading-time">{{ page.extra.reading_time_minutes }} min de lectura estimada</p>
+        {% endif %}
+        <div class="chapter-body">{{ page.content | safe }}</div>
+        <div class="chapter-cta">
+          <p>¿Te atrapó el primer capítulo? Seguí leyendo la novela completa hoy mismo</p>
+          <a href="{{ page.extra.cta_mp_ars_url }}"
+             data-pg-checkout
+             data-pg-currency="ARS"
+             data-pg-value="{{ page.extra.price_ars }}"
+             class="btn btn-primary">
+            {{ ui.buttons.cta_ars }} — ${{ libro.price_ars_formatted }} ARS
+          </a>
+          <a href="{{ page.extra.cta_hotmart_url }}"
+             data-pg-checkout
+             data-pg-currency="USD"
+             data-pg-value="{{ libro.price_usd_formatted }}"
+             class="btn btn-outline">
+            {{ ui.buttons.cta_usd }} — ${{ libro.price_usd_formatted }} USD
+          </a>
+          <a href="{{ page.extra.sample_download_url }}"
+             data-pg-lead
+             class="btn btn-outline">
+            {{ ui.buttons.free_sample }}
+          </a>
+        </div>
       </div>
     {% endif %}
   </div>
