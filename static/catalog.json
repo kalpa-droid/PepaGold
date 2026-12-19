@@ -1,0 +1,30 @@
+{
+  "author": "José Ramiro Burgos",
+  "base_url": "https://pepagold.com.ar",
+  "books": [],
+  "brand": "Editorial Kalpagráfica",
+  "json_ld_global": {
+    "Organization": {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "logo": null,
+      "name": "Editorial Kalpagráfica",
+      "sameAs": [],
+      "url": "https://pepagold.com.ar"
+    },
+    "Person": {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "José Ramiro Burgos",
+      "url": "https://pepagold.com.ar"
+    },
+    "WebSite": {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "inLanguage": "es_AR",
+      "name": "Editorial Kalpagráfica",
+      "url": "https://pepagold.com.ar"
+    }
+  },
+  "total_books": 0
+}

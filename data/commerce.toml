@@ -1,0 +1,20 @@
+[gateways.ars]
+name = "Mercado Pago / Transferencia"
+label = "Comprar en Pesos Argentinos (Mercado Pago / Transferencia)"
+currency = "ARS"
+
+[gateways.usd]
+name = "Hotmart"
+label = "Comprar Internacional en USD (Hotmart)"
+currency = "USD"
+
+[guarantee]
+days = 7
+refund_text = "Garantía de devolución de 7 días · Reintegro del 100 % sin preguntas"
+delivery = "Entrega digital inmediata en tu correo"
+
+[pricing]
+price_usd_cents_default = 2100
+
+[utm]
+utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "src"]

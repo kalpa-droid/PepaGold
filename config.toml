@@ -1,0 +1,17 @@
+base_url = "https://pepagold.com.ar"
+title = "Editorial Kalpagráfica — Libros Infantiles y Juveniles"
+description = "Editorial independiente de José Ramiro Burgos. Libros infantiles y juveniles con audiolibro y entrega digital inmediata."
+default_language = "es"
+compile_sass = true
+generate_sitemap = true
+build_search_index = false
+
+[extra]
+brand_name = "Editorial Kalpagráfica"
+author_name = "José Ramiro Burgos"
+default_locale = "es_AR"
+meta_pixel_id = ""
+enable_sticky_cta = true
+enable_utm_passthrough = true
+instagram = ""
+facebook = ""
