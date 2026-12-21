@@ -40,7 +40,7 @@
 {% elif page and page.extra and page.extra.cover_image %}
   {% set _og_img = page.extra.cover_image %}
 {% endif %}
-<meta property="og:site_name" content="PepaGold · Editorial Kalpagráfica">
+<meta property="og:site_name" content="PepaGold Ebooks">
 <meta property="og:type" content="{% if section and section.extra and section.extra.book_id %}product{% else %}website{% endif %}">
 <meta property="og:url" content="{{ _canonical }}">
 <meta property="og:title" content="{{ _title | default(value=config.title) | trim }}">

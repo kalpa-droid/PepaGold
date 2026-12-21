@@ -163,6 +163,10 @@ pub struct BookExtra {
     pub companion_book_id: Option<String>,
     #[serde(default)]
     pub intro_audio_file: Option<String>,
+    #[serde(default)]
+    pub publisher: Option<String>,
+    #[serde(default)]
+    pub publisher_logo: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -578,6 +582,8 @@ mod tests {
             preview_carousel: None,
             companion_book_id: None,
             intro_audio_file: None,
+            publisher: None,
+            publisher_logo: None,
         }
     }
 

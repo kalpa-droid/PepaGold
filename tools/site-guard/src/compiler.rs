@@ -46,6 +46,8 @@ pub struct CompiledBook {
     pub title: String,
     pub subtitle: Option<String>,
     pub author: String,
+    pub publisher: Option<String>,
+    pub publisher_logo: Option<String>,
     pub age_range: String,
     pub reading_format: String,
     pub pages_count: u32,
@@ -97,8 +99,8 @@ fn jsonld_organization(config: &SiteConfig) -> Value {
     let store = config.extra.store_name.as_deref().unwrap_or("PepaGold");
     json!({
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": config.extra.brand_name,
+        "@type": "OnlineStore",
+        "name": format!("{store} Ebooks"),
         "alternateName": store,
         "url": config.base_url,
         "logo": format!("{}/icons/icon-512.png", config.base_url),
@@ -120,7 +122,7 @@ fn jsonld_website(config: &SiteConfig) -> Value {
     json!({
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": format!("{} — {}", store, config.extra.brand_name),
+        "name": format!("{store} Ebooks"),
         "url": config.base_url,
         "inLanguage": ["es", "en"],
     })
@@ -130,9 +132,10 @@ fn jsonld_book(
     fm: &BookFrontmatter,
     base_url: &str,
     book_url_rel: &str,
-    brand_name: &str,
+    default_publisher: &str,
     locale: &str,
 ) -> Value {
+    let publisher_name = fm.extra.publisher.as_deref().unwrap_or(default_publisher);
     json!({
         "@context": "https://schema.org",
         "@type": "Book",
@@ -146,7 +149,7 @@ fn jsonld_book(
         },
         "publisher": {
             "@type": "Organization",
-            "name": brand_name,
+            "name": publisher_name,
         },
         "bookFormat": "https://schema.org/EBook",
         "numberOfPages": fm.extra.pages_count,
@@ -204,7 +207,7 @@ fn jsonld_product_offer(
         "description": fm.extra.ai_summary,
         "brand": {
             "@type": "Brand",
-            "name": "Editorial Kalpagráfica",
+            "name": fm.extra.publisher.as_deref().unwrap_or("Editorial Kalpagráfica"),
         },
         "offers": offers,
     })
@@ -490,6 +493,8 @@ fn book_to_json(b: &CompiledBook) -> Value {
         "title": b.title,
         "subtitle": b.subtitle,
         "author": b.author,
+        "publisher": b.publisher,
+        "publisher_logo": b.publisher_logo,
         "price_ars": b.price_ars_formatted,
         "price_usd": b.price_usd_formatted,
         "price_ars_formatted": b.price_ars_formatted,
@@ -688,6 +693,8 @@ pub fn compile_manifest(
                                 title: fm.title.clone(),
                                 subtitle: fm.extra.subtitle.clone(),
                                 author: fm.extra.author.clone(),
+                                publisher: fm.extra.publisher.clone(),
+                                publisher_logo: fm.extra.publisher_logo.clone(),
                                 age_range: fm.extra.age_range.clone(),
                                 reading_format: fm.extra.reading_format.clone(),
                                 pages_count: fm.extra.pages_count,

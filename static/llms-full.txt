@@ -1,6 +1,6 @@
-# PepaGold — Editorial Kalpagráfica
-Autor: José Ramiro Burgos
-Editorial: Editorial Kalpagráfica
+# PepaGold Ebooks — Catálogo Completo
+Tienda: PepaGold Ebooks
+Editorial destacada: Editorial Kalpagráfica
 Base URL: https://pepagold.blog
 Garantía: 7 días
 Entrega: Entrega digital inmediata en tu correo electrónico

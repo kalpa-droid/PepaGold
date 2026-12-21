@@ -1,14 +1,14 @@
 base_url = "https://pepagold.blog"
-title = "PepaGold — Cuentos para Leer y Escuchar · Editorial Kalpagráfica"
-description = "Tienda oficial PepaGold de Editorial Kalpagráfica (José Ramiro Burgos). Leé y escuchá cuentos ilustrados en pantalla completa y descargá los libros imprimibles en PDF + audiolibro."
+title = "PepaGold Ebooks — Cuentos y Audiolibros para Leer y Escuchar"
+description = "Tienda y biblioteca digital de ebooks y audiolibros PepaGold. Lee y escucha muestras ilustradas gratis online y descarga ediciones completas en PDF A4 imprimible con audiolibro."
 default_language = "es"
 compile_sass = true
 generate_sitemap = true
 build_search_index = false
 
 [languages.en]
-title = "PepaGold — Stories to Read & Listen · Editorial Kalpagráfica"
-description = "Official PepaGold store by Editorial Kalpagráfica (José Ramiro Burgos). Read and listen to illustrated family stories in full screen and download printable PDF + audiobook editions."
+title = "PepaGold Ebooks — Illustrated Stories & Audiobooks"
+description = "PepaGold Ebooks digital bookstore and free story reader. Read and listen to illustrated sample stories online and download complete printable PDF + audiobook editions."
 generate_feeds = false
 
 [extra]

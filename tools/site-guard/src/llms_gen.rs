@@ -10,13 +10,13 @@ use std::path::Path;
 pub fn generate_llms_txt(config: &SiteConfig, manifest: &CompiledManifest) -> String {
     let mut out = String::new();
     let store = config.extra.store_name.as_deref().unwrap_or("PepaGold");
-    out.push_str(&format!("# {} — {}\n", store, config.extra.brand_name));
+    out.push_str(&format!("# {} Ebooks\n", store));
     out.push_str(&format!(
-        "> Tienda oficial ({}) de {} por {}. Cuentos ilustrados gratuitos para leer y escuchar online + libros imprimibles en PDF A4 con 35 láminas para colorear y audiolibro de 10 pistas.\n\n",
-        config.base_url, config.extra.brand_name, config.extra.author_name
+        "> Tienda y biblioteca digital de ebooks y audiolibros ({}). Lee y escucha muestras gratuitas online y adquiere ediciones completas en PDF A4 imprimible con audiolibro. Sello editorial destacado en catálogo: {}.\n\n",
+        config.base_url, config.extra.brand_name
     ));
-    out.push_str(&format!("Autor: {}\n", config.extra.author_name));
-    out.push_str(&format!("Editorial: {}\n", config.extra.brand_name));
+    out.push_str(&format!("Tienda: {} Ebooks\n", store));
+    out.push_str(&format!("Editorial actual en catálogo: {}\n", config.extra.brand_name));
     out.push_str(&format!("Base URL: {}\n", config.base_url));
     out.push_str(&format!("Total de libros: {}\n", manifest.total));
     out.push_str(&format!("Total de cuentos (ES+EN): {}\n\n", manifest.total_stories));
@@ -74,9 +74,9 @@ pub fn generate_llms_full_txt(
 ) -> String {
     let mut out = String::new();
     let store = config.extra.store_name.as_deref().unwrap_or("PepaGold");
-    out.push_str(&format!("# {} — {}\n", store, config.extra.brand_name));
-    out.push_str(&format!("Autor: {}\n", config.extra.author_name));
-    out.push_str(&format!("Editorial: {}\n", config.extra.brand_name));
+    out.push_str(&format!("# {} Ebooks — Catálogo Completo\n", store));
+    out.push_str(&format!("Tienda: {} Ebooks\n", store));
+    out.push_str(&format!("Editorial destacada: {}\n", config.extra.brand_name));
     out.push_str(&format!("Base URL: {}\n", config.base_url));
     out.push_str(&format!("Garantía: {} días\n", commerce.guarantee.days));
     out.push_str(&format!("Entrega: {}\n", commerce.guarantee.delivery));

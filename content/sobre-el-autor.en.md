@@ -1,6 +1,6 @@
 +++
-title = "About José Ramiro Burgos & Editorial Kalpagráfica"
-description = "Meet José Ramiro Burgos, founder of Editorial Kalpagráfica, and learn how PepaGold serves as its official store and free story library."
+title = "About PepaGold Ebooks & Publishers"
+description = "Learn how PepaGold Ebooks works as a digital ebook store and open reader, and meet the publishing imprints featured in our catalog such as Editorial Kalpagráfica."
 template = "page.html"
 slug = "sobre-el-autor"
 weight = 1
@@ -8,29 +8,26 @@ weight = 1
 universe = "infantil"
 +++
 
-**José Ramiro Burgos** is the author and founder of **Editorial Kalpagráfica**, an independent publishing house dedicated to creating illustrated reading, audio, and creative experiences for families to share together.
+**PepaGold Ebooks** (`pepagold.blog`) is a **digital bookstore and open reading library for ebooks and audiobooks**, designed so you can read and listen to full sample chapters directly in your browser—or as an installed app—before purchasing any complete edition.
 
-## How PepaGold and Editorial Kalpagráfica work together
+## How digital delivery turns into a screen-free paper ritual
 
-* **Editorial Kalpagráfica** is our **publishing imprint**: where every collection is written, illustrated, culturally adapted in Spanish and English, and recorded as a warm family audiobook.
-* **PepaGold** (`pepagold.blog`) is the **official store and open story library** of Editorial Kalpagráfica: where families can read and listen to full sample stories for free and purchase the complete printable editions.
+Our illustrated children's editions are delivered instantly via email while keeping screens away from children's reading time:
 
-## How our "screen-free" ritual works with a digital download
+1. **Parents download once:** right after checkout you receive the **printable PDF** (US Letter & A4 compatible, large early-reader print, and ink-saving coloring pages) plus all audiobook tracks.
+2. **Kids read and color on real paper:** print the complete book—or just tonight's pages—to share under the reading lamp.
+3. **Screen-off audio narration:** play the audiobook from the PDF link or QR code and lock the phone screen so children listen with their imagination.
 
-Our books are delivered digitally for instant access worldwide, while keeping screens out of your children's bedtime routine:
+## Featured Publishing Imprints
 
-1. **Parents download once:** right after checkout, you receive the **56-page printable PDF** (compatible with US Letter and A4 paper, featuring large early-reader print and 35 ink-saving coloring sheets) plus all **10 audiobook tracks**.
-2. **Kids read and color on real paper:** print the full book at home—or just the pages for tonight—to read together under the lamp and color with pencils.
-3. **Screen-off audio narration:** start the audiobook via the PDF link or QR code and lock your phone screen so children listen with their imagination instead of staring at a display.
+### Editorial Kalpagráfica
+An independent publishing house founded by author **José Ramiro Burgos**, currently featured on PepaGold Ebooks with two culturally adapted bilingual collections (English & Spanish) for **ages 4 to 9**:
 
-## Available collections (Ages 4 to 9)
+* **[The Gift of Life](/en/infantil/el-regalo-de-la-vida/)** — 7 everyday stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 coloring pages, 7 talk guides, 7 five-minute games, and a 10-track audiobook (`$21.00 USD`).
+* **[The Seven Stars of Christmas](/en/infantil/las-siete-estrellas-de-navidad/)** — Special holiday edition with 7 Christmas stories, 35 coloring pages, guides, games, Guardian Diploma, and a 10-track audiobook (`$21.00 USD`).
 
-* **[The Gift of Life](/en/infantil/el-regalo-de-la-vida/)** — 7 heartwarming everyday stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 coloring pages, 7 talk guides, 7 five-minute games, and a 10-track audiobook (`$21.00 USD`).
-* **[The Seven Stars of Christmas](/en/infantil/las-siete-estrellas-de-navidad/)** — Special holiday edition with 7 Christmas stories of waiting, gratitude, and kindness, 35 coloring pages, guides, games, Guardian Diploma, and a 10-track audiobook (`$21.00 USD`).
-* **[Explore all Children's Collections](/en/infantil/)** — also available in native Spanish ([Colecciones Infantiles](/infantil/)).
+## Upcoming collections & imprints
 
-## Upcoming collections
+PepaGold Ebooks is built to grow with new reading categories (including upcoming young-reader titles +13) and additional publishing imprints and independent authors.
 
-New children's editions and upcoming young-reader titles (+13) from **Editorial Kalpagráfica** are currently **in editorial preparation** and will appear on PepaGold upon release.
-
-Every published edition includes instant email delivery through Hotmart (with automatic local-currency checkout worldwide) and an **unconditional 7-day money-back guarantee**.
+Every purchase on PepaGold Ebooks is securely processed worldwide by Hotmart (with automatic local currency support) and protected by an **unconditional 7-day money-back guarantee**.

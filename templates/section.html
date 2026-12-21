@@ -11,7 +11,7 @@
 <section class="ck-section">
   <div class="ck-container">
     <div class="ck-head">
-      <span class="ck-eyebrow">{{ ui.app.brand_relation }}</span>
+      <span class="ck-eyebrow">{{ ui.app.store_label }}</span>
       <h1>{{ section.title }}</h1>
       {% if section.content %}
         <div class="ck-section-sub">{{ section.content | safe }}</div>
@@ -28,7 +28,7 @@
               <img src="/img/{{ book.book_id }}/{{ _lang }}/pack-mockup.webp" alt="{{ book.title }}" width="480" height="480" loading="lazy">
             </a>
             <div class="catalog-book-body">
-              <span class="ck-eyebrow">{{ book.age_range }}</span>
+              <span class="ck-eyebrow">{{ book.age_range }}{% if book.publisher %} · {{ book.publisher }}{% endif %}</span>
               <h2>{{ book.title }}</h2>
               {% if book.subtitle %}<p class="catalog-book-sub">{{ book.subtitle }}</p>{% endif %}
               <p class="catalog-book-format">{{ book.reading_format }}</p>

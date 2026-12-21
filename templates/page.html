@@ -9,8 +9,10 @@
 <section class="ck-section">
   <div class="ck-container ck-narrow">
     <div class="editorial-head">
-      <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="140" height="28" class="kalpa-imprint-svg">
-      <span class="ck-eyebrow">{{ ui.app.brand_relation }}</span>
+      <div class="editorial-store-row">
+        <img src="/img/brand/pepagold-badge.svg" alt="PepaGold Ebooks" width="34" height="34" class="topbar-logo">
+        <span class="ck-eyebrow" style="margin:0;">{{ ui.app.store_label }}</span>
+      </div>
       <h1>{{ page.title }}</h1>
     </div>
 
@@ -23,8 +25,8 @@
       <a href="{{ _home_url }}" class="btn-ghost">{{ ui.app.read_label }}</a>
     </div>
 
-    <nav class="reader-colophon" aria-label="PepaGold">
-      <span>{{ ui.app.brand_relation }}</span>
+    <nav class="reader-colophon" aria-label="PepaGold Ebooks">
+      <span>{{ ui.app.store_label }}</span>
       <span aria-hidden="true">·</span>
       <a href="{{ _catalog_url }}">{{ ui.app.catalog_link_label }}</a>
     </nav>

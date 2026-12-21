@@ -12,6 +12,8 @@
   --app-terra: #A84316;
   --app-terra-dark: #8B350F;
   --app-accent-text: #9A3B12;
+  --app-brand-pepa: #9A7226;
+  --app-brand-gold: #A84316;
   --app-gold: #C9A25B;
   --app-green: #1B6B40;
   --app-green-dark: #145331;
@@ -30,6 +32,8 @@ html[data-lamp="night"] {
   --app-terra: #A84316;
   --app-terra-dark: #8B350F;
   --app-accent-text: #F5B882;
+  --app-brand-pepa: #E5BE73;
+  --app-brand-gold: #F28C5A;
   --app-bar-bg: rgba(18, 24, 32, 0.92);
   --app-dock-bg: rgba(12, 16, 22, 0.96);
   --app-dock-ink: #FDF6E8;
@@ -123,13 +127,104 @@ header.app-topbar {
 }
 
 .topbar-wordmark {
-  height: 24px;
+  height: 22px;
   width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.pg-word-pepa {
+  fill: var(--app-brand-pepa);
+  transition: fill 0.2s ease;
+}
+
+.pg-word-gold {
+  fill: var(--app-brand-gold);
+  transition: fill 0.2s ease;
+}
+
+.topbar-store-sep {
+  width: 1px;
+  height: 15px;
+  background: var(--app-border);
+  margin: 0 0.1rem;
+  flex-shrink: 0;
+}
+
+.topbar-store-tag {
+  font-family: var(--pg-font-body);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+  line-height: 1;
+}
+
+.drawer-store-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.drawer-store-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   display: block;
 }
 
-html[data-lamp="night"] .topbar-wordmark {
-  filter: brightness(1.38) saturate(1.12);
+.drawer-store-name {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+}
+
+.ck-publisher-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.ck-publisher-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--app-muted);
+}
+
+.kalpa-imprint-subtle {
+  height: 17px;
+  opacity: 0.86;
+}
+
+.closing-store-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 0.9rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+.end-buy-publisher {
+  font-size: 0.82rem;
+  color: rgba(253, 249, 241, 0.84) !important;
+  margin: 0 0 0.55rem !important;
+}
+
+.end-buy-publisher strong {
+  color: #FDF9F1;
+  font-weight: 700;
+}
+
+.editorial-store-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .kalpa-imprint-svg {
@@ -2244,6 +2339,8 @@ body.app-body .ck-closing .ck-colophon a {
   }
   .topbar-brand-text,
   .topbar-wordmark,
+  .topbar-store-sep,
+  .topbar-store-tag,
   .install-label,
   .topbar-fs,
   .cta-full,

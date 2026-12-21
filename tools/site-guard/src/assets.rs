@@ -256,6 +256,8 @@ mod tests {
             preview_carousel: None,
             companion_book_id: None,
             intro_audio_file: None,
+            publisher: None,
+            publisher_logo: None,
         }
     }
 

@@ -1,5 +1,5 @@
 +++
-title = "PepaGold — Cuentos Ilustrados, Audiolibros y Láminas Imprimibles (4 a 9 años)"
-description = "PepaGold es la tienda oficial de Editorial Kalpagráfica (José Ramiro Burgos). Lee y escucha gratis un cuento completo, o adquiere los libros en PDF A4 imprimible con 35 láminas para colorear y audiolibro."
+title = "PepaGold Ebooks — Cuentos Ilustrados, Audiolibros y Láminas Imprimibles"
+description = "Tienda y biblioteca digital PepaGold Ebooks. Lee y escucha gratis muestras completas de cuentos ilustrados, o adquiere los ebooks imprimibles en PDF A4 con láminas para colorear y audiolibro."
 template = "index.html"
 +++

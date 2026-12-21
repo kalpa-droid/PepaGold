@@ -6,7 +6,10 @@
 <aside id="library-drawer" class="library-drawer" role="dialog" aria-modal="true" aria-labelledby="library-drawer-title" hidden>
   <div class="drawer-head">
     <div>
-      <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="118" height="23" class="drawer-kalpa-seal">
+      <div class="drawer-store-row">
+        <img src="/img/brand/pepagold-badge.svg" alt="PepaGold Ebooks" width="24" height="24" class="drawer-store-icon">
+        <span class="drawer-store-name">{{ ui.app.store_label }}</span>
+      </div>
       <h2 id="library-drawer-title">{{ ui.app.drawer_title }}</h2>
       <p class="drawer-sub">{{ ui.app.drawer_subtitle }}</p>
     </div>
@@ -27,7 +30,7 @@
               <img src="{{ book.cover_image }}" alt="{{ book.title }}" width="64" height="36" loading="lazy" class="drawer-book-cover">
               <div class="drawer-book-meta">
                 <h4>{{ book.title }}</h4>
-                <span class="drawer-book-age">{{ book.age_range }}{% if book.stories and book.stories | length > 0 %} · {{ book.stories | length }} {{ ui.app.stories_word }}{% endif %}</span>
+                <span class="drawer-book-age">{{ book.age_range }}{% if book.stories and book.stories | length > 0 %} · {{ book.stories | length }} {{ ui.app.stories_word }}{% endif %}{% if book.publisher %} · {{ book.publisher }}{% endif %}</span>
               </div>
               <a href="{{ book.url }}" class="drawer-book-buy" data-pg-origin="drawer-{{ book.book_id }}">{{ ui.app.buy_edition_label }}</a>
             </div>

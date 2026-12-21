@@ -1,6 +1,6 @@
 +++
-title = "Children's Collections — PepaGold · Editorial Kalpagráfica"
-description = "Printable PDF storybooks, ink-saving coloring sheets, and warm family audiobooks for children ages 4 to 9."
+title = "Children's Collections — PepaGold Ebooks"
+description = "Children's ebooks catalog on PepaGold Ebooks: printable PDF storybooks, ink-saving coloring sheets, and warm family audiobooks for ages 4 to 9."
 template = "section.html"
 sort_by = "weight"
 [extra]
@@ -8,4 +8,4 @@ universe = "infantil"
 weight = 1
 +++
 
-**PepaGold** is the official store and digital library of **Editorial Kalpagráfica** (founded by José Ramiro Burgos). Every collection is crafted for families with children **ages 4 to 9**: parents download the printable PDF and audio tracks once, so children can read and color on real paper and listen to the audiobook with the screen turned off.
+On **PepaGold Ebooks**, you can read and listen to full sample stories before choosing your next edition. Every children's bundle (**ages 4 to 9**) pairs an instant digital download for parents with real paper reading, coloring, and screen-off audiobook listening for kids.

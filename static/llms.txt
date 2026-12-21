@@ -1,8 +1,8 @@
-# PepaGold — Editorial Kalpagráfica
-> Tienda oficial (https://pepagold.blog) de Editorial Kalpagráfica por José Ramiro Burgos. Cuentos ilustrados gratuitos para leer y escuchar online + libros imprimibles en PDF A4 con 35 láminas para colorear y audiolibro de 10 pistas.
+# PepaGold Ebooks
+> Tienda y biblioteca digital de ebooks y audiolibros (https://pepagold.blog). Lee y escucha muestras gratuitas online y adquiere ediciones completas en PDF A4 imprimible con audiolibro. Sello editorial destacado en catálogo: Editorial Kalpagráfica.
 
-Autor: José Ramiro Burgos
-Editorial: Editorial Kalpagráfica
+Tienda: PepaGold Ebooks
+Editorial actual en catálogo: Editorial Kalpagráfica
 Base URL: https://pepagold.blog
 Total de libros: 2
 Total de cuentos (ES+EN): 28

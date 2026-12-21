@@ -31,13 +31,11 @@
   <section class="ck-hero">
     <div class="ck-container ck-hero-grid">
       <div class="ck-hero-header">
-        <div class="ck-imprint-row">
-          <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="128" height="25" class="kalpa-imprint-svg">
-          <span class="ck-brand-rel">{{ ui.app.brand_relation }}</span>
-          {% if _e.badge_label %}
+        {% if _e.badge_label %}
+          <div class="ck-imprint-row">
             <span class="ck-badge">✨ {{ _e.badge_label }}</span>
-          {% endif %}
-        </div>
+          </div>
+        {% endif %}
 
         <h1 class="ck-title">{{ section.title }}</h1>
         <p class="ck-format-line">{{ _e.reading_format }}</p>
@@ -58,7 +56,7 @@
                fetchpriority="high">
         </div>
         {% if _e.subtitle %}
-          <p class="ck-cover-caption">{{ _e.subtitle }} · {{ _e.author }}</p>
+          <p class="ck-cover-caption">{{ _e.subtitle }} · {{ _e.author }}{% if _e.publisher %} · {{ _e.publisher }}{% endif %}</p>
         {% endif %}
       </div>
 
@@ -292,10 +290,17 @@
   <section class="ck-section">
     <div class="ck-container ck-narrow">
       <div class="ck-author-card">
-        <img src="/img/brand/jose-ramiro-burgos.webp" alt="José Ramiro Burgos — Editorial Kalpagráfica" width="120" height="120" loading="lazy">
+        <img src="/img/brand/jose-ramiro-burgos.webp" alt="{{ _e.author | default(value=ui.author.name) }}" width="120" height="120" loading="lazy">
         <div>
-          <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="118" height="23" class="kalpa-imprint-svg">
-          <h3>{{ ui.author.name }}</h3>
+          {% if _e.publisher_logo %}
+            <div class="ck-publisher-credit">
+              <span class="ck-publisher-label">{{ ui.app.published_by }}</span>
+              <img src="{{ _e.publisher_logo }}" alt="{{ _e.publisher | default(value='Editorial Kalpagráfica') }}" width="96" height="19" class="kalpa-imprint-svg kalpa-imprint-subtle">
+            </div>
+          {% elif _e.publisher %}
+            <span class="ck-author-label">{{ ui.app.published_by }} {{ _e.publisher }}</span>
+          {% endif %}
+          <h3>{{ _e.author | default(value=ui.author.name) }}</h3>
           {% if _e.author_quote %}
             <blockquote>“{{ _e.author_quote }}”</blockquote>
           {% else %}
@@ -329,7 +334,7 @@
   <!-- 8. CIERRE FINAL -->
   <section class="ck-section ck-closing" id="ck-closing-cta">
     <div class="ck-container ck-narrow ck-center">
-      <img src="/img/brand/kalpagrafica-logo-light.svg" alt="Editorial Kalpagráfica" width="148" height="29" class="closing-kalpa-logo">
+      <img src="/img/brand/pepagold-badge.svg" alt="PepaGold Ebooks" width="44" height="44" class="closing-store-badge" loading="lazy">
       <h2>{{ _e.closing_headline | default(value=section.title) }}</h2>
       {% if _e.author_quote %}<p class="ck-closing-lead">{{ _e.author_quote }}</p>{% endif %}
       <div class="ck-closing-actions">
@@ -343,8 +348,8 @@
         </a>
       </div>
       <p class="ck-micro-trust">🔒 {{ ui.legal.notice }}</p>
-      <p class="ck-copy">{{ ui.footer.rights }}</p>
-      <nav class="ck-colophon" aria-label="PepaGold">
+      <p class="ck-copy">{{ ui.footer.rights }}{% if _e.publisher %} · {{ ui.app.published_by }} {{ _e.publisher }}{% endif %}</p>
+      <nav class="ck-colophon" aria-label="PepaGold Ebooks">
         <a href="{{ '/en/infantil/' if _lang == 'en' else '/infantil/' }}">{{ ui.app.catalog_link_label }}</a>
         <span aria-hidden="true">·</span>
         <a href="{{ '/en/sobre-el-autor/' if _lang == 'en' else '/sobre-el-autor/' }}">{{ ui.app.about_author_link }}</a>

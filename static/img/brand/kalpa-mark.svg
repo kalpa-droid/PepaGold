@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Editorial Kalpagráfica">
-  <rect width="128" height="128" rx="28" fill="#12313F"/>
-  <rect x="6" y="6" width="116" height="116" rx="23" fill="none" stroke="#C9A25B" stroke-opacity="0.45" stroke-width="2"/>
-  <text x="26" y="88" fill="#FDF8F0" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700">k</text>
-  <path d="M88 26 L94 44 L112 50 L94 56 L88 74 L82 56 L64 50 L82 44 Z" fill="#C9A25B"/>
-</svg>
