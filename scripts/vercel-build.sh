@@ -8,7 +8,7 @@ set -euo pipefail
 
 ZOLA_VERSION="0.23.6"
 
-if command -v zola >/dev/null 2>&1; then
+if command -v zola >/dev/null 2>&1 && [ "$(zola --version 2>/dev/null || true)" = "zola ${ZOLA_VERSION}" ]; then
   ZOLA_BIN="$(command -v zola)"
 else
   ARCH="$(uname -m)"
