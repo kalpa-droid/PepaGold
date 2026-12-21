@@ -1,0 +1,57 @@
+{# library_drawer.html — Auto-generado desde catalog.categories_by_lang (ES/EN) #}
+{% set _lang = lang | default(value="es") %}
+{% set _categories = catalog.categories_by_lang | get(key=_lang, default=catalog.categories_by_lang.es) %}
+
+<div id="library-backdrop" class="drawer-backdrop" hidden></div>
+<aside id="library-drawer" class="library-drawer" role="dialog" aria-modal="true" aria-labelledby="library-drawer-title" hidden>
+  <div class="drawer-head">
+    <div>
+      <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="118" height="23" class="drawer-kalpa-seal">
+      <h2 id="library-drawer-title">{{ ui.app.drawer_title }}</h2>
+      <p class="drawer-sub">{{ ui.app.drawer_subtitle }}</p>
+    </div>
+    <button type="button" id="library-close" class="drawer-close" aria-label="{{ ui.app.close_btn }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    {% for cat in _categories %}
+      <section class="drawer-category" data-category="{{ cat.id }}">
+        <h3 class="drawer-cat-title">{{ cat.label }}</h3>
+        {% for book in cat.books %}
+          <div class="drawer-book">
+            <div class="drawer-book-header">
+              <img src="{{ book.cover_image }}" alt="{{ book.title }}" width="64" height="36" loading="lazy" class="drawer-book-cover">
+              <div class="drawer-book-meta">
+                <h4>{{ book.title }}</h4>
+                <span class="drawer-book-age">{{ book.age_range }}{% if book.stories and book.stories | length > 0 %} · {{ book.stories | length }} {{ ui.app.stories_word }}{% endif %}</span>
+              </div>
+              <a href="{{ book.url }}" class="drawer-book-buy">{{ ui.app.buy_edition_label }}</a>
+            </div>
+
+            {% if book.stories and book.stories | length > 0 %}
+              <ul class="drawer-story-list">
+                {% for st in book.stories %}
+                  {% set _is_active = _active_story_id and _active_story_id == st.story_id %}
+                  <li>
+                    <a href="{{ st.url }}" class="drawer-story-item{% if _is_active %} is-active{% endif %}"{% if _is_active %} aria-current="page"{% endif %}>
+                      <span class="ds-num">{% if st.story_num < 10 %}0{% endif %}{{ st.story_num }}</span>
+                      <span class="ds-text">
+                        <strong>{{ st.title }}</strong>
+                        <small>{{ st.gift_subtitle }}</small>
+                      </span>
+                      <span class="ds-pill">{{ st.value_pill }}</span>
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
+</aside>

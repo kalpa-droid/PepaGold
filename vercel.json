@@ -1,0 +1,76 @@
+{
+  "buildCommand": "bash scripts/vercel-build.sh",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.pepagold.blog" }],
+      "destination": "https://pepagold.blog/$1",
+      "permanent": true
+    },
+    { "source": "/es", "destination": "/", "permanent": true },
+    { "source": "/es/:path*", "destination": "/", "permanent": true },
+    { "source": "/mx", "destination": "/", "permanent": true },
+    { "source": "/mx/:path*", "destination": "/", "permanent": true },
+    { "source": "/us", "destination": "/en/", "permanent": true },
+    { "source": "/us/:path*", "destination": "/en/", "permanent": true },
+    { "source": "/de/:path*", "destination": "/en/", "permanent": true },
+    { "source": "/fr/:path*", "destination": "/en/", "permanent": true },
+    { "source": "/it/:path*", "destination": "/en/", "permanent": true },
+    { "source": "/pt/:path*", "destination": "/", "permanent": true },
+    { "source": "/ru/:path*", "destination": "/en/", "permanent": true },
+    { "source": "/zh/:path*", "destination": "/en/", "permanent": true },
+    { "source": "/blog", "destination": "/", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/", "permanent": true },
+    { "source": "/admin/:path*", "destination": "/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/audio/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/icons/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/samples/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

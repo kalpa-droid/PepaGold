@@ -104,7 +104,7 @@ fi
 echo -n "[4/5] Verificando paridad content/ ↔ static/llms.txt... "
 if [ -d "$ROOT_DIR/content" ] && [ -f "$ROOT_DIR/static/llms.txt" ]; then
     FAIL=0
-    BOOKS_CONTENT=$(find "$ROOT_DIR/content" -type f -name index.md 2>/dev/null | wc -l)
+    BOOKS_CONTENT=$(find "$ROOT_DIR/content" -mindepth 3 -maxdepth 3 -type f \( -name "_index.md" -o -name "index.md" \) 2>/dev/null | wc -l)
     BOOKS_LLMS=$(grep -cE '^- ' "$ROOT_DIR/static/llms.txt" 2>/dev/null || echo "0")
     if [ "$BOOKS_CONTENT" -ne "$BOOKS_LLMS" ]; then
         echo "FALLO"

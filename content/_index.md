@@ -1,15 +1,5 @@
 +++
-title = "Editorial Kalpagráfica"
-description = "Libros infantiles y juveniles de José Ramiro Burgos. Lectura, audio y arte sin pantallas."
+title = "PepaGold — Cuentos Ilustrados y Audiolibros para Leer en Familia (4 a 9 años)"
+description = "Leé y escuchá gratis cuentos ilustrados de Editorial Kalpagráfica (José Ramiro Burgos) en pantalla completa, o descargá los libros imprimibles en PDF A4 con 35 láminas para colorear y audiolibro."
 template = "index.html"
-sort_by = "weight"
-[extra]
-universe = "dual"
-weight = 1
 +++
-
-# Editorial Kalpagráfica
-
-Bienvenido a la editorial independiente de **José Ramiro Burgos**. Publicamos libros infantiles y juveniles con entrega digital inmediata, audiolibro y materiales para imprimir en casa.
-
-Elegí tu universo y empezá a leer:

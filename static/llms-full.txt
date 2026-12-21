@@ -1,32 +1,85 @@
-## Editorial Kalpagráfica
+# PepaGold — Editorial Kalpagráfica
 Autor: José Ramiro Burgos
-Base URL: https://pepagold.com.ar
-Píxel Meta: 
+Editorial: Editorial Kalpagráfica
+Base URL: https://pepagold.blog
 Garantía: 7 días
-Entrega: Entrega digital inmediata en tu correo
+Entrega: Entrega digital inmediata en tu correo electrónico
 Total de libros: 2
+Total de cuentos (ES+EN): 28
 
-## Catálogo completo
+## Catálogo completo (Español)
 
 - el-regalo-de-la-vida
   Universo: infantil
   Título: El regalo de la vida
   Autor: José Ramiro Burgos
-  Precio ARS: 24.900
-  Precio USD: 21.00
-  URL MP: https://mpago.la/el-regalo-de-la-vida
-  URL Hotmart: https://jrbucco2018.hotmart.host/el-regalo-de-la-vida-libro-de-cuentos-para-leer-colorear-y-escuchar-sin-pantallas-4-a-9-anos-57cc87b5-9efd-4732-a38f-024d06d3f9a2
-  IA Resumen: El regalo de la vida de José Ramiro Burgos, sello Editorial Kalpagráfica, libro infantil para niños de 4 a 9 años con 56 páginas en letra grande, 10 pistas de audiolibro narradas con código QR, 35 láminas A4 ahorra-tinta para imprimir, 7 guías de charla familiar, 7 juegos sin pantallas y entrega digital inmediata por correo con garantía de 7 días.
-  Secciones: ["hero", "value_stack", "look_inside", "lead_capture_sample", "author_guarantee", "sticky_cta"]
+  Precio USD: $21.00
+  URL Ficha: https://pepagold.blog/infantil/el-regalo-de-la-vida/
+  URL Hotmart: https://pay.hotmart.com/H108728885M
+  Cuentos: 7
+  IA Resumen: El regalo de la vida es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, creado por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Reúne 7 cuentos de Carlita, José, su abuela y su tortuga Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos sin pantallas.
 
-- novela-modelo
-  Universo: juvenil
-  Título: Novela Modelo Juvenil
+- las-siete-estrellas-de-navidad
+  Universo: infantil
+  Título: Las siete estrellas de Navidad
   Autor: José Ramiro Burgos
-  Precio ARS: 18.900
-  Precio USD: 15.00
-  URL MP: https://mpago.la/novela-modelo
-  URL Hotmart: https://jrbucco2018.hotmart.host/novela-modelo-juvenil-misterio-fantasia-adolescentes
-  IA Resumen: Novela modelo de José Ramiro Burgos, sello Editorial Kalpagráfica, ficción juvenil para lectores +13 años de misterio y fantasía con 240 páginas en formato EPUB + PDF Editorial Digital sin DRM, tropos de enemigos a amantes y escuela de magia, entrega inmediata por correo y garantía de 7 días sin preguntas.
-  Secciones: ["hero", "value_stack", "look_inside", "lead_capture_sample", "author_guarantee", "sticky_cta"]
+  Precio USD: $21.00
+  URL Ficha: https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/
+  URL Hotmart: https://pay.hotmart.com/A109090205S
+  Cuentos: 7
+  IA Resumen: Las siete estrellas de Navidad es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, escrito por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Incluye 7 cuentos navideños de Carlita, José, Don Aurelio y Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos.
 
+
+## English Catalog
+
+- el-regalo-de-la-vida
+  Category: infantil
+  Title: The Gift of Life
+  Author: José Ramiro Burgos
+  Price USD: $21.00
+  Book URL: https://pepagold.blog/en/infantil/el-regalo-de-la-vida/
+  URL Hotmart: https://pay.hotmart.com/D108738252Y
+  Stories: 7
+  Summary: The Gift of Life is a 56-page printable PDF storybook with a complete 10-track audiobook, created by José Ramiro Burgos at Editorial Kalpagráfica for children ages 4 to 9. It includes 7 stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 screen-free five-minute games.
+
+- las-siete-estrellas-de-navidad
+  Category: infantil
+  Title: The Seven Stars of Christmas
+  Author: José Ramiro Burgos
+  Price USD: $21.00
+  Book URL: https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/
+  URL Hotmart: https://pay.hotmart.com/P109091093Q
+  Stories: 7
+  Summary: The Seven Stars of Christmas is a 56-page printable PDF storybook with a 10-track audiobook, written by José Ramiro Burgos at Editorial Kalpagráfica for ages 4 to 9. It features 7 holiday stories starring Clara, Leo, Grandma, Mr. Arthur, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 five-minute games.
+
+
+## Índice completo de cuentos gratuitos con audio (ES + EN)
+
+* [ES] #1 El tesoro del museo — El regalo de las raíces | Lectura: https://pepagold.blog/infantil/el-regalo-de-la-vida/01-el-tesoro-del-museo/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/es/01-01-el-tesoro-del-museo.mp3
+* [EN] #1 The Museum Treasure — The Gift of Roots | Lectura: https://pepagold.blog/en/infantil/el-regalo-de-la-vida/01-the-museum-treasure/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/en/01-01-the-museum-treasure.mp3
+* [ES] #2 El libro perdido — El regalo de la atención | Lectura: https://pepagold.blog/infantil/el-regalo-de-la-vida/02-el-libro-perdido/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/es/02-02-el-libro-perdido.mp3
+* [EN] #2 The Lost Book — The Gift of Attention | Lectura: https://pepagold.blog/en/infantil/el-regalo-de-la-vida/02-the-lost-book/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/en/02-02-the-lost-book.mp3
+* [ES] #3 La sorpresa de las abejas — El regalo de la naturaleza | Lectura: https://pepagold.blog/infantil/el-regalo-de-la-vida/03-la-sorpresa-de-las-abejas/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/es/03-03-la-sorpresa-de-las-abejas.mp3
+* [EN] #3 The Surprise of the Bees — The Gift of Nature | Lectura: https://pepagold.blog/en/infantil/el-regalo-de-la-vida/03-the-surprise-of-the-bees/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/en/03-03-the-surprise-of-the-bees.mp3
+* [ES] #4 La tortuga perdida — El regalo de la paciencia | Lectura: https://pepagold.blog/infantil/el-regalo-de-la-vida/04-la-tortuga-perdida/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/es/04-04-la-tortuga-perdida.mp3
+* [EN] #4 The Missing Tortoise — The Gift of Patience | Lectura: https://pepagold.blog/en/infantil/el-regalo-de-la-vida/04-the-missing-tortoise/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/en/04-04-the-missing-tortoise.mp3
+* [ES] #5 El primer día de clases de José — El regalo de la mirada | Lectura: https://pepagold.blog/infantil/el-regalo-de-la-vida/05-el-primer-dia-de-clases-de-jose/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/es/05-05-el-primer-dia-de-clases-de-jose.mp3
+* [EN] #5 Leo's First Day of School — The Gift of Seeing Others | Lectura: https://pepagold.blog/en/infantil/el-regalo-de-la-vida/05-leos-first-day-of-school/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/en/05-05-leos-first-day-of-school.mp3
+* [ES] #6 El puente de los sueños — El regalo de la imaginación | Lectura: https://pepagold.blog/infantil/el-regalo-de-la-vida/06-el-puente-de-los-suenos/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/es/06-06-el-puente-de-los-suenos.mp3
+* [EN] #6 The Bridge of Dreams — The Gift of Imagination | Lectura: https://pepagold.blog/en/infantil/el-regalo-de-la-vida/06-the-bridge-of-dreams/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/en/06-06-the-bridge-of-dreams.mp3
+* [ES] #7 José y la varicela — El regalo del cuidado | Lectura: https://pepagold.blog/infantil/el-regalo-de-la-vida/07-jose-y-la-varicela/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/es/07-07-jose-y-la-varicela.mp3
+* [EN] #7 Leo and the Chickenpox — The Gift of Care | Lectura: https://pepagold.blog/en/infantil/el-regalo-de-la-vida/07-leo-and-the-chickenpox/ | Audio MP3: https://pepagold.blog/audio/el-regalo-de-la-vida/en/07-07-leo-and-the-chickenpox.mp3
+* [ES] #1 La estrella de Matilde — El regalo de la espera | Lectura: https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/01-la-estrella-de-matilde/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/01-01-la-estrella-de-matilde.mp3
+* [EN] #1 Matilda’s Star — The Gift of Waiting | Lectura: https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/01-matildas-star/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/01-01-matildas-star.mp3
+* [ES] #2 La lista larguísima — El regalo de la gratitud | Lectura: https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/02-la-lista-larguisima/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/02-02-la-lista-larguisima.mp3
+* [EN] #2 The Mile-Long List — The Gift of Gratitude | Lectura: https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/02-the-mile-long-list/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/02-02-the-mile-long-list.mp3
+* [ES] #3 Tres monedas y un botón — El regalo de la generosidad | Lectura: https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/03-tres-monedas-y-un-boton/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/03-03-tres-monedas-y-un-boton.mp3
+* [EN] #3 Three Coins and a Button — The Gift of Generosity | Lectura: https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/03-three-coins-and-a-button/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/03-03-three-coins-and-a-button.mp3
+* [ES] #4 El día más largo — El regalo de la esperanza | Lectura: https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/04-el-dia-mas-largo/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/04-04-el-dia-mas-largo.mp3
+* [EN] #4 The Shortest Day — The Gift of Hope | Lectura: https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/04-the-shortest-day/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/04-04-the-shortest-day.mp3
+* [ES] #5 Las estrellas arrugadas — El regalo del perdón | Lectura: https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/05-las-estrellas-arrugadas/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/05-05-las-estrellas-arrugadas.mp3
+* [EN] #5 The Crumpled Stars — The Gift of Forgiveness | Lectura: https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/05-the-crumpled-stars/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/05-05-the-crumpled-stars.mp3
+* [ES] #6 El lugar de más — El regalo de la hospitalidad | Lectura: https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/06-el-lugar-de-mas/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/06-06-el-lugar-de-mas.mp3
+* [EN] #6 The Extra Place — The Gift of Hospitality | Lectura: https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/06-the-extra-place/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/06-06-the-extra-place.mp3
+* [ES] #7 Nochebuena bajo el roble — El regalo de la presencia | Lectura: https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/07-nochebuena-bajo-el-roble/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/07-07-nochebuena-bajo-el-roble.mp3
+* [EN] #7 Christmas Eve by the Oak — The Gift of Presence | Lectura: https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/07-christmas-eve-by-the-oak/ | Audio MP3: https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/07-07-christmas-eve-by-the-oak.mp3

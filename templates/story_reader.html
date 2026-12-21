@@ -1,0 +1,7 @@
+{% extends "app_shell.html" %}
+{% block universe %}{{ page.extra.universe | default(value="infantil") }}{% endblock %}
+{% block body_class %}is-reader{% endblock %}
+{% block content %}
+  {% set story_page = page %}
+  {% include "partials/story_body.html" %}
+{% endblock %}

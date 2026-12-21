@@ -1,14 +1,15 @@
-//! Compilador determinista del manifiesto editorial.
-//! Sin reloj dinámico (generated_at ausente) para que el JSON sea 100 % determinista.
+//! Compilador determinista del manifiesto editorial bilingüe (Categorías -> Libros -> Cuentos).
+//! Sin reloj dinámico (generated_at ausente) y con BTreeMap para salida 100 % determinista.
 //! JSON-LD tipado con serde_json: cero concatenación manual de strings.
 
 use crate::assets::format_price_ars;
 use crate::assets::format_price_usd;
 use crate::contracts::{
-    BookFrontmatter, CommerceConfig, SiteConfig, ValidationError,
+    BookFrontmatter, CommerceConfig, FaqItem, SiteConfig, StoryFrontmatter, ValidationError,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
@@ -17,14 +18,37 @@ use std::path::Path;
 // ---------------------------------------------------------------------------
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CompiledStory {
+    pub story_id: String,
+    pub book_id: String,
+    pub universe: String,
+    pub lang: String,
+    pub locale: String,
+    pub story_num: u32,
+    pub slug: String,
+    pub url: String,
+    pub title: String,
+    pub gift_subtitle: String,
+    pub value_pill: String,
+    pub value_desc: String,
+    pub audio_file: String,
+    pub cover_image: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CompiledBook {
     pub slug: String,
     pub book_id: String,
     pub universe: String,
+    pub lang: String,
+    pub locale: String,
+    pub url: String,
     pub title: String,
+    pub subtitle: Option<String>,
     pub author: String,
     pub age_range: String,
     pub reading_format: String,
+    pub pages_count: u32,
     pub audio_tracks_count: u32,
     pub tropes: Option<Vec<String>>,
     pub price_ars: u64,
@@ -33,16 +57,22 @@ pub struct CompiledBook {
     pub price_usd_formatted: String,
     pub cta_mp_ars_url: String,
     pub cta_hotmart_url: String,
+    pub sample_download_url: String,
     pub ai_summary: String,
     pub sections_enabled: Vec<String>,
     pub cover_image: String,
+    pub weight: u32,
     pub json_ld: Value,
+    pub stories: Vec<CompiledStory>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CompiledManifest {
     pub books: Vec<CompiledBook>,
+    pub books_en: Vec<CompiledBook>,
+    pub stories: Vec<CompiledStory>,
     pub total: usize,
+    pub total_stories: usize,
     pub catalog: Value,
 }
 
@@ -64,12 +94,14 @@ fn jsonld_organization(config: &SiteConfig) -> Value {
             config.extra.facebook
         )));
     }
+    let store = config.extra.store_name.as_deref().unwrap_or("PepaGold");
     json!({
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": config.extra.brand_name,
+        "alternateName": store,
         "url": config.base_url,
-        "logo": null,
+        "logo": format!("{}/icons/icon-512.png", config.base_url),
         "sameAs": same_as,
     })
 }
@@ -79,120 +111,146 @@ fn jsonld_person(config: &SiteConfig) -> Value {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": config.extra.author_name,
-        "url": config.base_url,
+        "url": format!("{}/sobre-el-autor/", config.base_url),
     })
 }
 
 fn jsonld_website(config: &SiteConfig) -> Value {
+    let store = config.extra.store_name.as_deref().unwrap_or("PepaGold");
     json!({
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": config.extra.brand_name,
+        "name": format!("{} — {}", store, config.extra.brand_name),
         "url": config.base_url,
-        "inLanguage": config.extra.default_locale,
+        "inLanguage": ["es", "en"],
     })
 }
 
-fn jsonld_book(book: &CompiledBook) -> Value {
+fn jsonld_book(
+    fm: &BookFrontmatter,
+    base_url: &str,
+    book_url_rel: &str,
+    brand_name: &str,
+    locale: &str,
+) -> Value {
     json!({
         "@context": "https://schema.org",
         "@type": "Book",
-        "name": book.title,
+        "name": fm.title,
+        "url": format!("{}{}", base_url, book_url_rel),
+        "image": format!("{}{}", base_url, fm.extra.pack_mockup_image),
+        "description": fm.extra.ai_summary,
         "author": {
             "@type": "Person",
-            "name": book.author,
+            "name": fm.extra.author,
         },
-        "isbn": null,
-        "bookFormat": null,
-        "numberOfPages": null,
-        "inLanguage": "es-AR",
+        "publisher": {
+            "@type": "Organization",
+            "name": brand_name,
+        },
+        "bookFormat": "https://schema.org/EBook",
+        "numberOfPages": fm.extra.pages_count,
+        "inLanguage": locale,
+        "audience": {
+            "@type": "PeopleAudience",
+            "suggestedMinAge": 4,
+            "suggestedMaxAge": 9,
+        },
     })
 }
 
 fn jsonld_product_offer(
-    book: &CompiledBook,
+    fm: &BookFrontmatter,
+    base_url: &str,
+    price_ars_formatted: &str,
+    price_usd_formatted: &str,
     commerce: &CommerceConfig,
 ) -> Value {
-    let ars_offer = json!({
-        "@type": "Offer",
-        "price": book.price_ars_formatted,
-        "priceCurrency": "ARS",
-        "availability": "https://schema.org/InStock",
-        "url": book.cta_mp_ars_url,
-        "seller": {
-            "@type": "Organization",
-            "name": commerce.gateways.ars.name,
-        },
-    });
+    let mut offers: Vec<Value> = Vec::new();
+    if !fm.extra.cta_mp_ars_url.is_empty() {
+        if let Some(ars_gw) = &commerce.gateways.ars {
+            offers.push(json!({
+                "@type": "Offer",
+                "price": price_ars_formatted,
+                "priceCurrency": "ARS",
+                "availability": "https://schema.org/InStock",
+                "url": fm.extra.cta_mp_ars_url,
+                "seller": {
+                    "@type": "Organization",
+                    "name": ars_gw.name,
+                },
+            }));
+        }
+    }
 
-    let usd_offer = json!({
+    offers.push(json!({
         "@type": "Offer",
-        "price": book.price_usd_formatted,
+        "price": price_usd_formatted,
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
-        "url": book.cta_hotmart_url,
+        "url": fm.extra.cta_hotmart_url,
         "seller": {
             "@type": "Organization",
             "name": commerce.gateways.usd.name,
         },
-    });
+    }));
 
     json!({
         "@context": "https://schema.org",
         "@type": "Product",
-        "name": book.title,
+        "name": fm.title,
+        "sku": fm.extra.book_id,
+        "image": format!("{}{}", base_url, fm.extra.pack_mockup_image),
+        "description": fm.extra.ai_summary,
         "brand": {
             "@type": "Brand",
-            "name": book.author,
+            "name": "Editorial Kalpagráfica",
         },
-        "offers": [ars_offer, usd_offer],
+        "offers": offers,
     })
 }
 
-fn jsonld_breadcrumb(universe: &str, slug: &str) -> Value {
+fn jsonld_breadcrumb(
+    base_url: &str,
+    universe: &str,
+    universe_label: &str,
+    book_title: &str,
+    book_url_rel: &str,
+    lang: &str,
+) -> Value {
+    let (home, home_url, cat_url) = if lang == "en" {
+        ("Home", format!("{}/en/", base_url), format!("{}/en/{}/", base_url, universe))
+    } else {
+        ("Inicio", format!("{}/", base_url), format!("{}/{}/", base_url, universe))
+    };
     json!({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Inicio",
-                "item": null,
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": universe,
-                "item": null,
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": slug,
-                "item": null,
-            },
+            { "@type": "ListItem", "position": 1, "name": home, "item": home_url },
+            { "@type": "ListItem", "position": 2, "name": universe_label, "item": cat_url },
+            { "@type": "ListItem", "position": 3, "name": book_title, "item": format!("{}{}", base_url, book_url_rel) },
         ],
     })
 }
 
-fn jsonld_audiobook(book: &CompiledBook) -> Value {
+fn jsonld_audiobook(title: &str, author: &str, locale: &str) -> Value {
     json!({
         "@context": "https://schema.org",
         "@type": "Audiobook",
-        "name": book.title,
+        "name": title,
         "author": {
             "@type": "Person",
-            "name": book.author,
+            "name": author,
         },
+        "inLanguage": locale,
     })
 }
 
-fn jsonld_faqpage(faqs: &[crate::contracts::FaqItem]) -> Value {
+fn jsonld_faqpage(faqs: &[FaqItem]) -> Value {
     let main_entity: Vec<Value> = faqs
         .iter()
-        .enumerate()
-        .map(|(i, faq)| {
+        .map(|faq| {
             json!({
                 "@type": "Question",
                 "name": faq.question,
@@ -211,124 +269,281 @@ fn jsonld_faqpage(faqs: &[crate::contracts::FaqItem]) -> Value {
     })
 }
 
+fn assemble_jsonld(
+    fm: &BookFrontmatter,
+    book_url_rel: &str,
+    lang: &str,
+    locale: &str,
+    config: &SiteConfig,
+    commerce: &CommerceConfig,
+) -> Value {
+    let price_ars_formatted = format_price_ars(fm.extra.price_ars);
+    let price_usd_formatted = format_price_usd(fm.extra.price_usd_cents);
+    let mut parts: Vec<Value> = Vec::new();
+
+    parts.push(jsonld_book(fm, &config.base_url, book_url_rel, &config.extra.brand_name, locale));
+    parts.push(jsonld_product_offer(
+        fm,
+        &config.base_url,
+        &price_ars_formatted,
+        &price_usd_formatted,
+        commerce,
+    ));
+
+    let universe_label = match (fm.extra.universe.as_str(), lang) {
+        ("infantil", "en") => "Children's Stories",
+        ("infantil", _) => "Cuentos Infantiles",
+        ("juvenil", "en") => "Young Adult",
+        ("juvenil", _) => "Universo Juvenil",
+        (other, _) => other,
+    };
+    parts.push(jsonld_breadcrumb(
+        &config.base_url,
+        &fm.extra.universe,
+        universe_label,
+        &fm.title,
+        book_url_rel,
+        lang,
+    ));
+
+    if fm.extra.audio_tracks_count > 0 {
+        parts.push(jsonld_audiobook(&fm.title, &fm.extra.author, locale));
+    }
+    if !fm.extra.faqs.is_empty() {
+        parts.push(jsonld_faqpage(&fm.extra.faqs));
+    }
+
+    json!(parts)
+}
+
+fn assemble_story_jsonld(
+    st: &CompiledStory,
+    book_title: &str,
+    book_url_rel: &str,
+    config: &SiteConfig,
+) -> Value {
+    json!({
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "name": st.title,
+        "alternativeHeadline": st.gift_subtitle,
+        "position": st.story_num,
+        "url": format!("{}{}", config.base_url, st.url),
+        "image": format!("{}{}", config.base_url, st.cover_image),
+        "inLanguage": st.locale,
+        "isAccessibleForFree": true,
+        "author": {
+            "@type": "Person",
+            "name": config.extra.author_name,
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": config.extra.brand_name,
+        },
+        "isPartOf": {
+            "@type": "Book",
+            "name": book_title,
+            "url": format!("{}{}", config.base_url, book_url_rel),
+        },
+        "associatedMedia": {
+            "@type": "AudioObject",
+            "name": st.title,
+            "contentUrl": format!("{}{}", config.base_url, st.audio_file),
+            "encodingFormat": "audio/mpeg",
+            "inLanguage": st.locale,
+        }
+    })
+}
+
 // ---------------------------------------------------------------------------
-// Validación de frontmatter Zola
+// Validación de frontmatter
 // ---------------------------------------------------------------------------
 
-fn validate_frontmatter(fm: &BookFrontmatter) -> Vec<ValidationError> {
+fn validate_book_frontmatter(fm: &BookFrontmatter, path_label: &str) -> Vec<ValidationError> {
     let mut errors: Vec<ValidationError> = Vec::new();
 
     if fm.title.trim().is_empty() {
-        errors.push(ValidationError::new("title", "no puede estar vacío"));
+        errors.push(ValidationError::new("title", &format!("{path_label}: no puede estar vacío")));
     }
-
     if fm.extra.book_id.trim().is_empty() {
-        errors.push(ValidationError::new("extra.book_id", "no puede estar vacío"));
+        errors.push(ValidationError::new("extra.book_id", &format!("{path_label}: no puede estar vacío")));
     }
-
     if fm.extra.author.trim().is_empty() {
-        errors.push(ValidationError::new("extra.author", "no puede estar vacío"));
+        errors.push(ValidationError::new("extra.author", &format!("{path_label}: no puede estar vacío")));
     }
-
-    if fm.extra.universe != "infantil" && fm.extra.universe != "juvenil" {
-        errors.push(ValidationError::new(
-            "extra.universe",
-            "debe ser 'infantil' o 'juvenil'",
-        ));
+    if fm.extra.universe.trim().is_empty() {
+        errors.push(ValidationError::new("extra.universe", &format!("{path_label}: no puede estar vacío")));
     }
-
     if fm.extra.age_range.trim().is_empty() {
-        errors.push(ValidationError::new("extra.age_range", "no puede estar vacío"));
+        errors.push(ValidationError::new("extra.age_range", &format!("{path_label}: no puede estar vacío")));
     }
-
     if fm.extra.reading_format.trim().is_empty() {
-        errors.push(ValidationError::new(
-            "extra.reading_format",
-            "no puede estar vacío",
-        ));
+        errors.push(ValidationError::new("extra.reading_format", &format!("{path_label}: no puede estar vacío")));
     }
-
     if fm.extra.pages_count == 0 {
-        errors.push(ValidationError::new(
-            "extra.pages_count",
-            "debe ser mayor a 0",
-        ));
+        errors.push(ValidationError::new("extra.pages_count", &format!("{path_label}: debe ser mayor a 0")));
     }
-
     if fm.extra.audio_tracks_count > 0 && fm.extra.sample_audio_file.is_none() {
         errors.push(ValidationError::new(
             "extra.audio_tracks_count",
-            "debe tener sample_audio_file cuando audio_tracks_count > 0",
+            &format!("{path_label}: debe tener sample_audio_file cuando audio_tracks_count > 0"),
         ));
     }
-
     let ai_summary_words = fm.extra.ai_summary.split_whitespace().count();
     if ai_summary_words < 45 || ai_summary_words > 65 {
         errors.push(ValidationError::new(
             "extra.ai_summary",
-            &format!(
-                "debe tener entre 45 y 65 palabras (actual: {})",
-                ai_summary_words
-            ),
+            &format!("{path_label}: debe tener entre 45 y 65 palabras (actual: {ai_summary_words})"),
         ));
     }
-
-    if fm.extra.price_ars == 0 {
-        errors.push(ValidationError::new(
-            "extra.price_ars",
-            "debe ser mayor a 0",
-        ));
-    }
-
     if fm.extra.price_usd_cents == 0 {
-        errors.push(ValidationError::new(
-            "extra.price_usd_cents",
-            "debe ser mayor a 0",
-        ));
+        errors.push(ValidationError::new("extra.price_usd_cents", &format!("{path_label}: debe ser mayor a 0")));
     }
-
-    if !fm.extra.cta_mp_ars_url.starts_with("https://") {
-        errors.push(ValidationError::new(
-            "extra.cta_mp_ars_url",
-            "debe comenzar con https://",
-        ));
+    if !fm.extra.cta_mp_ars_url.is_empty() && !fm.extra.cta_mp_ars_url.starts_with("https://") {
+        errors.push(ValidationError::new("extra.cta_mp_ars_url", &format!("{path_label}: debe comenzar con https://")));
     }
-
     if !fm.extra.cta_hotmart_url.starts_with("https://") {
-        errors.push(ValidationError::new(
-            "extra.cta_hotmart_url",
-            "debe comenzar con https://",
-        ));
+        errors.push(ValidationError::new("extra.cta_hotmart_url", &format!("{path_label}: debe comenzar con https://")));
     }
 
     errors
 }
 
+fn validate_story_frontmatter(fm: &StoryFrontmatter, path_label: &str) -> Vec<ValidationError> {
+    let mut errors: Vec<ValidationError> = Vec::new();
+    if fm.title.trim().is_empty() {
+        errors.push(ValidationError::new("title", &format!("{path_label}: no puede estar vacío")));
+    }
+    if fm.extra.story_id.trim().is_empty() {
+        errors.push(ValidationError::new("extra.story_id", &format!("{path_label}: no puede estar vacío")));
+    }
+    if fm.extra.book_id.trim().is_empty() {
+        errors.push(ValidationError::new("extra.book_id", &format!("{path_label}: no puede estar vacío")));
+    }
+    if fm.extra.scenes.is_empty() {
+        errors.push(ValidationError::new("extra.scenes", &format!("{path_label}: debe tener al menos 1 escena")));
+    }
+    if fm.extra.audio_file.trim().is_empty() {
+        errors.push(ValidationError::new("extra.audio_file", &format!("{path_label}: audio_file requerido")));
+    }
+    errors
+}
+
 // ---------------------------------------------------------------------------
-// Lectura de un frontmatter Zola desde un archivo markdown
+// Lectura de frontmatter TOML desde Markdown
 // ---------------------------------------------------------------------------
 
-fn read_frontmatter(path: &Path) -> Result<BookFrontmatter, String> {
+fn extract_toml_frontmatter(path: &Path) -> Result<String, String> {
     let content = fs::read_to_string(path)
         .map_err(|e| format!("no se pudo leer {}: {}", path.display(), e))?;
-
     if !content.starts_with("+++\n") {
-        return Err(format!(
-            "el archivo {} no tiene frontmatter Zola (+++)",
-            path.display()
-        ));
+        return Err(format!("el archivo {} no tiene frontmatter Zola (+++)", path.display()));
     }
-
     let rest = &content["+++\n".len()..];
     let end_marker = rest
         .find("\n+++\n")
+        .or_else(|| if rest.ends_with("\n+++") { Some(rest.len() - 4) } else { None })
         .ok_or_else(|| format!("frontmatter sin cierre +++ en {}", path.display()))?;
+    Ok(rest[..end_marker].to_string())
+}
 
-    let toml_str = &rest[..end_marker];
-    let fm: BookFrontmatter = toml::from_str(toml_str)
-        .map_err(|e| format!("error parseando frontmatter de {}: {}", path.display(), e))?;
+fn read_book_weight(toml_str: &str) -> u32 {
+    toml::from_str::<toml::Value>(toml_str)
+        .ok()
+        .and_then(|v| v.get("weight").and_then(|w| w.as_integer()))
+        .map(|w| w.max(0) as u32)
+        .unwrap_or(99)
+}
 
-    Ok(fm)
+fn read_dir_sorted(dir: &Path) -> Vec<std::path::PathBuf> {
+    let mut entries: Vec<std::path::PathBuf> = fs::read_dir(dir)
+        .map(|rd| rd.filter_map(|e| e.ok().map(|x| x.path())).collect())
+        .unwrap_or_default();
+    entries.sort();
+    entries
+}
+
+fn book_url(lang: &str, universe: &str, slug: &str) -> String {
+    if lang == "en" {
+        format!("/en/{universe}/{slug}/")
+    } else {
+        format!("/{universe}/{slug}/")
+    }
+}
+
+fn story_url(lang: &str, universe: &str, book_slug: &str, story_slug: &str) -> String {
+    if lang == "en" {
+        format!("/en/{universe}/{book_slug}/{story_slug}/")
+    } else {
+        format!("/{universe}/{book_slug}/{story_slug}/")
+    }
+}
+
+fn book_to_json(b: &CompiledBook) -> Value {
+    json!({
+        "slug": b.slug,
+        "book_id": b.book_id,
+        "universe": b.universe,
+        "lang": b.lang,
+        "locale": b.locale,
+        "url": b.url,
+        "title": b.title,
+        "subtitle": b.subtitle,
+        "author": b.author,
+        "price_ars": b.price_ars_formatted,
+        "price_usd": b.price_usd_formatted,
+        "price_ars_formatted": b.price_ars_formatted,
+        "price_usd_formatted": b.price_usd_formatted,
+        "cta_mp_ars_url": b.cta_mp_ars_url,
+        "cta_hotmart_url": b.cta_hotmart_url,
+        "sample_download_url": b.sample_download_url,
+        "age_range": b.age_range,
+        "reading_format": b.reading_format,
+        "pages_count": b.pages_count,
+        "audio_tracks_count": b.audio_tracks_count,
+        "tropes": b.tropes,
+        "cover_image": b.cover_image,
+        "weight": b.weight,
+        "json_ld": b.json_ld,
+        "stories": b.stories.iter().map(|s| json!({
+            "story_id": s.story_id,
+            "story_num": s.story_num,
+            "slug": s.slug,
+            "url": s.url,
+            "title": s.title,
+            "gift_subtitle": s.gift_subtitle,
+            "value_pill": s.value_pill,
+            "value_desc": s.value_desc,
+            "audio_file": s.audio_file,
+            "cover_image": s.cover_image,
+        })).collect::<Vec<_>>(),
+    })
+}
+
+fn build_categories_json(books: &[CompiledBook], lang: &str) -> Value {
+    let mut map: BTreeMap<String, Vec<&CompiledBook>> = BTreeMap::new();
+    for b in books {
+        map.entry(b.universe.clone()).or_default().push(b);
+    }
+    let categories: Vec<Value> = map
+        .into_iter()
+        .map(|(cat_id, mut cat_books)| {
+            cat_books.sort_by_key(|b| (b.weight, b.slug.clone()));
+            let label = match (cat_id.as_str(), lang) {
+                ("infantil", "en") => "Children's Stories (Ages 4–9)",
+                ("infantil", _) => "Cuentos Infantiles (4 a 9 años)",
+                ("juvenil", "en") => "Young Adult (+13)",
+                ("juvenil", _) => "Novela Juvenil (+13 años)",
+                (other, _) => other,
+            };
+            json!({
+                "id": cat_id,
+                "label": label,
+                "books": cat_books.iter().map(|b| book_to_json(b)).collect::<Vec<_>>(),
+            })
+        })
+        .collect();
+    json!(categories)
 }
 
 // ---------------------------------------------------------------------------
@@ -341,138 +556,233 @@ pub fn compile_manifest(
     project_root: &Path,
 ) -> Result<CompiledManifest, Vec<ValidationError>> {
     let mut errors: Vec<ValidationError> = Vec::new();
-    let mut compiled_books: Vec<CompiledBook> = Vec::new();
+    let mut books_es: Vec<CompiledBook> = Vec::new();
+    let mut books_en: Vec<CompiledBook> = Vec::new();
+    let mut all_stories: Vec<CompiledStory> = Vec::new();
 
     let content_dir = project_root.join("content");
 
     if content_dir.exists() {
-        let read_content = |dir: &Path| -> Vec<_> {
-            fs::read_dir(dir)
-                .map(|rd| rd.filter_map(|e| e.ok()).collect())
-                .unwrap_or_default()
-        };
-
-        for entry in read_content(&content_dir) {
-            let path = entry.path();
-            if !path.is_dir() {
+        for cat_dir in read_dir_sorted(&content_dir) {
+            if !cat_dir.is_dir() {
                 continue;
             }
-
-            for sub in read_content(&path) {
-                let sub_path = sub.path();
-                if !sub_path.is_dir() {
+            for book_dir in read_dir_sorted(&cat_dir) {
+                if !book_dir.is_dir() {
                     continue;
                 }
+                let book_slug = book_dir
+                    .file_name()
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("")
+                    .to_string();
 
-                for deep in read_content(&sub_path) {
-                    let deep_path = deep.path();
-                    if !deep_path.is_file() {
+                // Detectar libros tanto como Sección (_index.md / _index.en.md) como legado leaf bundle (index.md)
+                let candidates: Vec<(&str, std::path::PathBuf)> = [
+                    ("es", book_dir.join("_index.md")),
+                    ("es", book_dir.join("index.md")),
+                    ("en", book_dir.join("_index.en.md")),
+                    ("en", book_dir.join("index.en.md")),
+                ]
+                .into_iter()
+                .filter(|(_, p)| p.is_file())
+                .collect();
+
+                // Parsear primero los cuentos hijos (subcarpetas dentro del libro)
+                let mut stories_es: Vec<CompiledStory> = Vec::new();
+                let mut stories_en: Vec<CompiledStory> = Vec::new();
+
+                for story_dir in read_dir_sorted(&book_dir) {
+                    if !story_dir.is_dir() {
                         continue;
                     }
-                    if deep_path.extension().map_or(false, |e| e == "md") {
-                        // Solo fichas de libros reales: content/<universo>/<slug>/index.md
-                        // Ignora explícitamente _index.md y páginas institucionales.
-                        let file_name = deep_path
-                            .file_name()
-                            .and_then(|n| n.to_str())
-                            .unwrap_or("");
-                        if file_name != "index.md" {
+                    let fallback_slug = story_dir
+                        .file_name()
+                        .and_then(|s| s.to_str())
+                        .unwrap_or("")
+                        .to_string();
+
+                    for (lang, file_name) in [("es", "index.md"), ("en", "index.en.md")] {
+                        let sp = story_dir.join(file_name);
+                        if !sp.is_file() {
                             continue;
                         }
-                        match read_frontmatter(&deep_path) {
-                            Ok(fm) => {
-                                let fm_errors = validate_frontmatter(&fm);
-                                if !fm_errors.is_empty() {
-                                    errors.extend(fm_errors);
+                        let label = sp.display().to_string();
+                        match extract_toml_frontmatter(&sp)
+                            .and_then(|t| {
+                                toml::from_str::<StoryFrontmatter>(&t)
+                                    .map_err(|e| format!("error parseando cuento {label}: {e}"))
+                            }) {
+                            Ok(sfm) => {
+                                let s_errors = validate_story_frontmatter(&sfm, &label);
+                                if !s_errors.is_empty() {
+                                    errors.extend(s_errors);
                                     continue;
                                 }
-
-                                let slug = deep_path
-                                    .parent()
-                                    .and_then(|p| p.file_name())
-                                    .and_then(|s| s.to_str())
-                                    .unwrap_or("")
-                                    .to_string();
-
-                                let json_ld = assemble_jsonld(
-                                    &fm,
-                                    &slug,
-                                    config,
-                                    commerce,
-                                );
-
-                                compiled_books.push(CompiledBook {
-                                    slug,
-                                    book_id: fm.extra.book_id.clone(),
-                                    universe: fm.extra.universe.clone(),
-                                    title: fm.title.clone(),
-                                    author: fm.extra.author.clone(),
-                                    age_range: fm.extra.age_range.clone(),
-                                    reading_format: fm.extra.reading_format.clone(),
-                                    audio_tracks_count: fm.extra.audio_tracks_count,
-                                    tropes: fm.extra.tropes.clone(),
-                                    price_ars: fm.extra.price_ars,
-                                    price_usd_cents: fm.extra.price_usd_cents,
-                                    price_ars_formatted: format_price_ars(fm.extra.price_ars),
-                                    price_usd_formatted: format_price_usd(fm.extra.price_usd_cents),
-                                    cta_mp_ars_url: fm.extra.cta_mp_ars_url.clone(),
-                                    cta_hotmart_url: fm.extra.cta_hotmart_url.clone(),
-                                    ai_summary: fm.extra.ai_summary.clone(),
-                                    sections_enabled: fm.extra.sections_enabled.clone(),
-                                    cover_image: fm.extra.cover_image.clone(),
-                                    json_ld,
-                                });
+                                let s_slug = sfm.slug.clone().unwrap_or_else(|| fallback_slug.clone());
+                                let url = story_url(lang, &sfm.extra.universe, &book_slug, &s_slug);
+                                let compiled = CompiledStory {
+                                    story_id: sfm.extra.story_id.clone(),
+                                    book_id: sfm.extra.book_id.clone(),
+                                    universe: sfm.extra.universe.clone(),
+                                    lang: lang.to_string(),
+                                    locale: sfm.extra.locale.clone(),
+                                    story_num: sfm.extra.story_num,
+                                    slug: s_slug,
+                                    url,
+                                    title: sfm.title.clone(),
+                                    gift_subtitle: sfm.extra.gift_subtitle.clone(),
+                                    value_pill: sfm.extra.value_pill.clone(),
+                                    value_desc: sfm.extra.value_desc.clone(),
+                                    audio_file: sfm.extra.audio_file.clone(),
+                                    cover_image: sfm.extra.cover_image.clone(),
+                                };
+                                all_stories.push(compiled.clone());
+                                if lang == "en" {
+                                    stories_en.push(compiled);
+                                } else {
+                                    stories_es.push(compiled);
+                                }
                             }
-                            Err(e) => {
-                                errors.push(ValidationError::new(
-                                    "content",
-                                    &format!("{}: {}", deep_path.display(), e),
-                                ));
+                            Err(e) => errors.push(ValidationError::new("story", &e)),
+                        }
+                    }
+                }
+
+                stories_es.sort_by_key(|s| s.story_num);
+                stories_en.sort_by_key(|s| s.story_num);
+
+                for (lang, bp) in candidates {
+                    let label = bp.display().to_string();
+                    match extract_toml_frontmatter(&bp).and_then(|t| {
+                        let weight = read_book_weight(&t);
+                        toml::from_str::<BookFrontmatter>(&t)
+                            .map(|fm| (fm, weight))
+                            .map_err(|e| format!("error parseando libro {label}: {e}"))
+                    }) {
+                        Ok((fm, weight)) => {
+                            let fm_errors = validate_book_frontmatter(&fm, &label);
+                            if !fm_errors.is_empty() {
+                                errors.extend(fm_errors);
+                                continue;
+                            }
+                            let locale = fm
+                                .extra
+                                .locale
+                                .clone()
+                                .unwrap_or_else(|| if lang == "en" { "en-US".to_string() } else { "es-AR".to_string() });
+                            let url = book_url(lang, &fm.extra.universe, &book_slug);
+                            let json_ld = assemble_jsonld(&fm, &url, lang, &locale, config, commerce);
+                            let attached_stories = if lang == "en" {
+                                stories_en.clone()
+                            } else {
+                                stories_es.clone()
+                            };
+                            let book = CompiledBook {
+                                slug: book_slug.clone(),
+                                book_id: fm.extra.book_id.clone(),
+                                universe: fm.extra.universe.clone(),
+                                lang: lang.to_string(),
+                                locale,
+                                url,
+                                title: fm.title.clone(),
+                                subtitle: fm.extra.subtitle.clone(),
+                                author: fm.extra.author.clone(),
+                                age_range: fm.extra.age_range.clone(),
+                                reading_format: fm.extra.reading_format.clone(),
+                                pages_count: fm.extra.pages_count,
+                                audio_tracks_count: fm.extra.audio_tracks_count,
+                                tropes: fm.extra.tropes.clone(),
+                                price_ars: fm.extra.price_ars,
+                                price_usd_cents: fm.extra.price_usd_cents,
+                                price_ars_formatted: format_price_ars(fm.extra.price_ars),
+                                price_usd_formatted: format_price_usd(fm.extra.price_usd_cents),
+                                cta_mp_ars_url: fm.extra.cta_mp_ars_url.clone(),
+                                cta_hotmart_url: fm.extra.cta_hotmart_url.clone(),
+                                sample_download_url: fm.extra.sample_download_url.clone(),
+                                ai_summary: fm.extra.ai_summary.clone(),
+                                sections_enabled: fm.extra.sections_enabled.clone(),
+                                cover_image: fm.extra.cover_image.clone(),
+                                weight,
+                                json_ld,
+                                stories: attached_stories,
+                            };
+                            if lang == "en" {
+                                books_en.push(book);
+                            } else {
+                                books_es.push(book);
                             }
                         }
+                        Err(e) => errors.push(ValidationError::new("content", &e)),
                     }
                 }
             }
         }
     }
 
-    compiled_books.sort_by(|a, b| a.slug.cmp(&b.slug));
+    books_es.sort_by_key(|b| (b.weight, b.slug.clone()));
+    books_en.sort_by_key(|b| (b.weight, b.slug.clone()));
 
-    let total = compiled_books.len();
+    // Construir mapa determinista de traducciones ES <-> EN por book_id y story_id
+    let mut book_translations: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
+    for b in books_es.iter().chain(books_en.iter()) {
+        book_translations
+            .entry(b.book_id.clone())
+            .or_default()
+            .insert(b.lang.clone(), b.url.clone());
+    }
 
-    // JSON-LD global
+    let mut story_translations: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
+    for s in &all_stories {
+        story_translations
+            .entry(s.story_id.clone())
+            .or_default()
+            .insert(s.lang.clone(), s.url.clone());
+    }
+
+    let mut story_jsonld_by_lang: BTreeMap<String, BTreeMap<String, Value>> = BTreeMap::new();
+    for b in books_es.iter().chain(books_en.iter()) {
+        for s in &b.stories {
+            story_jsonld_by_lang
+                .entry(s.lang.clone())
+                .or_default()
+                .insert(
+                    s.story_id.clone(),
+                    assemble_story_jsonld(s, &b.title, &b.url, config),
+                );
+        }
+    }
+
     let global_json_ld = json!({
         "Organization": jsonld_organization(config),
         "Person": jsonld_person(config),
         "WebSite": jsonld_website(config),
     });
 
+    let total = books_es.len();
+    let total_stories = all_stories.len();
+
     let catalog = json!({
         "brand": config.extra.brand_name,
         "author": config.extra.author_name,
         "base_url": config.base_url,
         "total_books": total,
-        "books": compiled_books.iter().map(|b| {
-            json!({
-                "slug": b.slug,
-                "book_id": &b.book_id,
-                "universe": b.universe,
-                "title": b.title,
-                "author": b.author,
-                "price_ars": b.price_ars_formatted,
-                "price_usd": b.price_usd_formatted,
-                "price_ars_formatted": b.price_ars_formatted,
-                "price_usd_formatted": b.price_usd_formatted,
-                "cta_mp_ars_url": b.cta_mp_ars_url.clone(),
-                "cta_hotmart_url": b.cta_hotmart_url.clone(),
-                "age_range": b.age_range,
-                "reading_format": b.reading_format,
-                "audio_tracks_count": b.audio_tracks_count,
-                "tropes": b.tropes,
-                "cover_image": b.cover_image,
-                "json_ld": b.json_ld,
-            })
-        }).collect::<Vec<_>>(),
+        "total_books_en": books_en.len(),
+        "total_stories": total_stories,
+        "books": books_es.iter().map(book_to_json).collect::<Vec<_>>(),
+        "books_by_lang": {
+            "es": books_es.iter().map(book_to_json).collect::<Vec<_>>(),
+            "en": books_en.iter().map(book_to_json).collect::<Vec<_>>(),
+        },
+        "categories_by_lang": {
+            "es": build_categories_json(&books_es, "es"),
+            "en": build_categories_json(&books_en, "en"),
+        },
+        "translation_map": {
+            "books": book_translations,
+            "stories": story_translations,
+        },
+        "story_json_ld": story_jsonld_by_lang,
         "json_ld_global": global_json_ld,
     });
 
@@ -481,148 +791,39 @@ pub fn compile_manifest(
     }
 
     Ok(CompiledManifest {
-        books: compiled_books,
+        books: books_es,
+        books_en,
+        stories: all_stories,
         total,
+        total_stories,
         catalog,
     })
 }
 
-fn assemble_jsonld(
-    fm: &BookFrontmatter,
-    slug: &str,
-    config: &SiteConfig,
-    commerce: &CommerceConfig,
-) -> Value {
-    let book = CompiledBook {
-        slug: slug.to_string(),
-        book_id: fm.extra.book_id.clone(),
-        universe: fm.extra.universe.clone(),
-        title: fm.title.clone(),
-        author: fm.extra.author.clone(),
-        age_range: fm.extra.age_range.clone(),
-        reading_format: fm.extra.reading_format.clone(),
-        audio_tracks_count: fm.extra.audio_tracks_count,
-        tropes: fm.extra.tropes.clone(),
-        price_ars: fm.extra.price_ars,
-        price_usd_cents: fm.extra.price_usd_cents,
-        price_ars_formatted: format_price_ars(fm.extra.price_ars),
-        price_usd_formatted: format_price_usd(fm.extra.price_usd_cents),
-        cta_mp_ars_url: fm.extra.cta_mp_ars_url.clone(),
-        cta_hotmart_url: fm.extra.cta_hotmart_url.clone(),
-        ai_summary: fm.extra.ai_summary.clone(),
-        sections_enabled: fm.extra.sections_enabled.clone(),
-        cover_image: fm.extra.cover_image.clone(),
-        json_ld: Value::Null, // placeholder, no usado aquí
-    };
-
-    let mut parts: Vec<Value> = Vec::new();
-
-    parts.push(jsonld_book(&book));
-
-    parts.push(jsonld_product_offer(&book, commerce));
-
-    let universe_label = if fm.extra.universe == "infantil" {
-        "Universo Infantil"
-    } else {
-        "Universo Juvenil"
-    };
-    parts.push(jsonld_breadcrumb(universe_label, slug));
-
-    if fm.extra.audio_tracks_count > 0 {
-        parts.push(jsonld_audiobook(&book));
-    }
-
-    if !fm.extra.faqs.is_empty() {
-        parts.push(jsonld_faqpage(&fm.extra.faqs));
-    }
-
-    json!(parts)
-}
-
 // ---------------------------------------------------------------------------
-// Escritura de archivos de salida
+// Escritura de salidas deterministas
 // ---------------------------------------------------------------------------
 
 pub fn write_outputs(
     manifest: &CompiledManifest,
-    config: &SiteConfig,
-    commerce: &CommerceConfig,
+    _config: &SiteConfig,
+    _commerce: &CommerceConfig,
     project_root: &Path,
 ) -> Result<(), String> {
     let static_dir = project_root.join("static");
     let data_dir = project_root.join("data");
 
-    // Crear directorios si no existen
     fs::create_dir_all(&static_dir)
-        .map_err(|e| format!("no se pudo crear static/: {}", e))?;
+        .map_err(|e| format!("no se pudo crear static/: {e}"))?;
     fs::create_dir_all(&data_dir)
-        .map_err(|e| format!("no se pudo crear data/: {}", e))?;
+        .map_err(|e| format!("no se pudo crear data/: {e}"))?;
 
-    // data/_generated_catalog.json (determinista, sin timestamp)
     let catalog_json = serde_json::to_string_pretty(&manifest.catalog)
-        .map_err(|e| format!("error serializando catalog: {}", e))?;
-    fs::write(data_dir.join("_generated_catalog.json"), catalog_json)
-        .map_err(|e| format!("no se pudo escribir data/_generated_catalog.json: {}", e))?;
-
-    // static/catalog.json
-    let catalog_static_json = serde_json::to_string_pretty(&manifest.catalog)
-        .map_err(|e| format!("error serializando catalog static: {}", e))?;
-    fs::write(static_dir.join("catalog.json"), catalog_static_json)
-        .map_err(|e| format!("no se pudo escribir static/catalog.json: {}", e))?;
-
-    // static/llms.txt
-    let mut llms_txt = String::new();
-    llms_txt.push_str(&format!("## {}\n", config.extra.brand_name));
-    llms_txt.push_str(&format!("Autor: {}\n", config.extra.author_name));
-    llms_txt.push_str(&format!("Base URL: {}\n", config.base_url));
-    llms_txt.push_str(&format!("Total de libros: {}\n\n", manifest.total));
-    llms_txt.push_str("## Libros disponibles\n\n");
-    if manifest.books.is_empty() {
-        llms_txt.push_str("(ningún libro registrado aún)\n");
-    }
-    for book in &manifest.books {
-        llms_txt.push_str(&format!(
-            "- {} | {} | {} | {} | {}\n",
-            book.slug,
-            book.universe,
-            book.title,
-            book.price_ars_formatted,
-            book.price_usd_formatted,
-        ));
-    }
-    fs::write(static_dir.join("llms.txt"), llms_txt)
-        .map_err(|e| format!("no se pudo escribir static/llms.txt: {}", e))?;
-
-    // static/llms-full.txt
-    let mut llms_full = String::new();
-    llms_full.push_str(&format!("## {}\n", config.extra.brand_name));
-    llms_full.push_str(&format!("Autor: {}\n", config.extra.author_name));
-    llms_full.push_str(&format!("Base URL: {}\n", config.base_url));
-    llms_full.push_str(&format!("Píxel Meta: {}\n", config.extra.meta_pixel_id));
-    llms_full.push_str(&format!("Garantía: {} días\n", commerce.guarantee.days));
-    llms_full.push_str(&format!("Entrega: {}\n", commerce.guarantee.delivery));
-    llms_full.push_str(&format!("Total de libros: {}\n\n", manifest.total));
-    llms_full.push_str("## Catálogo completo\n\n");
-    if manifest.books.is_empty() {
-        llms_full.push_str("(ningún libro registrado aún)\n");
-    }
-    for book in &manifest.books {
-        llms_full.push_str(&format!(
-            "- {}\n  Universo: {}\n  Título: {}\n  Autor: {}\n  Precio ARS: {}\n  Precio USD: {}\n  URL MP: {}\n  URL Hotmart: {}\n  IA Resumen: {}\n  Secciones: {:?}\n\n",
-            book.slug,
-            book.universe,
-            book.title,
-            book.author,
-            book.price_ars_formatted,
-            book.price_usd_formatted,
-            book.cta_mp_ars_url,
-            book.cta_hotmart_url,
-            book.ai_summary,
-            book.sections_enabled,
-        ));
-    }
-    fs::write(static_dir.join("llms-full.txt"), llms_full)
-        .map_err(|e| format!("no se pudo escribir static/llms-full.txt: {}", e))?;
+        .map_err(|e| format!("error serializando catalog: {e}"))?;
+    fs::write(data_dir.join("_generated_catalog.json"), &catalog_json)
+        .map_err(|e| format!("no se pudo escribir data/_generated_catalog.json: {e}"))?;
+    fs::write(static_dir.join("catalog.json"), &catalog_json)
+        .map_err(|e| format!("no se pudo escribir static/catalog.json: {e}"))?;
 
     Ok(())
 }

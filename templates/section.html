@@ -1,51 +1,36 @@
-{% extends "base.html" %}
-
-{% block universe %}{{ section.extra.universe }}{% endblock %}
+{% extends "app_shell.html" %}
+{% block universe %}{{ section.extra.universe | default(value="infantil") }}{% endblock %}
+{% block body_class %}is-catalog{% endblock %}
 
 {% block content %}
-{% set ui = load_data(path="data/ui.toml", format="toml") %}
-{% set commerce = load_data(path="data/commerce.toml", format="toml") %}
+{% set _lang = lang | default(value="es") %}
+{% set _lang_books = catalog.books_by_lang | get(key=_lang, default=catalog.books) %}
+{% set _cat_id = section.extra.universe | default(value="infantil") %}
 
-{% set catalog = load_data(path="data/_generated_catalog.json", format="json") %}
-{% set books = catalog.books | default(value=[]) %}
-{% set universe = section.extra.universe %}
+<section class="ck-section">
+  <div class="ck-container">
+    <div class="ck-head">
+      <h1>{{ section.title }}</h1>
+      {% if section.description %}<p class="ck-section-sub">{{ section.description }}</p>{% endif %}
+    </div>
 
-<header class="universe-header">
-  <h1>{{ section.title }}</h1>
-  <p>{{ section.description }}</p>
-</header>
-
-{% if books | length > 0 %}
-  <div class="grid grid-3">
-    {% for book in books %}
-      {% if book.universe == universe %}
-        <article class="card">
-          {% if book.cover_image %}
-            <img src="{{ book.cover_image }}" alt="Portada de {{ book.title }}" width="200" height="267" loading="lazy" class="card-cover">
-          {% endif %}
-          <div class="card-meta">
+    <div class="ck-stack-grid">
+      {% for book in _lang_books %}
+        {% if book.universe == _cat_id %}
+          <article class="ck-stack-card">
+            <img src="{{ book.cover_image }}" alt="{{ book.title }}" width="480" height="270" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:1rem;">
             <h3>{{ book.title }}</h3>
-            {% if universe == "infantil" %}
-              <p>{{ book.age_range }} · {{ book.reading_format }}</p>
-              {% if book.audio_tracks_count > 0 %}
-                <p>{{ book.audio_tracks_count }} pistas de audio</p>
+            <p>{{ book.age_range }} · {{ book.reading_format }}</p>
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.9rem;">
+              {% if book.stories and book.stories | length > 0 %}
+                <a href="{{ book.stories[0].url }}" class="btn-solid">{{ ui.app.read_label }}</a>
               {% endif %}
-            {% else %}
-              <p>{{ book.age_range }}</p>
-              {% if book.tropes | length > 0 %}
-                <p>{{ book.tropes | join(sep=", ") }}</p>
-              {% endif %}
-            {% endif %}
-            <p class="precio">{{ book.price_ars_formatted }} ARS · {{ book.price_usd_formatted }} USD</p>
-            <a href="/{{ universe }}/{{ book.slug }}/" class="btn">{{ ui.buttons.go_to_checkout }}</a>
-          </div>
-        </article>
-      {% endif %}
-    {% endfor %}
+              <a href="{{ book.url }}" class="btn-ghost">{{ ui.app.buy_edition_label }}</a>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
   </div>
-{% else %}
-  <section class="vacio">
-    <p>Próximamente nuevas obras en este catálogo.</p>
-  </section>
-{% endif %}
+</section>
 {% endblock %}

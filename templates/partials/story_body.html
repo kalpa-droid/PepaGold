@@ -1,0 +1,159 @@
+{# story_body.html — Shared full-screen Story Reader + Audio Player + Family Guide #}
+{% set _s = story_page %}
+{% set _e = _s.extra %}
+{% set _lang = lang | default(value="es") %}
+{% set _lang_books = catalog.books_by_lang | get(key=_lang, default=catalog.books) %}
+{% set_global _parent_book = false %}
+{% for b in _lang_books %}
+  {% if b.book_id == _e.book_id %}
+    {% set_global _parent_book = b %}
+  {% endif %}
+{% endfor %}
+
+{% set _book_buy_url = _parent_book.url if _parent_book else "/" %}
+{% set _sample_pdf_url = _parent_book.sample_download_url if _parent_book else "/samples/muestra-el-regalo-de-la-vida-es.pdf" %}
+{% set _price_usd = _parent_book.price_usd_formatted if _parent_book else "21.00" %}
+{% set _base_book_path = ("/en/" if _lang == "en" else "/") ~ _e.universe ~ "/" ~ _e.book_id ~ "/" %}
+
+<div class="reader-shell"
+     data-story-id="{{ _e.story_id }}"
+     data-story-title="{{ _s.title }}"
+     data-book-title="{{ _e.book_title }}"
+     data-cover="{{ _e.cover_image }}">
+
+  <section class="reader-hero">
+    <div class="reader-imprint">
+      <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="110" height="22" class="kalpa-imprint-svg">
+    </div>
+    <div class="reader-hero-meta">
+      <a href="{{ _book_buy_url }}" class="reader-book-chip">{{ _e.book_title }}</a>
+      <span class="reader-dot" aria-hidden="true">·</span>
+      <span class="reader-badge">{{ ui.app.story_word }} {{ _e.story_num }} · {{ _e.value_pill }}</span>
+    </div>
+    <h1 class="reader-title">{{ _s.title }}</h1>
+    <p class="reader-subtitle">{{ _e.gift_subtitle }}</p>
+
+    <nav class="scene-nav-pills" aria-label="{{ ui.app.scene_label }}">
+      {% for sc in _e.scenes %}
+        <a href="#scene-{{ loop.index }}" class="scene-pill" data-scene-link="{{ loop.index }}">{{ loop.index }}</a>
+      {% endfor %}
+      <a href="#family-guide" class="scene-pill scene-pill-guide" data-scene-link="guide">✦</a>
+    </nav>
+  </section>
+
+  <div class="reader-scenes" id="reader-scenes">
+    {% for sc in _e.scenes %}
+      <article class="scene-card{% if loop.first %} is-opener{% endif %}" id="scene-{{ loop.index }}" data-scene-index="{{ loop.index }}">
+        <figure class="scene-art">
+          <img src="{{ sc.image }}"
+               alt="{{ sc.alt }}"
+               width="1080"
+               height="608"
+               {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          <span class="scene-counter" aria-hidden="true">{{ loop.index }} / {{ _e.scenes | length }}</span>
+        </figure>
+        <div class="scene-prose-box">
+          <p class="scene-prose{% if loop.first %} has-dropcap{% endif %}">{{ sc.text }}</p>
+        </div>
+      </article>
+    {% endfor %}
+
+    <section class="guide-card" id="family-guide" data-scene-index="guide">
+      <div class="guide-head">
+        <div>
+          <span class="guide-eyebrow">{{ ui.app.guide_heading }} · {{ ui.app.story_word }} {{ _e.story_num }}</span>
+          <h2 class="guide-title">{{ _s.title }}</h2>
+          <p class="guide-gift">{{ _e.gift_subtitle }}</p>
+        </div>
+        <div class="guide-medallion">{{ _e.value_pill }}</div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-questions">
+          <h3>{{ ui.app.questions_heading }}</h3>
+          <ol>
+            {% for q in _e.questions %}
+              <li>{{ q }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+
+        <div class="guide-activity">
+          <div class="game-box">
+            <span class="game-kicker">✦ {{ ui.app.game_kicker }}</span>
+            <h3>{{ _e.game_title }}</h3>
+            <p>{{ _e.game_body }}</p>
+          </div>
+          <div class="reflection-box">
+            <strong>{{ _e.reflection_title }}</strong>
+            <p>{{ _e.reflection_prompt }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reader-footer-cta">
+      <div class="story-pager">
+        {% if _e.prev_slug %}
+          <a href="{{ _base_book_path }}{{ _e.prev_slug }}/" class="pager-btn pager-prev">
+            <small>← {{ ui.app.prev_story }}</small>
+            <strong>{{ _e.prev_title }}</strong>
+          </a>
+        {% else %}
+          <span class="pager-spacer"></span>
+        {% endif %}
+
+        {% if _e.next_slug %}
+          <a href="{{ _base_book_path }}{{ _e.next_slug }}/" class="pager-btn pager-next" id="next-story-link">
+            <small>{{ ui.app.next_story }} →</small>
+            <strong>{{ _e.next_title }}</strong>
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="end-buy-card">
+        <div class="end-buy-copy">
+          <img src="/img/brand/kalpagrafica-logo-light.svg" alt="Editorial Kalpagráfica" width="124" height="24" class="end-kalpa-logo">
+          <h2>{{ ui.app.end_cta_title }}</h2>
+          <p>{{ ui.app.end_cta_body }}</p>
+        </div>
+        <div class="end-buy-actions">
+          <a href="{{ _book_buy_url }}" class="btn-solid btn-lg">
+            {{ ui.app.end_cta_btn }} — ${{ _price_usd }} USD
+          </a>
+          <a href="{{ _sample_pdf_url }}" class="btn-ghost" download data-pg-lead>
+            {{ ui.app.sample_btn }}
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="audio-dock" id="audio-dock" role="region" aria-label="{{ ui.app.listen_btn }}">
+    <audio id="story-audio" preload="metadata" src="{{ _e.audio_file }}"></audio>
+
+    <button type="button" class="audio-play-btn" id="audio-play-btn" aria-label="{{ ui.app.listen_btn }}" data-label-play="{{ ui.app.listen_btn }}" data-label-pause="{{ ui.app.pause_btn }}">
+      <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v14l11-7-11-7z"/>
+      </svg>
+      <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+        <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+      </svg>
+    </button>
+
+    <div class="audio-center">
+      <div class="audio-meta">
+        <span class="audio-title">{{ _s.title }}</span>
+        <span class="audio-time"><span id="audio-current">0:00</span> / <span id="audio-duration">--:--</span></span>
+      </div>
+      <input type="range" id="audio-seek" class="audio-seek" min="0" max="100" value="0" step="0.1" aria-label="{{ ui.app.listen_btn }}">
+    </div>
+
+    <button type="button" class="audio-speed-btn" id="audio-speed-btn" title="{{ ui.app.speed_label }}" aria-label="{{ ui.app.speed_label }}">1x</button>
+
+    <div class="audio-arrows">
+      <button type="button" class="audio-step-btn" id="scene-prev-btn" aria-label="{{ ui.app.scene_label }} −">‹</button>
+      <button type="button" class="audio-step-btn" id="scene-next-btn" aria-label="{{ ui.app.scene_label }} +">›</button>
+    </div>
+  </div>
+</div>

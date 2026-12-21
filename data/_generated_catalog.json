@@ -1,49 +1,51 @@
 {
   "author": "José Ramiro Burgos",
-  "base_url": "https://pepagold.com.ar",
+  "base_url": "https://pepagold.blog",
   "books": [
     {
       "age_range": "De 4 a 9 años",
       "audio_tracks_count": 10,
       "author": "José Ramiro Burgos",
       "book_id": "el-regalo-de-la-vida",
-      "cover_image": "/img/el-regalo-de-la-vida/cover.webp",
-      "cta_hotmart_url": "https://jrbucco2018.hotmart.host/el-regalo-de-la-vida-libro-de-cuentos-para-leer-colorear-y-escuchar-sin-pantallas-4-a-9-anos-57cc87b5-9efd-4732-a38f-024d06d3f9a2",
-      "cta_mp_ars_url": "https://mpago.la/el-regalo-de-la-vida",
+      "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
+      "cta_hotmart_url": "https://pay.hotmart.com/H108728885M",
+      "cta_mp_ars_url": "",
       "json_ld": [
         {
           "@context": "https://schema.org",
           "@type": "Book",
+          "audience": {
+            "@type": "PeopleAudience",
+            "suggestedMaxAge": 9,
+            "suggestedMinAge": 4
+          },
           "author": {
             "@type": "Person",
             "name": "José Ramiro Burgos"
           },
-          "bookFormat": null,
+          "bookFormat": "https://schema.org/EBook",
+          "description": "El regalo de la vida es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, creado por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Reúne 7 cuentos de Carlita, José, su abuela y su tortuga Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos sin pantallas.",
+          "image": "https://pepagold.blog/img/el-regalo-de-la-vida/es/pack-mockup.webp",
           "inLanguage": "es-AR",
-          "isbn": null,
           "name": "El regalo de la vida",
-          "numberOfPages": null
+          "numberOfPages": 56,
+          "publisher": {
+            "@type": "Organization",
+            "name": "Editorial Kalpagráfica"
+          },
+          "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
         },
         {
           "@context": "https://schema.org",
           "@type": "Product",
           "brand": {
             "@type": "Brand",
-            "name": "José Ramiro Burgos"
+            "name": "Editorial Kalpagráfica"
           },
+          "description": "El regalo de la vida es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, creado por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Reúne 7 cuentos de Carlita, José, su abuela y su tortuga Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos sin pantallas.",
+          "image": "https://pepagold.blog/img/el-regalo-de-la-vida/es/pack-mockup.webp",
           "name": "El regalo de la vida",
           "offers": [
-            {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "price": "24.900",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@type": "Organization",
-                "name": "Mercado Pago / Transferencia"
-              },
-              "url": "https://mpago.la/el-regalo-de-la-vida"
-            },
             {
               "@type": "Offer",
               "availability": "https://schema.org/InStock",
@@ -53,9 +55,10 @@
                 "@type": "Organization",
                 "name": "Hotmart"
               },
-              "url": "https://jrbucco2018.hotmart.host/el-regalo-de-la-vida-libro-de-cuentos-para-leer-colorear-y-escuchar-sin-pantallas-4-a-9-anos-57cc87b5-9efd-4732-a38f-024d06d3f9a2"
+              "url": "https://pay.hotmart.com/H108728885M"
             }
-          ]
+          ],
+          "sku": "el-regalo-de-la-vida"
         },
         {
           "@context": "https://schema.org",
@@ -63,20 +66,20 @@
           "itemListElement": [
             {
               "@type": "ListItem",
-              "item": null,
+              "item": "https://pepagold.blog/",
               "name": "Inicio",
               "position": 1
             },
             {
               "@type": "ListItem",
-              "item": null,
-              "name": "Universo Infantil",
+              "item": "https://pepagold.blog/infantil/",
+              "name": "Cuentos Infantiles",
               "position": 2
             },
             {
               "@type": "ListItem",
-              "item": null,
-              "name": "el-regalo-de-la-vida",
+              "item": "https://pepagold.blog/infantil/el-regalo-de-la-vida/",
+              "name": "El regalo de la vida",
               "position": 3
             }
           ]
@@ -88,6 +91,7 @@
             "@type": "Person",
             "name": "José Ramiro Burgos"
           },
+          "inLanguage": "es-AR",
           "name": "El regalo de la vida"
         },
         {
@@ -98,101 +102,197 @@
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Recibís el libro digital, el audiolibro y las láminas A4 por correo de forma inmediata, justo después de la compra."
+                "text": "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica o Europa, Hotmart muestra y cobra automáticamente el equivalente en tu moneda local con los medios de pago habilitados en tu país."
               },
-              "name": "¿Cómo recibo el material tras pagar?"
+              "name": "¿Cómo pago desde Argentina o desde cualquier otro país?"
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Desde Argentina pagás en ARS por Mercado Pago/Transferencia; desde el exterior pagás en USD por Hotmart. Sin sorpresas de impuestos internacionales."
+                "text": "Descarga el PDF de 56 páginas en tamaño A4 e imprímelo completo (a simple o doble cara) o elige solo las láminas que quieras usar cada día. Lee un cuento por noche durante una semana, acompaña la lectura escuchando el audiolibro y abre conversaciones reales con las guías y juegos de 5 minutos."
               },
-              "name": "¿Cómo pago en pesos argentinos desde Argentina y desde el exterior?"
+              "name": "¿Cómo se usa en la rutina diaria?"
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Las láminas son de línea limpia, diseñadas para ahorrar tinta. Funcionan en cualquier impresora, en blanco y negro o a color."
+                "text": "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibís un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
               },
-              "name": "¿Cuánta tinta consumen las láminas A4 y necesito impresora a color?"
+              "name": "¿Cómo recibo el material después de la compra?"
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Escaneá el código QR para escuchar las pistas. Si el libro no cumple lo que promete, devolvemos el 100 % sin preguntas incómodas en 7 días."
+                "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que el libro y el audiolibro no sumaron valor a las noches de tus hijos, solicitas el reembolso del 100 % con un clic."
               },
-              "name": "¿Cómo funciona el audiolibro con QR y la garantía de 7 días?"
+              "name": "¿Qué pasa si el material no es lo que esperaba para mi familia?"
             }
           ]
         }
       ],
-      "price_ars": "24.900",
-      "price_ars_formatted": "24.900",
+      "lang": "es",
+      "locale": "es-AR",
+      "pages_count": 56,
+      "price_ars": "0",
+      "price_ars_formatted": "0",
       "price_usd": "21.00",
       "price_usd_formatted": "21.00",
-      "reading_format": "PDF Imprimible A4 + Audiolibro QR",
+      "reading_format": "PDF A4 Imprimible (56 págs.) + Audiolibro (10 pistas)",
+      "sample_download_url": "/samples/muestra-el-regalo-de-la-vida-es.pdf",
       "slug": "el-regalo-de-la-vida",
+      "stories": [
+        {
+          "audio_file": "/audio/el-regalo-de-la-vida/es/01-01-el-tesoro-del-museo.mp3",
+          "cover_image": "/img/el-regalo-de-la-vida/shared/scene-01-01.webp",
+          "gift_subtitle": "El regalo de las raíces",
+          "slug": "01-el-tesoro-del-museo",
+          "story_id": "el-regalo-de-la-vida-01",
+          "story_num": 1,
+          "title": "El tesoro del museo",
+          "url": "/infantil/el-regalo-de-la-vida/01-el-tesoro-del-museo/",
+          "value_desc": "El regalo de las raíces · Escuchar, recordar y pertenecer",
+          "value_pill": "RAÍCES"
+        },
+        {
+          "audio_file": "/audio/el-regalo-de-la-vida/es/02-02-el-libro-perdido.mp3",
+          "cover_image": "/img/el-regalo-de-la-vida/shared/scene-02-01.webp",
+          "gift_subtitle": "El regalo de la atención",
+          "slug": "02-el-libro-perdido",
+          "story_id": "el-regalo-de-la-vida-02",
+          "story_num": 2,
+          "title": "El libro perdido",
+          "url": "/infantil/el-regalo-de-la-vida/02-el-libro-perdido/",
+          "value_desc": "El regalo de la atención · Mirar despacio, concentrarse y agradecer",
+          "value_pill": "ATENCIÓN"
+        },
+        {
+          "audio_file": "/audio/el-regalo-de-la-vida/es/03-03-la-sorpresa-de-las-abejas.mp3",
+          "cover_image": "/img/el-regalo-de-la-vida/shared/scene-03-01.webp",
+          "gift_subtitle": "El regalo de la naturaleza",
+          "slug": "03-la-sorpresa-de-las-abejas",
+          "story_id": "el-regalo-de-la-vida-03",
+          "story_num": 3,
+          "title": "La sorpresa de las abejas",
+          "url": "/infantil/el-regalo-de-la-vida/03-la-sorpresa-de-las-abejas/",
+          "value_desc": "El regalo de la naturaleza · Sentir con todos los sentidos y saber esperar",
+          "value_pill": "NATURALEZA"
+        },
+        {
+          "audio_file": "/audio/el-regalo-de-la-vida/es/04-04-la-tortuga-perdida.mp3",
+          "cover_image": "/img/el-regalo-de-la-vida/shared/scene-04-01.webp",
+          "gift_subtitle": "El regalo de la paciencia",
+          "slug": "04-la-tortuga-perdida",
+          "story_id": "el-regalo-de-la-vida-04",
+          "story_num": 4,
+          "title": "La tortuga perdida",
+          "url": "/infantil/el-regalo-de-la-vida/04-la-tortuga-perdida/",
+          "value_desc": "El regalo de la paciencia · Tolerar la frustración, pedir ayuda y respirar",
+          "value_pill": "PACIENCIA"
+        },
+        {
+          "audio_file": "/audio/el-regalo-de-la-vida/es/05-05-el-primer-dia-de-clases-de-jose.mp3",
+          "cover_image": "/img/el-regalo-de-la-vida/shared/scene-05-01.webp",
+          "gift_subtitle": "El regalo de la mirada",
+          "slug": "05-el-primer-dia-de-clases-de-jose",
+          "story_id": "el-regalo-de-la-vida-05",
+          "story_num": 5,
+          "title": "El primer día de clases de José",
+          "url": "/infantil/el-regalo-de-la-vida/05-el-primer-dia-de-clases-de-jose/",
+          "value_desc": "El regalo de la mirada · Empatía, amistad y respeto por los demás",
+          "value_pill": "MIRADA"
+        },
+        {
+          "audio_file": "/audio/el-regalo-de-la-vida/es/06-06-el-puente-de-los-suenos.mp3",
+          "cover_image": "/img/el-regalo-de-la-vida/shared/scene-06-01.webp",
+          "gift_subtitle": "El regalo de la imaginación",
+          "slug": "06-el-puente-de-los-suenos",
+          "story_id": "el-regalo-de-la-vida-06",
+          "story_num": 6,
+          "title": "El puente de los sueños",
+          "url": "/infantil/el-regalo-de-la-vida/06-el-puente-de-los-suenos/",
+          "value_desc": "El regalo de la imaginación · El aburrimiento que crea, la sencillez y la alegría",
+          "value_pill": "IMAGINACIÓN"
+        },
+        {
+          "audio_file": "/audio/el-regalo-de-la-vida/es/07-07-jose-y-la-varicela.mp3",
+          "cover_image": "/img/el-regalo-de-la-vida/shared/scene-07-01.webp",
+          "gift_subtitle": "El regalo del cuidado",
+          "slug": "07-jose-y-la-varicela",
+          "story_id": "el-regalo-de-la-vida-07",
+          "story_num": 7,
+          "title": "José y la varicela",
+          "url": "/infantil/el-regalo-de-la-vida/07-jose-y-la-varicela/",
+          "value_desc": "El regalo del cuidado · Amor en familia, presencia y valentía",
+          "value_pill": "CUIDADO"
+        }
+      ],
+      "subtitle": "Las aventuras de Carlita y José",
       "title": "El regalo de la vida",
       "tropes": null,
-      "universe": "infantil"
+      "universe": "infantil",
+      "url": "/infantil/el-regalo-de-la-vida/",
+      "weight": 1
     },
     {
-      "age_range": "+13 años",
-      "audio_tracks_count": 0,
+      "age_range": "De 4 a 9 años",
+      "audio_tracks_count": 10,
       "author": "José Ramiro Burgos",
-      "book_id": "novela-modelo",
-      "cover_image": "/img/novela-modelo/cover.svg",
-      "cta_hotmart_url": "https://jrbucco2018.hotmart.host/novela-modelo-juvenil-misterio-fantasia-adolescentes",
-      "cta_mp_ars_url": "https://mpago.la/novela-modelo",
+      "book_id": "las-siete-estrellas-de-navidad",
+      "cover_image": "/img/las-siete-estrellas-de-navidad/es/cover.webp",
+      "cta_hotmart_url": "https://pay.hotmart.com/A109090205S",
+      "cta_mp_ars_url": "",
       "json_ld": [
         {
           "@context": "https://schema.org",
           "@type": "Book",
+          "audience": {
+            "@type": "PeopleAudience",
+            "suggestedMaxAge": 9,
+            "suggestedMinAge": 4
+          },
           "author": {
             "@type": "Person",
             "name": "José Ramiro Burgos"
           },
-          "bookFormat": null,
+          "bookFormat": "https://schema.org/EBook",
+          "description": "Las siete estrellas de Navidad es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, escrito por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Incluye 7 cuentos navideños de Carlita, José, Don Aurelio y Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos.",
+          "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/pack-mockup.webp",
           "inLanguage": "es-AR",
-          "isbn": null,
-          "name": "Novela Modelo Juvenil",
-          "numberOfPages": null
+          "name": "Las siete estrellas de Navidad",
+          "numberOfPages": 56,
+          "publisher": {
+            "@type": "Organization",
+            "name": "Editorial Kalpagráfica"
+          },
+          "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
         },
         {
           "@context": "https://schema.org",
           "@type": "Product",
           "brand": {
             "@type": "Brand",
-            "name": "José Ramiro Burgos"
+            "name": "Editorial Kalpagráfica"
           },
-          "name": "Novela Modelo Juvenil",
+          "description": "Las siete estrellas de Navidad es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, escrito por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Incluye 7 cuentos navideños de Carlita, José, Don Aurelio y Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos.",
+          "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/pack-mockup.webp",
+          "name": "Las siete estrellas de Navidad",
           "offers": [
             {
               "@type": "Offer",
               "availability": "https://schema.org/InStock",
-              "price": "18.900",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@type": "Organization",
-                "name": "Mercado Pago / Transferencia"
-              },
-              "url": "https://mpago.la/novela-modelo"
-            },
-            {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "price": "15.00",
+              "price": "21.00",
               "priceCurrency": "USD",
               "seller": {
                 "@type": "Organization",
                 "name": "Hotmart"
               },
-              "url": "https://jrbucco2018.hotmart.host/novela-modelo-juvenil-misterio-fantasia-adolescentes"
+              "url": "https://pay.hotmart.com/A109090205S"
             }
-          ]
+          ],
+          "sku": "las-siete-estrellas-de-navidad"
         },
         {
           "@context": "https://schema.org",
@@ -200,23 +300,33 @@
           "itemListElement": [
             {
               "@type": "ListItem",
-              "item": null,
+              "item": "https://pepagold.blog/",
               "name": "Inicio",
               "position": 1
             },
             {
               "@type": "ListItem",
-              "item": null,
-              "name": "Universo Juvenil",
+              "item": "https://pepagold.blog/infantil/",
+              "name": "Cuentos Infantiles",
               "position": 2
             },
             {
               "@type": "ListItem",
-              "item": null,
-              "name": "novela-modelo",
+              "item": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/",
+              "name": "Las siete estrellas de Navidad",
               "position": 3
             }
           ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Audiobook",
+          "author": {
+            "@type": "Person",
+            "name": "José Ramiro Burgos"
+          },
+          "inLanguage": "es-AR",
+          "name": "Las siete estrellas de Navidad"
         },
         {
           "@context": "https://schema.org",
@@ -226,76 +336,3010 @@
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Recibís EPUB y PDF sin DRM por correo, listos para leer en celular, tablet o computadora."
+                "text": "La compra se procesa con total seguridad por Hotmart para todo el mundo y Argentina, convirtiendo automáticamente el importe a tu moneda local según tu país."
               },
-              "name": "¿En qué formato recibo la novela?"
+              "name": "¿Cómo pago desde Argentina o desde el exterior?"
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Sí, podés leer el Capítulo 1 completo acá mismo antes de decidir comprar la novela entera."
+                "text": "Está pensado para leer un cuento por noche la semana previa a Navidad o durante diciembre, volviendo a los juegos y cupones de cariño todo el año."
               },
-              "name": "¿El Capítulo 1 es gratis?"
+              "name": "¿Cuándo conviene empezar a leerlo?"
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "La novela tiene advertencias suaves de peligro y duelo juvenil, adecuadas para lectores +13 años."
+                "text": "La entrega es 100 % digital e inmediata por correo electrónico tras completar el pago en Hotmart. Incluye el PDF imprimible A4 de 56 páginas y las 10 pistas de audio."
               },
-              "name": "¿Hay contenido sensible para adolescentes?"
+              "name": "¿Cómo recibo el PDF y el audiolibro?"
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Es inmediata: recibís los archivos por correo justo después de completar la compra."
+                "text": "Sí, cuentas con 7 días de garantía incondicional de devolución del 100 % directamente a través de Hotmart."
               },
-              "name": "¿Cuánto tarda la entrega?"
+              "name": "¿Tiene garantía?"
             }
           ]
         }
       ],
-      "price_ars": "18.900",
-      "price_ars_formatted": "18.900",
-      "price_usd": "15.00",
-      "price_usd_formatted": "15.00",
-      "reading_format": "EPUB + PDF Editorial Digital",
-      "slug": "novela-modelo",
-      "title": "Novela Modelo Juvenil",
-      "tropes": [
-        "Enemigos a amantes",
-        "Escuela de magia",
-        "Misterio del pueblo",
-        "Amistad leal"
+      "lang": "es",
+      "locale": "es-AR",
+      "pages_count": 56,
+      "price_ars": "0",
+      "price_ars_formatted": "0",
+      "price_usd": "21.00",
+      "price_usd_formatted": "21.00",
+      "reading_format": "PDF A4 Imprimible (56 págs.) + Audiolibro (10 pistas)",
+      "sample_download_url": "/samples/muestra-las-siete-estrellas-es.pdf",
+      "slug": "las-siete-estrellas-de-navidad",
+      "stories": [
+        {
+          "audio_file": "/audio/las-siete-estrellas-de-navidad/es/01-01-la-estrella-de-matilde.mp3",
+          "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-01-01.webp",
+          "gift_subtitle": "El regalo de la espera",
+          "slug": "01-la-estrella-de-matilde",
+          "story_id": "las-siete-estrellas-de-navidad-01",
+          "story_num": 1,
+          "title": "La estrella de Matilde",
+          "url": "/infantil/las-siete-estrellas-de-navidad/01-la-estrella-de-matilde/",
+          "value_desc": "El regalo de la espera · Esperar, ilusionarse y disfrutar el camino",
+          "value_pill": "ESPERAR"
+        },
+        {
+          "audio_file": "/audio/las-siete-estrellas-de-navidad/es/02-02-la-lista-larguisima.mp3",
+          "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-02-01.webp",
+          "gift_subtitle": "El regalo de la gratitud",
+          "slug": "02-la-lista-larguisima",
+          "story_id": "las-siete-estrellas-de-navidad-02",
+          "story_num": 2,
+          "title": "La lista larguísima",
+          "url": "/infantil/las-siete-estrellas-de-navidad/02-la-lista-larguisima/",
+          "value_desc": "El regalo de la gratitud · Agradecer, elegir y valorar lo que ya tengo",
+          "value_pill": "AGRADECER"
+        },
+        {
+          "audio_file": "/audio/las-siete-estrellas-de-navidad/es/03-03-tres-monedas-y-un-boton.mp3",
+          "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-03-01.webp",
+          "gift_subtitle": "El regalo de la generosidad",
+          "slug": "03-tres-monedas-y-un-boton",
+          "story_id": "las-siete-estrellas-de-navidad-03",
+          "story_num": 3,
+          "title": "Tres monedas y un botón",
+          "url": "/infantil/las-siete-estrellas-de-navidad/03-tres-monedas-y-un-boton/",
+          "value_desc": "El regalo de la generosidad · Dar, crear y alegrarse por el otro",
+          "value_pill": "DAR"
+        },
+        {
+          "audio_file": "/audio/las-siete-estrellas-de-navidad/es/04-04-el-dia-mas-largo.mp3",
+          "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-04-01.webp",
+          "gift_subtitle": "El regalo de la esperanza",
+          "slug": "04-el-dia-mas-largo",
+          "story_id": "las-siete-estrellas-de-navidad-04",
+          "story_num": 4,
+          "title": "El día más largo",
+          "url": "/infantil/las-siete-estrellas-de-navidad/04-el-dia-mas-largo/",
+          "value_desc": "El regalo de la esperanza · Plantar, cuidar y confiar en lo que vendrá",
+          "value_pill": "PLANTAR"
+        },
+        {
+          "audio_file": "/audio/las-siete-estrellas-de-navidad/es/05-05-las-estrellas-arrugadas.mp3",
+          "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-05-01.webp",
+          "gift_subtitle": "El regalo del perdón",
+          "slug": "05-las-estrellas-arrugadas",
+          "story_id": "las-siete-estrellas-de-navidad-05",
+          "story_num": 5,
+          "title": "Las estrellas arrugadas",
+          "url": "/infantil/las-siete-estrellas-de-navidad/05-las-estrellas-arrugadas/",
+          "value_desc": "El regalo del perdón · Pedir perdón, perdonar y hacer las paces",
+          "value_pill": "PERDONAR"
+        },
+        {
+          "audio_file": "/audio/las-siete-estrellas-de-navidad/es/06-06-el-lugar-de-mas.mp3",
+          "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-06-01.webp",
+          "gift_subtitle": "El regalo de la hospitalidad",
+          "slug": "06-el-lugar-de-mas",
+          "story_id": "las-siete-estrellas-de-navidad-06",
+          "story_num": 6,
+          "title": "El lugar de más",
+          "url": "/infantil/las-siete-estrellas-de-navidad/06-el-lugar-de-mas/",
+          "value_desc": "El regalo de la hospitalidad · Hacer lugar, compartir la mesa y acompañar",
+          "value_pill": "HACER LUGAR"
+        },
+        {
+          "audio_file": "/audio/las-siete-estrellas-de-navidad/es/07-07-nochebuena-bajo-el-roble.mp3",
+          "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-07-01.webp",
+          "gift_subtitle": "El regalo de la presencia",
+          "slug": "07-nochebuena-bajo-el-roble",
+          "story_id": "las-siete-estrellas-de-navidad-07",
+          "story_num": 7,
+          "title": "Nochebuena bajo el roble",
+          "url": "/infantil/las-siete-estrellas-de-navidad/07-nochebuena-bajo-el-roble/",
+          "value_desc": "El regalo de la presencia · Estar juntos, celebrar y maravillarse",
+          "value_pill": "ESTAR"
+        }
       ],
-      "universe": "juvenil"
+      "subtitle": "Siete cuentos de espera, gratitud y luz en familia",
+      "title": "Las siete estrellas de Navidad",
+      "tropes": null,
+      "universe": "infantil",
+      "url": "/infantil/las-siete-estrellas-de-navidad/",
+      "weight": 2
     }
   ],
+  "books_by_lang": {
+    "en": [
+      {
+        "age_range": "Ages 4 to 9",
+        "audio_tracks_count": 10,
+        "author": "José Ramiro Burgos",
+        "book_id": "el-regalo-de-la-vida",
+        "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
+        "cta_hotmart_url": "https://pay.hotmart.com/D108738252Y",
+        "cta_mp_ars_url": "",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "audience": {
+              "@type": "PeopleAudience",
+              "suggestedMaxAge": 9,
+              "suggestedMinAge": 4
+            },
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "bookFormat": "https://schema.org/EBook",
+            "description": "The Gift of Life is a 56-page printable PDF storybook with a complete 10-track audiobook, created by José Ramiro Burgos at Editorial Kalpagráfica for children ages 4 to 9. It includes 7 stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 screen-free five-minute games.",
+            "image": "https://pepagold.blog/img/el-regalo-de-la-vida/en/pack-mockup.webp",
+            "inLanguage": "en-US",
+            "name": "The Gift of Life",
+            "numberOfPages": 56,
+            "publisher": {
+              "@type": "Organization",
+              "name": "Editorial Kalpagráfica"
+            },
+            "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "brand": {
+              "@type": "Brand",
+              "name": "Editorial Kalpagráfica"
+            },
+            "description": "The Gift of Life is a 56-page printable PDF storybook with a complete 10-track audiobook, created by José Ramiro Burgos at Editorial Kalpagráfica for children ages 4 to 9. It includes 7 stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 screen-free five-minute games.",
+            "image": "https://pepagold.blog/img/el-regalo-de-la-vida/en/pack-mockup.webp",
+            "name": "The Gift of Life",
+            "offers": [
+              {
+                "@type": "Offer",
+                "availability": "https://schema.org/InStock",
+                "price": "21.00",
+                "priceCurrency": "USD",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Hotmart"
+                },
+                "url": "https://pay.hotmart.com/D108738252Y"
+              }
+            ],
+            "sku": "el-regalo-de-la-vida"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/en/",
+                "name": "Home",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/en/infantil/",
+                "name": "Children's Stories",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/",
+                "name": "The Gift of Life",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Audiobook",
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "inLanguage": "en-US",
+            "name": "The Gift of Life"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the 56-page PDF and print the entire book (on US Letter or A4 using Fit to Page) or just print the pages you need each evening. Read one story a night for a week, listen along with the audiobook, and spark real conversations with the questions and 5-minute games."
+                },
+                "name": "How do we use this in our daily routine?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Checkout is processed securely by Hotmart worldwide, automatically displaying your local currency and preferred payment methods."
+                },
+                "name": "Can I pay in my local currency anywhere in the world?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Delivery is 100% instant. Right after checkout is completed on Hotmart, you'll receive an email with direct download access to the 56-page PDF and all 10 audiobook tracks."
+                },
+                "name": "How do I receive the book and audiobook after purchase?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You're covered by an unconditional 7-day guarantee through Hotmart. If you feel the book and audiobook didn't bring warmth to your children's evening routine, request a full 100% refund with no hassle."
+                },
+                "name": "What if it isn't the right fit for my family?"
+              }
+            ]
+          }
+        ],
+        "lang": "en",
+        "locale": "en-US",
+        "pages_count": 56,
+        "price_ars": "0",
+        "price_ars_formatted": "0",
+        "price_usd": "21.00",
+        "price_usd_formatted": "21.00",
+        "reading_format": "Printable PDF (56 pages) + Audiobook (10 tracks)",
+        "sample_download_url": "/samples/sample-the-gift-of-life-en.pdf",
+        "slug": "el-regalo-de-la-vida",
+        "stories": [
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/en/01-01-the-museum-treasure.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-01-01.webp",
+            "gift_subtitle": "The Gift of Roots",
+            "slug": "01-the-museum-treasure",
+            "story_id": "el-regalo-de-la-vida-01",
+            "story_num": 1,
+            "title": "The Museum Treasure",
+            "url": "/en/infantil/el-regalo-de-la-vida/01-the-museum-treasure/",
+            "value_desc": "The Gift of Roots · Listening, remembering, and belonging",
+            "value_pill": "ROOTS"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/en/02-02-the-lost-book.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-02-01.webp",
+            "gift_subtitle": "The Gift of Attention",
+            "slug": "02-the-lost-book",
+            "story_id": "el-regalo-de-la-vida-02",
+            "story_num": 2,
+            "title": "The Lost Book",
+            "url": "/en/infantil/el-regalo-de-la-vida/02-the-lost-book/",
+            "value_desc": "The Gift of Attention · Looking slowly, focusing, and giving thanks",
+            "value_pill": "ATTENTION"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/en/03-03-the-surprise-of-the-bees.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-03-01.webp",
+            "gift_subtitle": "The Gift of Nature",
+            "slug": "03-the-surprise-of-the-bees",
+            "story_id": "el-regalo-de-la-vida-03",
+            "story_num": 3,
+            "title": "The Surprise of the Bees",
+            "url": "/en/infantil/el-regalo-de-la-vida/03-the-surprise-of-the-bees/",
+            "value_desc": "The Gift of Nature · Feeling with all five senses and learning to wait",
+            "value_pill": "NATURE"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/en/04-04-the-missing-tortoise.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-04-01.webp",
+            "gift_subtitle": "The Gift of Patience",
+            "slug": "04-the-missing-tortoise",
+            "story_id": "el-regalo-de-la-vida-04",
+            "story_num": 4,
+            "title": "The Missing Tortoise",
+            "url": "/en/infantil/el-regalo-de-la-vida/04-the-missing-tortoise/",
+            "value_desc": "The Gift of Patience · Handling frustration, asking for help, and breathing",
+            "value_pill": "PATIENCE"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/en/05-05-leos-first-day-of-school.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-05-01.webp",
+            "gift_subtitle": "The Gift of Seeing Others",
+            "slug": "05-leos-first-day-of-school",
+            "story_id": "el-regalo-de-la-vida-05",
+            "story_num": 5,
+            "title": "Leo's First Day of School",
+            "url": "/en/infantil/el-regalo-de-la-vida/05-leos-first-day-of-school/",
+            "value_desc": "The Gift of Seeing Others · Empathy, friendship, and kindness",
+            "value_pill": "SEEING OTHERS"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/en/06-06-the-bridge-of-dreams.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-06-01.webp",
+            "gift_subtitle": "The Gift of Imagination",
+            "slug": "06-the-bridge-of-dreams",
+            "story_id": "el-regalo-de-la-vida-06",
+            "story_num": 6,
+            "title": "The Bridge of Dreams",
+            "url": "/en/infantil/el-regalo-de-la-vida/06-the-bridge-of-dreams/",
+            "value_desc": "The Gift of Imagination · Creative boredom, simplicity, and joy",
+            "value_pill": "IMAGINATION"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/en/07-07-leo-and-the-chickenpox.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-07-01.webp",
+            "gift_subtitle": "The Gift of Care",
+            "slug": "07-leo-and-the-chickenpox",
+            "story_id": "el-regalo-de-la-vida-07",
+            "story_num": 7,
+            "title": "Leo and the Chickenpox",
+            "url": "/en/infantil/el-regalo-de-la-vida/07-leo-and-the-chickenpox/",
+            "value_desc": "The Gift of Care · Family love, presence, and courage",
+            "value_pill": "CARE"
+          }
+        ],
+        "subtitle": "The Adventures of Clara and Leo",
+        "title": "The Gift of Life",
+        "tropes": null,
+        "universe": "infantil",
+        "url": "/en/infantil/el-regalo-de-la-vida/",
+        "weight": 1
+      },
+      {
+        "age_range": "Ages 4 to 9",
+        "audio_tracks_count": 10,
+        "author": "José Ramiro Burgos",
+        "book_id": "las-siete-estrellas-de-navidad",
+        "cover_image": "/img/las-siete-estrellas-de-navidad/en/cover.webp",
+        "cta_hotmart_url": "https://pay.hotmart.com/P109091093Q",
+        "cta_mp_ars_url": "",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "audience": {
+              "@type": "PeopleAudience",
+              "suggestedMaxAge": 9,
+              "suggestedMinAge": 4
+            },
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "bookFormat": "https://schema.org/EBook",
+            "description": "The Seven Stars of Christmas is a 56-page printable PDF storybook with a 10-track audiobook, written by José Ramiro Burgos at Editorial Kalpagráfica for ages 4 to 9. It features 7 holiday stories starring Clara, Leo, Grandma, Mr. Arthur, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 five-minute games.",
+            "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/pack-mockup.webp",
+            "inLanguage": "en-US",
+            "name": "The Seven Stars of Christmas",
+            "numberOfPages": 56,
+            "publisher": {
+              "@type": "Organization",
+              "name": "Editorial Kalpagráfica"
+            },
+            "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "brand": {
+              "@type": "Brand",
+              "name": "Editorial Kalpagráfica"
+            },
+            "description": "The Seven Stars of Christmas is a 56-page printable PDF storybook with a 10-track audiobook, written by José Ramiro Burgos at Editorial Kalpagráfica for ages 4 to 9. It features 7 holiday stories starring Clara, Leo, Grandma, Mr. Arthur, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 five-minute games.",
+            "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/pack-mockup.webp",
+            "name": "The Seven Stars of Christmas",
+            "offers": [
+              {
+                "@type": "Offer",
+                "availability": "https://schema.org/InStock",
+                "price": "21.00",
+                "priceCurrency": "USD",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Hotmart"
+                },
+                "url": "https://pay.hotmart.com/P109091093Q"
+              }
+            ],
+            "sku": "las-siete-estrellas-de-navidad"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/en/",
+                "name": "Home",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/en/infantil/",
+                "name": "Children's Stories",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/",
+                "name": "The Seven Stars of Christmas",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Audiobook",
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "inLanguage": "en-US",
+            "name": "The Seven Stars of Christmas"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can read one story each night the week before Christmas—or revisit one story every weekend throughout December—and keep the kindness coupons going all year long."
+                },
+                "name": "When is the best time to start reading?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This is a true cultural adaptation featuring Clara, Leo, Grandma, Mr. Arthur the beekeeper, Pebble the tortoise, and Northern Hemisphere winter storytelling (like The Shortest Day) with native English narration."
+                },
+                "name": "How is this edition adapted for English-speaking families?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Delivery is instant via email right after checkout on Hotmart. You get direct access to the 56-page printable PDF (US Letter & A4 compatible) and all 10 audiobook tracks."
+                },
+                "name": "How do I get the PDF and audiobook?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes—you are protected by an unconditional 7-day money-back guarantee through Hotmart."
+                },
+                "name": "Is there a guarantee?"
+              }
+            ]
+          }
+        ],
+        "lang": "en",
+        "locale": "en-US",
+        "pages_count": 56,
+        "price_ars": "0",
+        "price_ars_formatted": "0",
+        "price_usd": "21.00",
+        "price_usd_formatted": "21.00",
+        "reading_format": "Printable PDF (56 pages) + Audiobook (10 tracks)",
+        "sample_download_url": "/samples/sample-the-seven-stars-en.pdf",
+        "slug": "las-siete-estrellas-de-navidad",
+        "stories": [
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/en/01-01-matildas-star.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-01-01.webp",
+            "gift_subtitle": "The Gift of Waiting",
+            "slug": "01-matildas-star",
+            "story_id": "las-siete-estrellas-de-navidad-01",
+            "story_num": 1,
+            "title": "Matilda’s Star",
+            "url": "/en/infantil/las-siete-estrellas-de-navidad/01-matildas-star/",
+            "value_desc": "The Gift of Waiting · Waiting, feeling excited, and enjoying the journey",
+            "value_pill": "WAIT"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/en/02-02-the-mile-long-list.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-02-01.webp",
+            "gift_subtitle": "The Gift of Gratitude",
+            "slug": "02-the-mile-long-list",
+            "story_id": "las-siete-estrellas-de-navidad-02",
+            "story_num": 2,
+            "title": "The Mile-Long List",
+            "url": "/en/infantil/las-siete-estrellas-de-navidad/02-the-mile-long-list/",
+            "value_desc": "The Gift of Gratitude · Giving thanks, choosing, and treasuring what we already have",
+            "value_pill": "THANK"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/en/03-03-three-coins-and-a-button.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-03-01.webp",
+            "gift_subtitle": "The Gift of Generosity",
+            "slug": "03-three-coins-and-a-button",
+            "story_id": "las-siete-estrellas-de-navidad-03",
+            "story_num": 3,
+            "title": "Three Coins and a Button",
+            "url": "/en/infantil/las-siete-estrellas-de-navidad/03-three-coins-and-a-button/",
+            "value_desc": "The Gift of Generosity · Giving, creating, and finding joy in someone else’s smile",
+            "value_pill": "GIVE"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/en/04-04-the-shortest-day.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-04-01.webp",
+            "gift_subtitle": "The Gift of Hope",
+            "slug": "04-the-shortest-day",
+            "story_id": "las-siete-estrellas-de-navidad-04",
+            "story_num": 4,
+            "title": "The Shortest Day",
+            "url": "/en/infantil/las-siete-estrellas-de-navidad/04-the-shortest-day/",
+            "value_desc": "The Gift of Hope · Planting, caring, and trusting in what will grow",
+            "value_pill": "PLANT"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/en/05-05-the-crumpled-stars.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-05-01.webp",
+            "gift_subtitle": "The Gift of Forgiveness",
+            "slug": "05-the-crumpled-stars",
+            "story_id": "las-siete-estrellas-de-navidad-05",
+            "story_num": 5,
+            "title": "The Crumpled Stars",
+            "url": "/en/infantil/las-siete-estrellas-de-navidad/05-the-crumpled-stars/",
+            "value_desc": "The Gift of Forgiveness · Saying sorry, forgiving, and making peace",
+            "value_pill": "FORGIVE"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/en/06-06-the-extra-place.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-06-01.webp",
+            "gift_subtitle": "The Gift of Hospitality",
+            "slug": "06-the-extra-place",
+            "story_id": "las-siete-estrellas-de-navidad-06",
+            "story_num": 6,
+            "title": "The Extra Place",
+            "url": "/en/infantil/las-siete-estrellas-de-navidad/06-the-extra-place/",
+            "value_desc": "The Gift of Hospitality · Making room, sharing the table, and welcoming others",
+            "value_pill": "MAKE ROOM"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/en/07-07-christmas-eve-by-the-oak.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-07-01.webp",
+            "gift_subtitle": "The Gift of Presence",
+            "slug": "07-christmas-eve-by-the-oak",
+            "story_id": "las-siete-estrellas-de-navidad-07",
+            "story_num": 7,
+            "title": "Christmas Eve by the Oak",
+            "url": "/en/infantil/las-siete-estrellas-de-navidad/07-christmas-eve-by-the-oak/",
+            "value_desc": "The Gift of Presence · Being together, celebrating, and sharing wonder",
+            "value_pill": "HERE"
+          }
+        ],
+        "subtitle": "Seven stories of waiting, gratitude, and family light",
+        "title": "The Seven Stars of Christmas",
+        "tropes": null,
+        "universe": "infantil",
+        "url": "/en/infantil/las-siete-estrellas-de-navidad/",
+        "weight": 2
+      }
+    ],
+    "es": [
+      {
+        "age_range": "De 4 a 9 años",
+        "audio_tracks_count": 10,
+        "author": "José Ramiro Burgos",
+        "book_id": "el-regalo-de-la-vida",
+        "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
+        "cta_hotmart_url": "https://pay.hotmart.com/H108728885M",
+        "cta_mp_ars_url": "",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "audience": {
+              "@type": "PeopleAudience",
+              "suggestedMaxAge": 9,
+              "suggestedMinAge": 4
+            },
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "bookFormat": "https://schema.org/EBook",
+            "description": "El regalo de la vida es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, creado por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Reúne 7 cuentos de Carlita, José, su abuela y su tortuga Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos sin pantallas.",
+            "image": "https://pepagold.blog/img/el-regalo-de-la-vida/es/pack-mockup.webp",
+            "inLanguage": "es-AR",
+            "name": "El regalo de la vida",
+            "numberOfPages": 56,
+            "publisher": {
+              "@type": "Organization",
+              "name": "Editorial Kalpagráfica"
+            },
+            "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "brand": {
+              "@type": "Brand",
+              "name": "Editorial Kalpagráfica"
+            },
+            "description": "El regalo de la vida es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, creado por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Reúne 7 cuentos de Carlita, José, su abuela y su tortuga Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos sin pantallas.",
+            "image": "https://pepagold.blog/img/el-regalo-de-la-vida/es/pack-mockup.webp",
+            "name": "El regalo de la vida",
+            "offers": [
+              {
+                "@type": "Offer",
+                "availability": "https://schema.org/InStock",
+                "price": "21.00",
+                "priceCurrency": "USD",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Hotmart"
+                },
+                "url": "https://pay.hotmart.com/H108728885M"
+              }
+            ],
+            "sku": "el-regalo-de-la-vida"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/",
+                "name": "Inicio",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/infantil/",
+                "name": "Cuentos Infantiles",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/infantil/el-regalo-de-la-vida/",
+                "name": "El regalo de la vida",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Audiobook",
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "inLanguage": "es-AR",
+            "name": "El regalo de la vida"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica o Europa, Hotmart muestra y cobra automáticamente el equivalente en tu moneda local con los medios de pago habilitados en tu país."
+                },
+                "name": "¿Cómo pago desde Argentina o desde cualquier otro país?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Descarga el PDF de 56 páginas en tamaño A4 e imprímelo completo (a simple o doble cara) o elige solo las láminas que quieras usar cada día. Lee un cuento por noche durante una semana, acompaña la lectura escuchando el audiolibro y abre conversaciones reales con las guías y juegos de 5 minutos."
+                },
+                "name": "¿Cómo se usa en la rutina diaria?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibís un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
+                },
+                "name": "¿Cómo recibo el material después de la compra?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que el libro y el audiolibro no sumaron valor a las noches de tus hijos, solicitas el reembolso del 100 % con un clic."
+                },
+                "name": "¿Qué pasa si el material no es lo que esperaba para mi familia?"
+              }
+            ]
+          }
+        ],
+        "lang": "es",
+        "locale": "es-AR",
+        "pages_count": 56,
+        "price_ars": "0",
+        "price_ars_formatted": "0",
+        "price_usd": "21.00",
+        "price_usd_formatted": "21.00",
+        "reading_format": "PDF A4 Imprimible (56 págs.) + Audiolibro (10 pistas)",
+        "sample_download_url": "/samples/muestra-el-regalo-de-la-vida-es.pdf",
+        "slug": "el-regalo-de-la-vida",
+        "stories": [
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/es/01-01-el-tesoro-del-museo.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-01-01.webp",
+            "gift_subtitle": "El regalo de las raíces",
+            "slug": "01-el-tesoro-del-museo",
+            "story_id": "el-regalo-de-la-vida-01",
+            "story_num": 1,
+            "title": "El tesoro del museo",
+            "url": "/infantil/el-regalo-de-la-vida/01-el-tesoro-del-museo/",
+            "value_desc": "El regalo de las raíces · Escuchar, recordar y pertenecer",
+            "value_pill": "RAÍCES"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/es/02-02-el-libro-perdido.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-02-01.webp",
+            "gift_subtitle": "El regalo de la atención",
+            "slug": "02-el-libro-perdido",
+            "story_id": "el-regalo-de-la-vida-02",
+            "story_num": 2,
+            "title": "El libro perdido",
+            "url": "/infantil/el-regalo-de-la-vida/02-el-libro-perdido/",
+            "value_desc": "El regalo de la atención · Mirar despacio, concentrarse y agradecer",
+            "value_pill": "ATENCIÓN"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/es/03-03-la-sorpresa-de-las-abejas.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-03-01.webp",
+            "gift_subtitle": "El regalo de la naturaleza",
+            "slug": "03-la-sorpresa-de-las-abejas",
+            "story_id": "el-regalo-de-la-vida-03",
+            "story_num": 3,
+            "title": "La sorpresa de las abejas",
+            "url": "/infantil/el-regalo-de-la-vida/03-la-sorpresa-de-las-abejas/",
+            "value_desc": "El regalo de la naturaleza · Sentir con todos los sentidos y saber esperar",
+            "value_pill": "NATURALEZA"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/es/04-04-la-tortuga-perdida.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-04-01.webp",
+            "gift_subtitle": "El regalo de la paciencia",
+            "slug": "04-la-tortuga-perdida",
+            "story_id": "el-regalo-de-la-vida-04",
+            "story_num": 4,
+            "title": "La tortuga perdida",
+            "url": "/infantil/el-regalo-de-la-vida/04-la-tortuga-perdida/",
+            "value_desc": "El regalo de la paciencia · Tolerar la frustración, pedir ayuda y respirar",
+            "value_pill": "PACIENCIA"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/es/05-05-el-primer-dia-de-clases-de-jose.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-05-01.webp",
+            "gift_subtitle": "El regalo de la mirada",
+            "slug": "05-el-primer-dia-de-clases-de-jose",
+            "story_id": "el-regalo-de-la-vida-05",
+            "story_num": 5,
+            "title": "El primer día de clases de José",
+            "url": "/infantil/el-regalo-de-la-vida/05-el-primer-dia-de-clases-de-jose/",
+            "value_desc": "El regalo de la mirada · Empatía, amistad y respeto por los demás",
+            "value_pill": "MIRADA"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/es/06-06-el-puente-de-los-suenos.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-06-01.webp",
+            "gift_subtitle": "El regalo de la imaginación",
+            "slug": "06-el-puente-de-los-suenos",
+            "story_id": "el-regalo-de-la-vida-06",
+            "story_num": 6,
+            "title": "El puente de los sueños",
+            "url": "/infantil/el-regalo-de-la-vida/06-el-puente-de-los-suenos/",
+            "value_desc": "El regalo de la imaginación · El aburrimiento que crea, la sencillez y la alegría",
+            "value_pill": "IMAGINACIÓN"
+          },
+          {
+            "audio_file": "/audio/el-regalo-de-la-vida/es/07-07-jose-y-la-varicela.mp3",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/scene-07-01.webp",
+            "gift_subtitle": "El regalo del cuidado",
+            "slug": "07-jose-y-la-varicela",
+            "story_id": "el-regalo-de-la-vida-07",
+            "story_num": 7,
+            "title": "José y la varicela",
+            "url": "/infantil/el-regalo-de-la-vida/07-jose-y-la-varicela/",
+            "value_desc": "El regalo del cuidado · Amor en familia, presencia y valentía",
+            "value_pill": "CUIDADO"
+          }
+        ],
+        "subtitle": "Las aventuras de Carlita y José",
+        "title": "El regalo de la vida",
+        "tropes": null,
+        "universe": "infantil",
+        "url": "/infantil/el-regalo-de-la-vida/",
+        "weight": 1
+      },
+      {
+        "age_range": "De 4 a 9 años",
+        "audio_tracks_count": 10,
+        "author": "José Ramiro Burgos",
+        "book_id": "las-siete-estrellas-de-navidad",
+        "cover_image": "/img/las-siete-estrellas-de-navidad/es/cover.webp",
+        "cta_hotmart_url": "https://pay.hotmart.com/A109090205S",
+        "cta_mp_ars_url": "",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "audience": {
+              "@type": "PeopleAudience",
+              "suggestedMaxAge": 9,
+              "suggestedMinAge": 4
+            },
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "bookFormat": "https://schema.org/EBook",
+            "description": "Las siete estrellas de Navidad es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, escrito por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Incluye 7 cuentos navideños de Carlita, José, Don Aurelio y Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos.",
+            "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/pack-mockup.webp",
+            "inLanguage": "es-AR",
+            "name": "Las siete estrellas de Navidad",
+            "numberOfPages": 56,
+            "publisher": {
+              "@type": "Organization",
+              "name": "Editorial Kalpagráfica"
+            },
+            "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "brand": {
+              "@type": "Brand",
+              "name": "Editorial Kalpagráfica"
+            },
+            "description": "Las siete estrellas de Navidad es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, escrito por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Incluye 7 cuentos navideños de Carlita, José, Don Aurelio y Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos.",
+            "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/pack-mockup.webp",
+            "name": "Las siete estrellas de Navidad",
+            "offers": [
+              {
+                "@type": "Offer",
+                "availability": "https://schema.org/InStock",
+                "price": "21.00",
+                "priceCurrency": "USD",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Hotmart"
+                },
+                "url": "https://pay.hotmart.com/A109090205S"
+              }
+            ],
+            "sku": "las-siete-estrellas-de-navidad"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/",
+                "name": "Inicio",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/infantil/",
+                "name": "Cuentos Infantiles",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/",
+                "name": "Las siete estrellas de Navidad",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Audiobook",
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "inLanguage": "es-AR",
+            "name": "Las siete estrellas de Navidad"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La compra se procesa con total seguridad por Hotmart para todo el mundo y Argentina, convirtiendo automáticamente el importe a tu moneda local según tu país."
+                },
+                "name": "¿Cómo pago desde Argentina o desde el exterior?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Está pensado para leer un cuento por noche la semana previa a Navidad o durante diciembre, volviendo a los juegos y cupones de cariño todo el año."
+                },
+                "name": "¿Cuándo conviene empezar a leerlo?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La entrega es 100 % digital e inmediata por correo electrónico tras completar el pago en Hotmart. Incluye el PDF imprimible A4 de 56 páginas y las 10 pistas de audio."
+                },
+                "name": "¿Cómo recibo el PDF y el audiolibro?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí, cuentas con 7 días de garantía incondicional de devolución del 100 % directamente a través de Hotmart."
+                },
+                "name": "¿Tiene garantía?"
+              }
+            ]
+          }
+        ],
+        "lang": "es",
+        "locale": "es-AR",
+        "pages_count": 56,
+        "price_ars": "0",
+        "price_ars_formatted": "0",
+        "price_usd": "21.00",
+        "price_usd_formatted": "21.00",
+        "reading_format": "PDF A4 Imprimible (56 págs.) + Audiolibro (10 pistas)",
+        "sample_download_url": "/samples/muestra-las-siete-estrellas-es.pdf",
+        "slug": "las-siete-estrellas-de-navidad",
+        "stories": [
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/es/01-01-la-estrella-de-matilde.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-01-01.webp",
+            "gift_subtitle": "El regalo de la espera",
+            "slug": "01-la-estrella-de-matilde",
+            "story_id": "las-siete-estrellas-de-navidad-01",
+            "story_num": 1,
+            "title": "La estrella de Matilde",
+            "url": "/infantil/las-siete-estrellas-de-navidad/01-la-estrella-de-matilde/",
+            "value_desc": "El regalo de la espera · Esperar, ilusionarse y disfrutar el camino",
+            "value_pill": "ESPERAR"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/es/02-02-la-lista-larguisima.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-02-01.webp",
+            "gift_subtitle": "El regalo de la gratitud",
+            "slug": "02-la-lista-larguisima",
+            "story_id": "las-siete-estrellas-de-navidad-02",
+            "story_num": 2,
+            "title": "La lista larguísima",
+            "url": "/infantil/las-siete-estrellas-de-navidad/02-la-lista-larguisima/",
+            "value_desc": "El regalo de la gratitud · Agradecer, elegir y valorar lo que ya tengo",
+            "value_pill": "AGRADECER"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/es/03-03-tres-monedas-y-un-boton.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-03-01.webp",
+            "gift_subtitle": "El regalo de la generosidad",
+            "slug": "03-tres-monedas-y-un-boton",
+            "story_id": "las-siete-estrellas-de-navidad-03",
+            "story_num": 3,
+            "title": "Tres monedas y un botón",
+            "url": "/infantil/las-siete-estrellas-de-navidad/03-tres-monedas-y-un-boton/",
+            "value_desc": "El regalo de la generosidad · Dar, crear y alegrarse por el otro",
+            "value_pill": "DAR"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/es/04-04-el-dia-mas-largo.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-04-01.webp",
+            "gift_subtitle": "El regalo de la esperanza",
+            "slug": "04-el-dia-mas-largo",
+            "story_id": "las-siete-estrellas-de-navidad-04",
+            "story_num": 4,
+            "title": "El día más largo",
+            "url": "/infantil/las-siete-estrellas-de-navidad/04-el-dia-mas-largo/",
+            "value_desc": "El regalo de la esperanza · Plantar, cuidar y confiar en lo que vendrá",
+            "value_pill": "PLANTAR"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/es/05-05-las-estrellas-arrugadas.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-05-01.webp",
+            "gift_subtitle": "El regalo del perdón",
+            "slug": "05-las-estrellas-arrugadas",
+            "story_id": "las-siete-estrellas-de-navidad-05",
+            "story_num": 5,
+            "title": "Las estrellas arrugadas",
+            "url": "/infantil/las-siete-estrellas-de-navidad/05-las-estrellas-arrugadas/",
+            "value_desc": "El regalo del perdón · Pedir perdón, perdonar y hacer las paces",
+            "value_pill": "PERDONAR"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/es/06-06-el-lugar-de-mas.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-06-01.webp",
+            "gift_subtitle": "El regalo de la hospitalidad",
+            "slug": "06-el-lugar-de-mas",
+            "story_id": "las-siete-estrellas-de-navidad-06",
+            "story_num": 6,
+            "title": "El lugar de más",
+            "url": "/infantil/las-siete-estrellas-de-navidad/06-el-lugar-de-mas/",
+            "value_desc": "El regalo de la hospitalidad · Hacer lugar, compartir la mesa y acompañar",
+            "value_pill": "HACER LUGAR"
+          },
+          {
+            "audio_file": "/audio/las-siete-estrellas-de-navidad/es/07-07-nochebuena-bajo-el-roble.mp3",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-07-01.webp",
+            "gift_subtitle": "El regalo de la presencia",
+            "slug": "07-nochebuena-bajo-el-roble",
+            "story_id": "las-siete-estrellas-de-navidad-07",
+            "story_num": 7,
+            "title": "Nochebuena bajo el roble",
+            "url": "/infantil/las-siete-estrellas-de-navidad/07-nochebuena-bajo-el-roble/",
+            "value_desc": "El regalo de la presencia · Estar juntos, celebrar y maravillarse",
+            "value_pill": "ESTAR"
+          }
+        ],
+        "subtitle": "Siete cuentos de espera, gratitud y luz en familia",
+        "title": "Las siete estrellas de Navidad",
+        "tropes": null,
+        "universe": "infantil",
+        "url": "/infantil/las-siete-estrellas-de-navidad/",
+        "weight": 2
+      }
+    ]
+  },
   "brand": "Editorial Kalpagráfica",
+  "categories_by_lang": {
+    "en": [
+      {
+        "books": [
+          {
+            "age_range": "Ages 4 to 9",
+            "audio_tracks_count": 10,
+            "author": "José Ramiro Burgos",
+            "book_id": "el-regalo-de-la-vida",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
+            "cta_hotmart_url": "https://pay.hotmart.com/D108738252Y",
+            "cta_mp_ars_url": "",
+            "json_ld": [
+              {
+                "@context": "https://schema.org",
+                "@type": "Book",
+                "audience": {
+                  "@type": "PeopleAudience",
+                  "suggestedMaxAge": 9,
+                  "suggestedMinAge": 4
+                },
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "bookFormat": "https://schema.org/EBook",
+                "description": "The Gift of Life is a 56-page printable PDF storybook with a complete 10-track audiobook, created by José Ramiro Burgos at Editorial Kalpagráfica for children ages 4 to 9. It includes 7 stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 screen-free five-minute games.",
+                "image": "https://pepagold.blog/img/el-regalo-de-la-vida/en/pack-mockup.webp",
+                "inLanguage": "en-US",
+                "name": "The Gift of Life",
+                "numberOfPages": 56,
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "brand": {
+                  "@type": "Brand",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "description": "The Gift of Life is a 56-page printable PDF storybook with a complete 10-track audiobook, created by José Ramiro Burgos at Editorial Kalpagráfica for children ages 4 to 9. It includes 7 stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 screen-free five-minute games.",
+                "image": "https://pepagold.blog/img/el-regalo-de-la-vida/en/pack-mockup.webp",
+                "name": "The Gift of Life",
+                "offers": [
+                  {
+                    "@type": "Offer",
+                    "availability": "https://schema.org/InStock",
+                    "price": "21.00",
+                    "priceCurrency": "USD",
+                    "seller": {
+                      "@type": "Organization",
+                      "name": "Hotmart"
+                    },
+                    "url": "https://pay.hotmart.com/D108738252Y"
+                  }
+                ],
+                "sku": "el-regalo-de-la-vida"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/en/",
+                    "name": "Home",
+                    "position": 1
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/en/infantil/",
+                    "name": "Children's Stories",
+                    "position": 2
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/",
+                    "name": "The Gift of Life",
+                    "position": 3
+                  }
+                ]
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Audiobook",
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "inLanguage": "en-US",
+                "name": "The Gift of Life"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Download the 56-page PDF and print the entire book (on US Letter or A4 using Fit to Page) or just print the pages you need each evening. Read one story a night for a week, listen along with the audiobook, and spark real conversations with the questions and 5-minute games."
+                    },
+                    "name": "How do we use this in our daily routine?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Yes. Checkout is processed securely by Hotmart worldwide, automatically displaying your local currency and preferred payment methods."
+                    },
+                    "name": "Can I pay in my local currency anywhere in the world?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Delivery is 100% instant. Right after checkout is completed on Hotmart, you'll receive an email with direct download access to the 56-page PDF and all 10 audiobook tracks."
+                    },
+                    "name": "How do I receive the book and audiobook after purchase?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "You're covered by an unconditional 7-day guarantee through Hotmart. If you feel the book and audiobook didn't bring warmth to your children's evening routine, request a full 100% refund with no hassle."
+                    },
+                    "name": "What if it isn't the right fit for my family?"
+                  }
+                ]
+              }
+            ],
+            "lang": "en",
+            "locale": "en-US",
+            "pages_count": 56,
+            "price_ars": "0",
+            "price_ars_formatted": "0",
+            "price_usd": "21.00",
+            "price_usd_formatted": "21.00",
+            "reading_format": "Printable PDF (56 pages) + Audiobook (10 tracks)",
+            "sample_download_url": "/samples/sample-the-gift-of-life-en.pdf",
+            "slug": "el-regalo-de-la-vida",
+            "stories": [
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/en/01-01-the-museum-treasure.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-01-01.webp",
+                "gift_subtitle": "The Gift of Roots",
+                "slug": "01-the-museum-treasure",
+                "story_id": "el-regalo-de-la-vida-01",
+                "story_num": 1,
+                "title": "The Museum Treasure",
+                "url": "/en/infantil/el-regalo-de-la-vida/01-the-museum-treasure/",
+                "value_desc": "The Gift of Roots · Listening, remembering, and belonging",
+                "value_pill": "ROOTS"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/en/02-02-the-lost-book.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-02-01.webp",
+                "gift_subtitle": "The Gift of Attention",
+                "slug": "02-the-lost-book",
+                "story_id": "el-regalo-de-la-vida-02",
+                "story_num": 2,
+                "title": "The Lost Book",
+                "url": "/en/infantil/el-regalo-de-la-vida/02-the-lost-book/",
+                "value_desc": "The Gift of Attention · Looking slowly, focusing, and giving thanks",
+                "value_pill": "ATTENTION"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/en/03-03-the-surprise-of-the-bees.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-03-01.webp",
+                "gift_subtitle": "The Gift of Nature",
+                "slug": "03-the-surprise-of-the-bees",
+                "story_id": "el-regalo-de-la-vida-03",
+                "story_num": 3,
+                "title": "The Surprise of the Bees",
+                "url": "/en/infantil/el-regalo-de-la-vida/03-the-surprise-of-the-bees/",
+                "value_desc": "The Gift of Nature · Feeling with all five senses and learning to wait",
+                "value_pill": "NATURE"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/en/04-04-the-missing-tortoise.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-04-01.webp",
+                "gift_subtitle": "The Gift of Patience",
+                "slug": "04-the-missing-tortoise",
+                "story_id": "el-regalo-de-la-vida-04",
+                "story_num": 4,
+                "title": "The Missing Tortoise",
+                "url": "/en/infantil/el-regalo-de-la-vida/04-the-missing-tortoise/",
+                "value_desc": "The Gift of Patience · Handling frustration, asking for help, and breathing",
+                "value_pill": "PATIENCE"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/en/05-05-leos-first-day-of-school.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-05-01.webp",
+                "gift_subtitle": "The Gift of Seeing Others",
+                "slug": "05-leos-first-day-of-school",
+                "story_id": "el-regalo-de-la-vida-05",
+                "story_num": 5,
+                "title": "Leo's First Day of School",
+                "url": "/en/infantil/el-regalo-de-la-vida/05-leos-first-day-of-school/",
+                "value_desc": "The Gift of Seeing Others · Empathy, friendship, and kindness",
+                "value_pill": "SEEING OTHERS"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/en/06-06-the-bridge-of-dreams.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-06-01.webp",
+                "gift_subtitle": "The Gift of Imagination",
+                "slug": "06-the-bridge-of-dreams",
+                "story_id": "el-regalo-de-la-vida-06",
+                "story_num": 6,
+                "title": "The Bridge of Dreams",
+                "url": "/en/infantil/el-regalo-de-la-vida/06-the-bridge-of-dreams/",
+                "value_desc": "The Gift of Imagination · Creative boredom, simplicity, and joy",
+                "value_pill": "IMAGINATION"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/en/07-07-leo-and-the-chickenpox.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-07-01.webp",
+                "gift_subtitle": "The Gift of Care",
+                "slug": "07-leo-and-the-chickenpox",
+                "story_id": "el-regalo-de-la-vida-07",
+                "story_num": 7,
+                "title": "Leo and the Chickenpox",
+                "url": "/en/infantil/el-regalo-de-la-vida/07-leo-and-the-chickenpox/",
+                "value_desc": "The Gift of Care · Family love, presence, and courage",
+                "value_pill": "CARE"
+              }
+            ],
+            "subtitle": "The Adventures of Clara and Leo",
+            "title": "The Gift of Life",
+            "tropes": null,
+            "universe": "infantil",
+            "url": "/en/infantil/el-regalo-de-la-vida/",
+            "weight": 1
+          },
+          {
+            "age_range": "Ages 4 to 9",
+            "audio_tracks_count": 10,
+            "author": "José Ramiro Burgos",
+            "book_id": "las-siete-estrellas-de-navidad",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/en/cover.webp",
+            "cta_hotmart_url": "https://pay.hotmart.com/P109091093Q",
+            "cta_mp_ars_url": "",
+            "json_ld": [
+              {
+                "@context": "https://schema.org",
+                "@type": "Book",
+                "audience": {
+                  "@type": "PeopleAudience",
+                  "suggestedMaxAge": 9,
+                  "suggestedMinAge": 4
+                },
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "bookFormat": "https://schema.org/EBook",
+                "description": "The Seven Stars of Christmas is a 56-page printable PDF storybook with a 10-track audiobook, written by José Ramiro Burgos at Editorial Kalpagráfica for ages 4 to 9. It features 7 holiday stories starring Clara, Leo, Grandma, Mr. Arthur, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 five-minute games.",
+                "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/pack-mockup.webp",
+                "inLanguage": "en-US",
+                "name": "The Seven Stars of Christmas",
+                "numberOfPages": 56,
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "brand": {
+                  "@type": "Brand",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "description": "The Seven Stars of Christmas is a 56-page printable PDF storybook with a 10-track audiobook, written by José Ramiro Burgos at Editorial Kalpagráfica for ages 4 to 9. It features 7 holiday stories starring Clara, Leo, Grandma, Mr. Arthur, and Pebble the tortoise, 35 ink-saving coloring pages, 7 family conversation guides, and 7 five-minute games.",
+                "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/pack-mockup.webp",
+                "name": "The Seven Stars of Christmas",
+                "offers": [
+                  {
+                    "@type": "Offer",
+                    "availability": "https://schema.org/InStock",
+                    "price": "21.00",
+                    "priceCurrency": "USD",
+                    "seller": {
+                      "@type": "Organization",
+                      "name": "Hotmart"
+                    },
+                    "url": "https://pay.hotmart.com/P109091093Q"
+                  }
+                ],
+                "sku": "las-siete-estrellas-de-navidad"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/en/",
+                    "name": "Home",
+                    "position": 1
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/en/infantil/",
+                    "name": "Children's Stories",
+                    "position": 2
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/",
+                    "name": "The Seven Stars of Christmas",
+                    "position": 3
+                  }
+                ]
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Audiobook",
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "inLanguage": "en-US",
+                "name": "The Seven Stars of Christmas"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "You can read one story each night the week before Christmas—or revisit one story every weekend throughout December—and keep the kindness coupons going all year long."
+                    },
+                    "name": "When is the best time to start reading?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "This is a true cultural adaptation featuring Clara, Leo, Grandma, Mr. Arthur the beekeeper, Pebble the tortoise, and Northern Hemisphere winter storytelling (like The Shortest Day) with native English narration."
+                    },
+                    "name": "How is this edition adapted for English-speaking families?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Delivery is instant via email right after checkout on Hotmart. You get direct access to the 56-page printable PDF (US Letter & A4 compatible) and all 10 audiobook tracks."
+                    },
+                    "name": "How do I get the PDF and audiobook?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Yes—you are protected by an unconditional 7-day money-back guarantee through Hotmart."
+                    },
+                    "name": "Is there a guarantee?"
+                  }
+                ]
+              }
+            ],
+            "lang": "en",
+            "locale": "en-US",
+            "pages_count": 56,
+            "price_ars": "0",
+            "price_ars_formatted": "0",
+            "price_usd": "21.00",
+            "price_usd_formatted": "21.00",
+            "reading_format": "Printable PDF (56 pages) + Audiobook (10 tracks)",
+            "sample_download_url": "/samples/sample-the-seven-stars-en.pdf",
+            "slug": "las-siete-estrellas-de-navidad",
+            "stories": [
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/en/01-01-matildas-star.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-01-01.webp",
+                "gift_subtitle": "The Gift of Waiting",
+                "slug": "01-matildas-star",
+                "story_id": "las-siete-estrellas-de-navidad-01",
+                "story_num": 1,
+                "title": "Matilda’s Star",
+                "url": "/en/infantil/las-siete-estrellas-de-navidad/01-matildas-star/",
+                "value_desc": "The Gift of Waiting · Waiting, feeling excited, and enjoying the journey",
+                "value_pill": "WAIT"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/en/02-02-the-mile-long-list.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-02-01.webp",
+                "gift_subtitle": "The Gift of Gratitude",
+                "slug": "02-the-mile-long-list",
+                "story_id": "las-siete-estrellas-de-navidad-02",
+                "story_num": 2,
+                "title": "The Mile-Long List",
+                "url": "/en/infantil/las-siete-estrellas-de-navidad/02-the-mile-long-list/",
+                "value_desc": "The Gift of Gratitude · Giving thanks, choosing, and treasuring what we already have",
+                "value_pill": "THANK"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/en/03-03-three-coins-and-a-button.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-03-01.webp",
+                "gift_subtitle": "The Gift of Generosity",
+                "slug": "03-three-coins-and-a-button",
+                "story_id": "las-siete-estrellas-de-navidad-03",
+                "story_num": 3,
+                "title": "Three Coins and a Button",
+                "url": "/en/infantil/las-siete-estrellas-de-navidad/03-three-coins-and-a-button/",
+                "value_desc": "The Gift of Generosity · Giving, creating, and finding joy in someone else’s smile",
+                "value_pill": "GIVE"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/en/04-04-the-shortest-day.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-04-01.webp",
+                "gift_subtitle": "The Gift of Hope",
+                "slug": "04-the-shortest-day",
+                "story_id": "las-siete-estrellas-de-navidad-04",
+                "story_num": 4,
+                "title": "The Shortest Day",
+                "url": "/en/infantil/las-siete-estrellas-de-navidad/04-the-shortest-day/",
+                "value_desc": "The Gift of Hope · Planting, caring, and trusting in what will grow",
+                "value_pill": "PLANT"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/en/05-05-the-crumpled-stars.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-05-01.webp",
+                "gift_subtitle": "The Gift of Forgiveness",
+                "slug": "05-the-crumpled-stars",
+                "story_id": "las-siete-estrellas-de-navidad-05",
+                "story_num": 5,
+                "title": "The Crumpled Stars",
+                "url": "/en/infantil/las-siete-estrellas-de-navidad/05-the-crumpled-stars/",
+                "value_desc": "The Gift of Forgiveness · Saying sorry, forgiving, and making peace",
+                "value_pill": "FORGIVE"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/en/06-06-the-extra-place.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-06-01.webp",
+                "gift_subtitle": "The Gift of Hospitality",
+                "slug": "06-the-extra-place",
+                "story_id": "las-siete-estrellas-de-navidad-06",
+                "story_num": 6,
+                "title": "The Extra Place",
+                "url": "/en/infantil/las-siete-estrellas-de-navidad/06-the-extra-place/",
+                "value_desc": "The Gift of Hospitality · Making room, sharing the table, and welcoming others",
+                "value_pill": "MAKE ROOM"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/en/07-07-christmas-eve-by-the-oak.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/en/scene-07-01.webp",
+                "gift_subtitle": "The Gift of Presence",
+                "slug": "07-christmas-eve-by-the-oak",
+                "story_id": "las-siete-estrellas-de-navidad-07",
+                "story_num": 7,
+                "title": "Christmas Eve by the Oak",
+                "url": "/en/infantil/las-siete-estrellas-de-navidad/07-christmas-eve-by-the-oak/",
+                "value_desc": "The Gift of Presence · Being together, celebrating, and sharing wonder",
+                "value_pill": "HERE"
+              }
+            ],
+            "subtitle": "Seven stories of waiting, gratitude, and family light",
+            "title": "The Seven Stars of Christmas",
+            "tropes": null,
+            "universe": "infantil",
+            "url": "/en/infantil/las-siete-estrellas-de-navidad/",
+            "weight": 2
+          }
+        ],
+        "id": "infantil",
+        "label": "Children's Stories (Ages 4–9)"
+      }
+    ],
+    "es": [
+      {
+        "books": [
+          {
+            "age_range": "De 4 a 9 años",
+            "audio_tracks_count": 10,
+            "author": "José Ramiro Burgos",
+            "book_id": "el-regalo-de-la-vida",
+            "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
+            "cta_hotmart_url": "https://pay.hotmart.com/H108728885M",
+            "cta_mp_ars_url": "",
+            "json_ld": [
+              {
+                "@context": "https://schema.org",
+                "@type": "Book",
+                "audience": {
+                  "@type": "PeopleAudience",
+                  "suggestedMaxAge": 9,
+                  "suggestedMinAge": 4
+                },
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "bookFormat": "https://schema.org/EBook",
+                "description": "El regalo de la vida es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, creado por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Reúne 7 cuentos de Carlita, José, su abuela y su tortuga Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos sin pantallas.",
+                "image": "https://pepagold.blog/img/el-regalo-de-la-vida/es/pack-mockup.webp",
+                "inLanguage": "es-AR",
+                "name": "El regalo de la vida",
+                "numberOfPages": 56,
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "brand": {
+                  "@type": "Brand",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "description": "El regalo de la vida es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, creado por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Reúne 7 cuentos de Carlita, José, su abuela y su tortuga Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos sin pantallas.",
+                "image": "https://pepagold.blog/img/el-regalo-de-la-vida/es/pack-mockup.webp",
+                "name": "El regalo de la vida",
+                "offers": [
+                  {
+                    "@type": "Offer",
+                    "availability": "https://schema.org/InStock",
+                    "price": "21.00",
+                    "priceCurrency": "USD",
+                    "seller": {
+                      "@type": "Organization",
+                      "name": "Hotmart"
+                    },
+                    "url": "https://pay.hotmart.com/H108728885M"
+                  }
+                ],
+                "sku": "el-regalo-de-la-vida"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/",
+                    "name": "Inicio",
+                    "position": 1
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/infantil/",
+                    "name": "Cuentos Infantiles",
+                    "position": 2
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/infantil/el-regalo-de-la-vida/",
+                    "name": "El regalo de la vida",
+                    "position": 3
+                  }
+                ]
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Audiobook",
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "inLanguage": "es-AR",
+                "name": "El regalo de la vida"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica o Europa, Hotmart muestra y cobra automáticamente el equivalente en tu moneda local con los medios de pago habilitados en tu país."
+                    },
+                    "name": "¿Cómo pago desde Argentina o desde cualquier otro país?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Descarga el PDF de 56 páginas en tamaño A4 e imprímelo completo (a simple o doble cara) o elige solo las láminas que quieras usar cada día. Lee un cuento por noche durante una semana, acompaña la lectura escuchando el audiolibro y abre conversaciones reales con las guías y juegos de 5 minutos."
+                    },
+                    "name": "¿Cómo se usa en la rutina diaria?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibís un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
+                    },
+                    "name": "¿Cómo recibo el material después de la compra?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que el libro y el audiolibro no sumaron valor a las noches de tus hijos, solicitas el reembolso del 100 % con un clic."
+                    },
+                    "name": "¿Qué pasa si el material no es lo que esperaba para mi familia?"
+                  }
+                ]
+              }
+            ],
+            "lang": "es",
+            "locale": "es-AR",
+            "pages_count": 56,
+            "price_ars": "0",
+            "price_ars_formatted": "0",
+            "price_usd": "21.00",
+            "price_usd_formatted": "21.00",
+            "reading_format": "PDF A4 Imprimible (56 págs.) + Audiolibro (10 pistas)",
+            "sample_download_url": "/samples/muestra-el-regalo-de-la-vida-es.pdf",
+            "slug": "el-regalo-de-la-vida",
+            "stories": [
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/es/01-01-el-tesoro-del-museo.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-01-01.webp",
+                "gift_subtitle": "El regalo de las raíces",
+                "slug": "01-el-tesoro-del-museo",
+                "story_id": "el-regalo-de-la-vida-01",
+                "story_num": 1,
+                "title": "El tesoro del museo",
+                "url": "/infantil/el-regalo-de-la-vida/01-el-tesoro-del-museo/",
+                "value_desc": "El regalo de las raíces · Escuchar, recordar y pertenecer",
+                "value_pill": "RAÍCES"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/es/02-02-el-libro-perdido.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-02-01.webp",
+                "gift_subtitle": "El regalo de la atención",
+                "slug": "02-el-libro-perdido",
+                "story_id": "el-regalo-de-la-vida-02",
+                "story_num": 2,
+                "title": "El libro perdido",
+                "url": "/infantil/el-regalo-de-la-vida/02-el-libro-perdido/",
+                "value_desc": "El regalo de la atención · Mirar despacio, concentrarse y agradecer",
+                "value_pill": "ATENCIÓN"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/es/03-03-la-sorpresa-de-las-abejas.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-03-01.webp",
+                "gift_subtitle": "El regalo de la naturaleza",
+                "slug": "03-la-sorpresa-de-las-abejas",
+                "story_id": "el-regalo-de-la-vida-03",
+                "story_num": 3,
+                "title": "La sorpresa de las abejas",
+                "url": "/infantil/el-regalo-de-la-vida/03-la-sorpresa-de-las-abejas/",
+                "value_desc": "El regalo de la naturaleza · Sentir con todos los sentidos y saber esperar",
+                "value_pill": "NATURALEZA"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/es/04-04-la-tortuga-perdida.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-04-01.webp",
+                "gift_subtitle": "El regalo de la paciencia",
+                "slug": "04-la-tortuga-perdida",
+                "story_id": "el-regalo-de-la-vida-04",
+                "story_num": 4,
+                "title": "La tortuga perdida",
+                "url": "/infantil/el-regalo-de-la-vida/04-la-tortuga-perdida/",
+                "value_desc": "El regalo de la paciencia · Tolerar la frustración, pedir ayuda y respirar",
+                "value_pill": "PACIENCIA"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/es/05-05-el-primer-dia-de-clases-de-jose.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-05-01.webp",
+                "gift_subtitle": "El regalo de la mirada",
+                "slug": "05-el-primer-dia-de-clases-de-jose",
+                "story_id": "el-regalo-de-la-vida-05",
+                "story_num": 5,
+                "title": "El primer día de clases de José",
+                "url": "/infantil/el-regalo-de-la-vida/05-el-primer-dia-de-clases-de-jose/",
+                "value_desc": "El regalo de la mirada · Empatía, amistad y respeto por los demás",
+                "value_pill": "MIRADA"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/es/06-06-el-puente-de-los-suenos.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-06-01.webp",
+                "gift_subtitle": "El regalo de la imaginación",
+                "slug": "06-el-puente-de-los-suenos",
+                "story_id": "el-regalo-de-la-vida-06",
+                "story_num": 6,
+                "title": "El puente de los sueños",
+                "url": "/infantil/el-regalo-de-la-vida/06-el-puente-de-los-suenos/",
+                "value_desc": "El regalo de la imaginación · El aburrimiento que crea, la sencillez y la alegría",
+                "value_pill": "IMAGINACIÓN"
+              },
+              {
+                "audio_file": "/audio/el-regalo-de-la-vida/es/07-07-jose-y-la-varicela.mp3",
+                "cover_image": "/img/el-regalo-de-la-vida/shared/scene-07-01.webp",
+                "gift_subtitle": "El regalo del cuidado",
+                "slug": "07-jose-y-la-varicela",
+                "story_id": "el-regalo-de-la-vida-07",
+                "story_num": 7,
+                "title": "José y la varicela",
+                "url": "/infantil/el-regalo-de-la-vida/07-jose-y-la-varicela/",
+                "value_desc": "El regalo del cuidado · Amor en familia, presencia y valentía",
+                "value_pill": "CUIDADO"
+              }
+            ],
+            "subtitle": "Las aventuras de Carlita y José",
+            "title": "El regalo de la vida",
+            "tropes": null,
+            "universe": "infantil",
+            "url": "/infantil/el-regalo-de-la-vida/",
+            "weight": 1
+          },
+          {
+            "age_range": "De 4 a 9 años",
+            "audio_tracks_count": 10,
+            "author": "José Ramiro Burgos",
+            "book_id": "las-siete-estrellas-de-navidad",
+            "cover_image": "/img/las-siete-estrellas-de-navidad/es/cover.webp",
+            "cta_hotmart_url": "https://pay.hotmart.com/A109090205S",
+            "cta_mp_ars_url": "",
+            "json_ld": [
+              {
+                "@context": "https://schema.org",
+                "@type": "Book",
+                "audience": {
+                  "@type": "PeopleAudience",
+                  "suggestedMaxAge": 9,
+                  "suggestedMinAge": 4
+                },
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "bookFormat": "https://schema.org/EBook",
+                "description": "Las siete estrellas de Navidad es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, escrito por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Incluye 7 cuentos navideños de Carlita, José, Don Aurelio y Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos.",
+                "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/pack-mockup.webp",
+                "inLanguage": "es-AR",
+                "name": "Las siete estrellas de Navidad",
+                "numberOfPages": 56,
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "brand": {
+                  "@type": "Brand",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "description": "Las siete estrellas de Navidad es un libro digital imprimible de 56 páginas en formato PDF A4 con audiolibro completo de 10 pistas, escrito por José Ramiro Burgos en Editorial Kalpagráfica para niños de 4 a 9 años. Incluye 7 cuentos navideños de Carlita, José, Don Aurelio y Lenteja, 35 láminas ahorra-tinta para colorear, 7 guías de charla y 7 juegos.",
+                "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/pack-mockup.webp",
+                "name": "Las siete estrellas de Navidad",
+                "offers": [
+                  {
+                    "@type": "Offer",
+                    "availability": "https://schema.org/InStock",
+                    "price": "21.00",
+                    "priceCurrency": "USD",
+                    "seller": {
+                      "@type": "Organization",
+                      "name": "Hotmart"
+                    },
+                    "url": "https://pay.hotmart.com/A109090205S"
+                  }
+                ],
+                "sku": "las-siete-estrellas-de-navidad"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/",
+                    "name": "Inicio",
+                    "position": 1
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/infantil/",
+                    "name": "Cuentos Infantiles",
+                    "position": 2
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/",
+                    "name": "Las siete estrellas de Navidad",
+                    "position": 3
+                  }
+                ]
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Audiobook",
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "inLanguage": "es-AR",
+                "name": "Las siete estrellas de Navidad"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "La compra se procesa con total seguridad por Hotmart para todo el mundo y Argentina, convirtiendo automáticamente el importe a tu moneda local según tu país."
+                    },
+                    "name": "¿Cómo pago desde Argentina o desde el exterior?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Está pensado para leer un cuento por noche la semana previa a Navidad o durante diciembre, volviendo a los juegos y cupones de cariño todo el año."
+                    },
+                    "name": "¿Cuándo conviene empezar a leerlo?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "La entrega es 100 % digital e inmediata por correo electrónico tras completar el pago en Hotmart. Incluye el PDF imprimible A4 de 56 páginas y las 10 pistas de audio."
+                    },
+                    "name": "¿Cómo recibo el PDF y el audiolibro?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Sí, cuentas con 7 días de garantía incondicional de devolución del 100 % directamente a través de Hotmart."
+                    },
+                    "name": "¿Tiene garantía?"
+                  }
+                ]
+              }
+            ],
+            "lang": "es",
+            "locale": "es-AR",
+            "pages_count": 56,
+            "price_ars": "0",
+            "price_ars_formatted": "0",
+            "price_usd": "21.00",
+            "price_usd_formatted": "21.00",
+            "reading_format": "PDF A4 Imprimible (56 págs.) + Audiolibro (10 pistas)",
+            "sample_download_url": "/samples/muestra-las-siete-estrellas-es.pdf",
+            "slug": "las-siete-estrellas-de-navidad",
+            "stories": [
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/es/01-01-la-estrella-de-matilde.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-01-01.webp",
+                "gift_subtitle": "El regalo de la espera",
+                "slug": "01-la-estrella-de-matilde",
+                "story_id": "las-siete-estrellas-de-navidad-01",
+                "story_num": 1,
+                "title": "La estrella de Matilde",
+                "url": "/infantil/las-siete-estrellas-de-navidad/01-la-estrella-de-matilde/",
+                "value_desc": "El regalo de la espera · Esperar, ilusionarse y disfrutar el camino",
+                "value_pill": "ESPERAR"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/es/02-02-la-lista-larguisima.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-02-01.webp",
+                "gift_subtitle": "El regalo de la gratitud",
+                "slug": "02-la-lista-larguisima",
+                "story_id": "las-siete-estrellas-de-navidad-02",
+                "story_num": 2,
+                "title": "La lista larguísima",
+                "url": "/infantil/las-siete-estrellas-de-navidad/02-la-lista-larguisima/",
+                "value_desc": "El regalo de la gratitud · Agradecer, elegir y valorar lo que ya tengo",
+                "value_pill": "AGRADECER"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/es/03-03-tres-monedas-y-un-boton.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-03-01.webp",
+                "gift_subtitle": "El regalo de la generosidad",
+                "slug": "03-tres-monedas-y-un-boton",
+                "story_id": "las-siete-estrellas-de-navidad-03",
+                "story_num": 3,
+                "title": "Tres monedas y un botón",
+                "url": "/infantil/las-siete-estrellas-de-navidad/03-tres-monedas-y-un-boton/",
+                "value_desc": "El regalo de la generosidad · Dar, crear y alegrarse por el otro",
+                "value_pill": "DAR"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/es/04-04-el-dia-mas-largo.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-04-01.webp",
+                "gift_subtitle": "El regalo de la esperanza",
+                "slug": "04-el-dia-mas-largo",
+                "story_id": "las-siete-estrellas-de-navidad-04",
+                "story_num": 4,
+                "title": "El día más largo",
+                "url": "/infantil/las-siete-estrellas-de-navidad/04-el-dia-mas-largo/",
+                "value_desc": "El regalo de la esperanza · Plantar, cuidar y confiar en lo que vendrá",
+                "value_pill": "PLANTAR"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/es/05-05-las-estrellas-arrugadas.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-05-01.webp",
+                "gift_subtitle": "El regalo del perdón",
+                "slug": "05-las-estrellas-arrugadas",
+                "story_id": "las-siete-estrellas-de-navidad-05",
+                "story_num": 5,
+                "title": "Las estrellas arrugadas",
+                "url": "/infantil/las-siete-estrellas-de-navidad/05-las-estrellas-arrugadas/",
+                "value_desc": "El regalo del perdón · Pedir perdón, perdonar y hacer las paces",
+                "value_pill": "PERDONAR"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/es/06-06-el-lugar-de-mas.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-06-01.webp",
+                "gift_subtitle": "El regalo de la hospitalidad",
+                "slug": "06-el-lugar-de-mas",
+                "story_id": "las-siete-estrellas-de-navidad-06",
+                "story_num": 6,
+                "title": "El lugar de más",
+                "url": "/infantil/las-siete-estrellas-de-navidad/06-el-lugar-de-mas/",
+                "value_desc": "El regalo de la hospitalidad · Hacer lugar, compartir la mesa y acompañar",
+                "value_pill": "HACER LUGAR"
+              },
+              {
+                "audio_file": "/audio/las-siete-estrellas-de-navidad/es/07-07-nochebuena-bajo-el-roble.mp3",
+                "cover_image": "/img/las-siete-estrellas-de-navidad/es/scene-07-01.webp",
+                "gift_subtitle": "El regalo de la presencia",
+                "slug": "07-nochebuena-bajo-el-roble",
+                "story_id": "las-siete-estrellas-de-navidad-07",
+                "story_num": 7,
+                "title": "Nochebuena bajo el roble",
+                "url": "/infantil/las-siete-estrellas-de-navidad/07-nochebuena-bajo-el-roble/",
+                "value_desc": "El regalo de la presencia · Estar juntos, celebrar y maravillarse",
+                "value_pill": "ESTAR"
+              }
+            ],
+            "subtitle": "Siete cuentos de espera, gratitud y luz en familia",
+            "title": "Las siete estrellas de Navidad",
+            "tropes": null,
+            "universe": "infantil",
+            "url": "/infantil/las-siete-estrellas-de-navidad/",
+            "weight": 2
+          }
+        ],
+        "id": "infantil",
+        "label": "Cuentos Infantiles (4 a 9 años)"
+      }
+    ]
+  },
   "json_ld_global": {
     "Organization": {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "logo": null,
+      "alternateName": "PepaGold",
+      "logo": "https://pepagold.blog/icons/icon-512.png",
       "name": "Editorial Kalpagráfica",
       "sameAs": [],
-      "url": "https://pepagold.com.ar"
+      "url": "https://pepagold.blog"
     },
     "Person": {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "José Ramiro Burgos",
-      "url": "https://pepagold.com.ar"
+      "url": "https://pepagold.blog/sobre-el-autor/"
     },
     "WebSite": {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "inLanguage": "es_AR",
-      "name": "Editorial Kalpagráfica",
-      "url": "https://pepagold.com.ar"
+      "inLanguage": [
+        "es",
+        "en"
+      ],
+      "name": "PepaGold — Editorial Kalpagráfica",
+      "url": "https://pepagold.blog"
     }
   },
-  "total_books": 2
+  "story_json_ld": {
+    "en": {
+      "el-regalo-de-la-vida-01": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Roots",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/en/01-01-the-museum-treasure.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "The Museum Treasure"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-01-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Gift of Life",
+          "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "The Museum Treasure",
+        "position": 1,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/01-the-museum-treasure/"
+      },
+      "el-regalo-de-la-vida-02": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Attention",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/en/02-02-the-lost-book.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "The Lost Book"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-02-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Gift of Life",
+          "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "The Lost Book",
+        "position": 2,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/02-the-lost-book/"
+      },
+      "el-regalo-de-la-vida-03": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Nature",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/en/03-03-the-surprise-of-the-bees.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "The Surprise of the Bees"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-03-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Gift of Life",
+          "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "The Surprise of the Bees",
+        "position": 3,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/03-the-surprise-of-the-bees/"
+      },
+      "el-regalo-de-la-vida-04": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Patience",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/en/04-04-the-missing-tortoise.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "The Missing Tortoise"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-04-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Gift of Life",
+          "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "The Missing Tortoise",
+        "position": 4,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/04-the-missing-tortoise/"
+      },
+      "el-regalo-de-la-vida-05": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Seeing Others",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/en/05-05-leos-first-day-of-school.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "Leo's First Day of School"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-05-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Gift of Life",
+          "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "Leo's First Day of School",
+        "position": 5,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/05-leos-first-day-of-school/"
+      },
+      "el-regalo-de-la-vida-06": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Imagination",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/en/06-06-the-bridge-of-dreams.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "The Bridge of Dreams"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-06-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Gift of Life",
+          "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "The Bridge of Dreams",
+        "position": 6,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/06-the-bridge-of-dreams/"
+      },
+      "el-regalo-de-la-vida-07": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Care",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/en/07-07-leo-and-the-chickenpox.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "Leo and the Chickenpox"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-07-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Gift of Life",
+          "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "Leo and the Chickenpox",
+        "position": 7,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/el-regalo-de-la-vida/07-leo-and-the-chickenpox/"
+      },
+      "las-siete-estrellas-de-navidad-01": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Waiting",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/01-01-matildas-star.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "Matilda’s Star"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/scene-01-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Seven Stars of Christmas",
+          "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "Matilda’s Star",
+        "position": 1,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/01-matildas-star/"
+      },
+      "las-siete-estrellas-de-navidad-02": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Gratitude",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/02-02-the-mile-long-list.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "The Mile-Long List"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/scene-02-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Seven Stars of Christmas",
+          "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "The Mile-Long List",
+        "position": 2,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/02-the-mile-long-list/"
+      },
+      "las-siete-estrellas-de-navidad-03": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Generosity",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/03-03-three-coins-and-a-button.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "Three Coins and a Button"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/scene-03-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Seven Stars of Christmas",
+          "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "Three Coins and a Button",
+        "position": 3,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/03-three-coins-and-a-button/"
+      },
+      "las-siete-estrellas-de-navidad-04": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Hope",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/04-04-the-shortest-day.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "The Shortest Day"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/scene-04-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Seven Stars of Christmas",
+          "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "The Shortest Day",
+        "position": 4,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/04-the-shortest-day/"
+      },
+      "las-siete-estrellas-de-navidad-05": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Forgiveness",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/05-05-the-crumpled-stars.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "The Crumpled Stars"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/scene-05-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Seven Stars of Christmas",
+          "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "The Crumpled Stars",
+        "position": 5,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/05-the-crumpled-stars/"
+      },
+      "las-siete-estrellas-de-navidad-06": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Hospitality",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/06-06-the-extra-place.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "The Extra Place"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/scene-06-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Seven Stars of Christmas",
+          "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "The Extra Place",
+        "position": 6,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/06-the-extra-place/"
+      },
+      "las-siete-estrellas-de-navidad-07": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "The Gift of Presence",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/en/07-07-christmas-eve-by-the-oak.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en-US",
+          "name": "Christmas Eve by the Oak"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/en/scene-07-01.webp",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "The Seven Stars of Christmas",
+          "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "Christmas Eve by the Oak",
+        "position": 7,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/07-christmas-eve-by-the-oak/"
+      }
+    },
+    "es": {
+      "el-regalo-de-la-vida-01": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de las raíces",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/es/01-01-el-tesoro-del-museo.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "El tesoro del museo"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-01-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "El regalo de la vida",
+          "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "El tesoro del museo",
+        "position": 1,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/01-el-tesoro-del-museo/"
+      },
+      "el-regalo-de-la-vida-02": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la atención",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/es/02-02-el-libro-perdido.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "El libro perdido"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-02-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "El regalo de la vida",
+          "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "El libro perdido",
+        "position": 2,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/02-el-libro-perdido/"
+      },
+      "el-regalo-de-la-vida-03": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la naturaleza",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/es/03-03-la-sorpresa-de-las-abejas.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "La sorpresa de las abejas"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-03-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "El regalo de la vida",
+          "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "La sorpresa de las abejas",
+        "position": 3,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/03-la-sorpresa-de-las-abejas/"
+      },
+      "el-regalo-de-la-vida-04": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la paciencia",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/es/04-04-la-tortuga-perdida.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "La tortuga perdida"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-04-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "El regalo de la vida",
+          "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "La tortuga perdida",
+        "position": 4,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/04-la-tortuga-perdida/"
+      },
+      "el-regalo-de-la-vida-05": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la mirada",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/es/05-05-el-primer-dia-de-clases-de-jose.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "El primer día de clases de José"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-05-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "El regalo de la vida",
+          "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "El primer día de clases de José",
+        "position": 5,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/05-el-primer-dia-de-clases-de-jose/"
+      },
+      "el-regalo-de-la-vida-06": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la imaginación",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/es/06-06-el-puente-de-los-suenos.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "El puente de los sueños"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-06-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "El regalo de la vida",
+          "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "El puente de los sueños",
+        "position": 6,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/06-el-puente-de-los-suenos/"
+      },
+      "el-regalo-de-la-vida-07": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo del cuidado",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/el-regalo-de-la-vida/es/07-07-jose-y-la-varicela.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "José y la varicela"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/el-regalo-de-la-vida/shared/scene-07-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "El regalo de la vida",
+          "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/"
+        },
+        "name": "José y la varicela",
+        "position": 7,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/el-regalo-de-la-vida/07-jose-y-la-varicela/"
+      },
+      "las-siete-estrellas-de-navidad-01": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la espera",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/01-01-la-estrella-de-matilde.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "La estrella de Matilde"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/scene-01-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Las siete estrellas de Navidad",
+          "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "La estrella de Matilde",
+        "position": 1,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/01-la-estrella-de-matilde/"
+      },
+      "las-siete-estrellas-de-navidad-02": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la gratitud",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/02-02-la-lista-larguisima.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "La lista larguísima"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/scene-02-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Las siete estrellas de Navidad",
+          "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "La lista larguísima",
+        "position": 2,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/02-la-lista-larguisima/"
+      },
+      "las-siete-estrellas-de-navidad-03": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la generosidad",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/03-03-tres-monedas-y-un-boton.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "Tres monedas y un botón"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/scene-03-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Las siete estrellas de Navidad",
+          "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "Tres monedas y un botón",
+        "position": 3,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/03-tres-monedas-y-un-boton/"
+      },
+      "las-siete-estrellas-de-navidad-04": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la esperanza",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/04-04-el-dia-mas-largo.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "El día más largo"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/scene-04-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Las siete estrellas de Navidad",
+          "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "El día más largo",
+        "position": 4,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/04-el-dia-mas-largo/"
+      },
+      "las-siete-estrellas-de-navidad-05": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo del perdón",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/05-05-las-estrellas-arrugadas.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "Las estrellas arrugadas"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/scene-05-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Las siete estrellas de Navidad",
+          "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "Las estrellas arrugadas",
+        "position": 5,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/05-las-estrellas-arrugadas/"
+      },
+      "las-siete-estrellas-de-navidad-06": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la hospitalidad",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/06-06-el-lugar-de-mas.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "El lugar de más"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/scene-06-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Las siete estrellas de Navidad",
+          "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "El lugar de más",
+        "position": 6,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/06-el-lugar-de-mas/"
+      },
+      "las-siete-estrellas-de-navidad-07": {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "alternativeHeadline": "El regalo de la presencia",
+        "associatedMedia": {
+          "@type": "AudioObject",
+          "contentUrl": "https://pepagold.blog/audio/las-siete-estrellas-de-navidad/es/07-07-nochebuena-bajo-el-roble.mp3",
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "es-AR",
+          "name": "Nochebuena bajo el roble"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "José Ramiro Burgos"
+        },
+        "image": "https://pepagold.blog/img/las-siete-estrellas-de-navidad/es/scene-07-01.webp",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Las siete estrellas de Navidad",
+          "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/"
+        },
+        "name": "Nochebuena bajo el roble",
+        "position": 7,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Editorial Kalpagráfica"
+        },
+        "url": "https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/07-nochebuena-bajo-el-roble/"
+      }
+    }
+  },
+  "total_books": 2,
+  "total_books_en": 2,
+  "total_stories": 28,
+  "translation_map": {
+    "books": {
+      "el-regalo-de-la-vida": {
+        "en": "/en/infantil/el-regalo-de-la-vida/",
+        "es": "/infantil/el-regalo-de-la-vida/"
+      },
+      "las-siete-estrellas-de-navidad": {
+        "en": "/en/infantil/las-siete-estrellas-de-navidad/",
+        "es": "/infantil/las-siete-estrellas-de-navidad/"
+      }
+    },
+    "stories": {
+      "el-regalo-de-la-vida-01": {
+        "en": "/en/infantil/el-regalo-de-la-vida/01-the-museum-treasure/",
+        "es": "/infantil/el-regalo-de-la-vida/01-el-tesoro-del-museo/"
+      },
+      "el-regalo-de-la-vida-02": {
+        "en": "/en/infantil/el-regalo-de-la-vida/02-the-lost-book/",
+        "es": "/infantil/el-regalo-de-la-vida/02-el-libro-perdido/"
+      },
+      "el-regalo-de-la-vida-03": {
+        "en": "/en/infantil/el-regalo-de-la-vida/03-the-surprise-of-the-bees/",
+        "es": "/infantil/el-regalo-de-la-vida/03-la-sorpresa-de-las-abejas/"
+      },
+      "el-regalo-de-la-vida-04": {
+        "en": "/en/infantil/el-regalo-de-la-vida/04-the-missing-tortoise/",
+        "es": "/infantil/el-regalo-de-la-vida/04-la-tortuga-perdida/"
+      },
+      "el-regalo-de-la-vida-05": {
+        "en": "/en/infantil/el-regalo-de-la-vida/05-leos-first-day-of-school/",
+        "es": "/infantil/el-regalo-de-la-vida/05-el-primer-dia-de-clases-de-jose/"
+      },
+      "el-regalo-de-la-vida-06": {
+        "en": "/en/infantil/el-regalo-de-la-vida/06-the-bridge-of-dreams/",
+        "es": "/infantil/el-regalo-de-la-vida/06-el-puente-de-los-suenos/"
+      },
+      "el-regalo-de-la-vida-07": {
+        "en": "/en/infantil/el-regalo-de-la-vida/07-leo-and-the-chickenpox/",
+        "es": "/infantil/el-regalo-de-la-vida/07-jose-y-la-varicela/"
+      },
+      "las-siete-estrellas-de-navidad-01": {
+        "en": "/en/infantil/las-siete-estrellas-de-navidad/01-matildas-star/",
+        "es": "/infantil/las-siete-estrellas-de-navidad/01-la-estrella-de-matilde/"
+      },
+      "las-siete-estrellas-de-navidad-02": {
+        "en": "/en/infantil/las-siete-estrellas-de-navidad/02-the-mile-long-list/",
+        "es": "/infantil/las-siete-estrellas-de-navidad/02-la-lista-larguisima/"
+      },
+      "las-siete-estrellas-de-navidad-03": {
+        "en": "/en/infantil/las-siete-estrellas-de-navidad/03-three-coins-and-a-button/",
+        "es": "/infantil/las-siete-estrellas-de-navidad/03-tres-monedas-y-un-boton/"
+      },
+      "las-siete-estrellas-de-navidad-04": {
+        "en": "/en/infantil/las-siete-estrellas-de-navidad/04-the-shortest-day/",
+        "es": "/infantil/las-siete-estrellas-de-navidad/04-el-dia-mas-largo/"
+      },
+      "las-siete-estrellas-de-navidad-05": {
+        "en": "/en/infantil/las-siete-estrellas-de-navidad/05-the-crumpled-stars/",
+        "es": "/infantil/las-siete-estrellas-de-navidad/05-las-estrellas-arrugadas/"
+      },
+      "las-siete-estrellas-de-navidad-06": {
+        "en": "/en/infantil/las-siete-estrellas-de-navidad/06-the-extra-place/",
+        "es": "/infantil/las-siete-estrellas-de-navidad/06-el-lugar-de-mas/"
+      },
+      "las-siete-estrellas-de-navidad-07": {
+        "en": "/en/infantil/las-siete-estrellas-de-navidad/07-christmas-eve-by-the-oak/",
+        "es": "/infantil/las-siete-estrellas-de-navidad/07-nochebuena-bajo-el-roble/"
+      }
+    }
+  }
 }

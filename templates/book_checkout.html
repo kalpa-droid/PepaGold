@@ -1,0 +1,365 @@
+{% extends "app_shell.html" %}
+{% block universe %}{{ section.extra.universe | default(value="infantil") }}{% endblock %}
+{% block body_class %}is-checkout{% endblock %}
+
+{% block content %}
+{% set _lang = lang | default(value="es") %}
+{% set _e = section.extra %}
+{% set _lang_books = catalog.books_by_lang | get(key=_lang, default=catalog.books) %}
+{% set_global _libro = false %}
+{% set_global _companion = false %}
+{% for b in _lang_books %}
+  {% if b.book_id == _e.book_id %}
+    {% set_global _libro = b %}
+  {% elif _e.companion_book_id and b.book_id == _e.companion_book_id %}
+    {% set_global _companion = b %}
+  {% endif %}
+{% endfor %}
+
+{% set _price_usd = _libro.price_usd_formatted if _libro else "21.00" %}
+{% set _first_story_url = (_libro.stories[0].url if (_libro and _libro.stories and _libro.stories | length > 0) else ("/en/" if _lang == "en" else "/")) %}
+
+<div data-pg-view-content
+     data-pg-content-ids="{{ _e.book_id }}"
+     data-pg-value="{{ _price_usd }}"
+     data-pg-currency="USD"
+     style="display:none;"></div>
+
+<div class="checkout-page">
+
+  <!-- 1. HERO DE CONVERSIÓN DIRECTA (Optimizado post-clic móvil Meta Ads: Pack + Chips + Precio $21 USD arriba sin scroll) -->
+  <section class="ck-hero">
+    <div class="ck-container ck-hero-grid">
+      <div class="ck-hero-header">
+        <div class="ck-imprint-row">
+          <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="128" height="25" class="kalpa-imprint-svg">
+          {% if _e.badge_label %}
+            <span class="ck-badge">✨ {{ _e.badge_label }}</span>
+          {% endif %}
+        </div>
+
+        <h1 class="ck-title">{{ section.title }}</h1>
+        <p class="ck-format-line">{{ _e.reading_format }}</p>
+
+        <ul class="ck-quick-pills">
+          <li>📖 {{ ui.app.pill_stories }}</li>
+          <li>🎨 {{ ui.app.pill_coloring }}</li>
+          <li>🎧 {{ ui.app.pill_audio }}</li>
+        </ul>
+      </div>
+
+      <div class="ck-hero-visual">
+        <div class="ck-pack-frame">
+          <img src="{{ _e.pack_mockup_image | default(value=_e.cover_image) }}"
+               alt="{{ section.title }} — {{ _e.reading_format }}"
+               width="960"
+               height="960"
+               fetchpriority="high">
+        </div>
+        {% if _e.subtitle %}
+          <p class="ck-cover-caption">{{ _e.subtitle }} · {{ _e.author }}</p>
+        {% endif %}
+      </div>
+
+      <div class="ck-hero-cta">
+        <div class="ck-buy-box" id="buy-box">
+          <a href="{{ _e.cta_hotmart_url }}"
+             data-pg-checkout
+             data-pg-currency="USD"
+             data-pg-value="{{ _price_usd }}"
+             class="btn-solid btn-block btn-lg">
+            {{ _e.cta_label | default(value=ui.app.buy_btn) }} — ${{ _price_usd }} USD
+          </a>
+          <small class="ck-buy-note">🌎 {{ ui.app.hotmart_world_note }}</small>
+          <p class="ck-micro-trust">📥 {{ ui.app.secure_checkout_note }}</p>
+        </div>
+
+        <p class="ck-lead">{{ _e.ai_summary }}</p>
+
+        <div class="ck-hero-secondary">
+          <a href="{{ _first_story_url }}" class="btn-ghost">← {{ ui.app.back_to_story }}</a>
+          <a href="{{ _e.sample_download_url }}" class="btn-ghost" download data-pg-lead>↓ {{ ui.app.sample_btn }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EL RITUAL NOCTURNO + VIDEO / INTRODUCCIÓN -->
+  {% if _e.hero_hook %}
+  <section class="ck-section ck-alt">
+    <div class="ck-container ck-narrow ck-center">
+      <h2>{{ _e.hero_hook }}</h2>
+      <p class="ck-section-sub">{{ _e.hero_hook_body }}</p>
+
+      {% if _e.preview_video_file %}
+        <div class="ck-video-wrap">
+          <video controls preload="none" poster="{{ _e.preview_video_poster | default(value=_e.cover_image) }}" width="1280" height="720">
+            <source src="{{ _e.preview_video_file }}" type="video/mp4">
+          </video>
+        </div>
+      {% endif %}
+
+      <div class="ck-value-callout">
+        <h3>{{ _e.hero_value_title }}</h3>
+        <p>{{ _e.hero_value_body }}</p>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 3. PERSONAJES (Localizados ES / EN) -->
+  {% if _e.characters and _e.characters | length > 0 %}
+  <section class="ck-section">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow">{{ ui.app.characters_eyebrow }}</span>
+        <h2>{{ ui.app.characters_title }}</h2>
+      </div>
+      <div class="ck-char-grid">
+        {% for ch in _e.characters %}
+          <article class="ck-char-card">
+            <img src="{{ ch.image }}" alt="{{ ch.name }}" width="160" height="160" loading="lazy">
+            <h3>{{ ch.name }}</h3>
+            <p>{{ ch.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 4. VALUE STACK (6 ENTREGABLES) + TABLA RESUMEN -->
+  <section class="ck-section ck-alt">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow">{{ ui.app.edition_contents_eyebrow }}</span>
+        <h2>{{ ui.app.edition_contents_title }}</h2>
+        <p class="ck-section-sub">{{ ui.app.edition_contents_sub }}</p>
+      </div>
+
+      <div class="ck-stack-grid">
+        {% for item in _e.value_stack %}
+          <article class="ck-stack-card">
+            <span class="ck-stack-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if _e.summary_rows and _e.summary_rows | length > 0 %}
+        <div class="ck-table-wrap">
+          <h3 class="ck-table-title">{{ ui.app.edition_table_title }}</h3>
+          <table class="ck-table">
+            <thead>
+              <tr>
+                <th>{{ ui.app.col_item }}</th>
+                <th>{{ ui.app.col_detail }}</th>
+                <th>{{ ui.app.col_benefit }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in _e.summary_rows %}
+                <tr{% if loop.last %} class="is-highlight"{% endif %}>
+                  <td><strong>{{ row.item }}</strong></td>
+                  <td>{{ row.detail }}</td>
+                  <td>{{ row.benefit }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- 5. PÁGINAS DE MUESTRA ÓPTIMAS (Grilla grande 2x2 sin estirar + Zoom Lightbox + Audios) -->
+  <section class="ck-section">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow">{{ ui.app.preview_eyebrow }}</span>
+        <h2>{{ ui.app.preview_title }}</h2>
+        <p class="ck-section-sub">{{ ui.app.preview_sub }}</p>
+      </div>
+
+      <div class="ck-audio-grid">
+        {% if _e.intro_audio_file %}
+          <div class="ck-audio-card">
+            <div>
+              <h3>🕯 {{ ui.app.intro_audio_title }}</h3>
+              <p>{{ section.title }}</p>
+            </div>
+            <audio controls preload="none" src="{{ _e.intro_audio_file }}" class="ck-audio-player"></audio>
+          </div>
+        {% endif %}
+        {% if _e.sample_audio_file %}
+          <div class="ck-audio-card">
+            <div>
+              <h3>🎧 {{ ui.app.audio_preview_title }}</h3>
+              <p>{{ ui.app.audio_preview_sub }}</p>
+            </div>
+            <audio controls preload="none" src="{{ _e.sample_audio_file }}" class="ck-audio-player"></audio>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if _e.preview_carousel and _e.preview_carousel | length > 0 %}
+        <div class="ck-sample-grid" id="sample-gallery">
+          {% for slide in _e.preview_carousel %}
+            <figure class="ck-sample-card">
+              <button type="button"
+                      class="ck-sample-zoom"
+                      data-zoom-index="{{ loop.index0 }}"
+                      data-zoom-src="{{ slide.image }}"
+                      data-zoom-title="{{ slide.title }}"
+                      data-zoom-caption="{{ slide.caption }}"
+                      aria-label="{{ ui.app.zoom_hint }} — {{ slide.title }}">
+                <div class="ck-sample-paper">
+                  <img src="{{ slide.image }}"
+                       alt="{{ slide.title }} — {{ slide.caption }}"
+                       width="{{ slide.width | default(value=960) }}"
+                       height="{{ slide.height | default(value=1358) }}"
+                       loading="lazy">
+                  <span class="ck-zoom-pill">🔍 {{ ui.app.zoom_hint }}</span>
+                </div>
+              </button>
+              <figcaption class="ck-sample-caption">
+                {% if slide.tag %}<span class="ck-sample-tag">{{ slide.tag }}</span>{% endif %}
+                <strong>{{ slide.title }}</strong>
+                <span>{{ slide.caption }}</span>
+              </figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+
+        <dialog id="sample-lightbox" class="sample-lightbox" aria-label="{{ ui.app.preview_title }}">
+          <div class="sample-lb-inner">
+            <div class="sample-lb-bar">
+              <div class="sample-lb-meta">
+                <strong id="sample-lb-title"></strong>
+                <span id="sample-lb-caption"></span>
+              </div>
+              <div class="sample-lb-controls">
+                <button type="button" id="sample-lb-prev" class="sample-lb-btn" aria-label="Anterior">‹</button>
+                <button type="button" id="sample-lb-next" class="sample-lb-btn" aria-label="Siguiente">›</button>
+                <button type="button" id="sample-lb-close" class="sample-lb-btn sample-lb-close" aria-label="{{ ui.app.close_btn }}">✕</button>
+              </div>
+            </div>
+            <div class="sample-lb-stage">
+              <img id="sample-lb-img" src="/favicon.svg" alt="{{ section.title }}">
+            </div>
+          </div>
+        </dialog>
+      {% endif %}
+
+      <div class="ck-sample-bar">
+        <a href="{{ _e.sample_download_url }}" class="btn-solid" download data-pg-lead>
+          ↓ {{ ui.app.sample_btn }}
+        </a>
+        <a href="{{ _first_story_url }}" class="btn-ghost">
+          📖 {{ ui.app.read_label }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COLECCIÓN HERMANA (Cross-Sell Interno) -->
+  {% if _companion %}
+  <section class="ck-section ck-alt">
+    <div class="ck-container ck-narrow">
+      <div class="ck-companion-card">
+        <img src="{{ _companion.cover_image }}" alt="{{ _companion.title }}" width="420" height="236" loading="lazy" class="ck-companion-img">
+        <div class="ck-companion-body">
+          <span class="ck-eyebrow">{{ ui.app.companion_eyebrow }}</span>
+          <h3>{{ _companion.title }}</h3>
+          {% if _companion.subtitle %}<p>{{ _companion.subtitle }} · {{ _companion.age_range }}</p>{% endif %}
+          <div class="ck-companion-actions">
+            {% if _companion.stories and _companion.stories | length > 0 %}
+              <a href="{{ _companion.stories[0].url }}" class="btn-ghost">{{ ui.app.read_label }}</a>
+            {% endif %}
+            <a href="{{ _companion.url }}" class="btn-outline">{{ ui.app.buy_edition_label }} — ${{ _companion.price_usd_formatted }} USD</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 7. AUTOR + GARANTÍA + FAQ -->
+  <section class="ck-section">
+    <div class="ck-container ck-narrow">
+      <div class="ck-author-card">
+        <img src="/img/brand/jose-ramiro-burgos.webp" alt="José Ramiro Burgos — Editorial Kalpagráfica" width="120" height="120" loading="lazy">
+        <div>
+          <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="118" height="23" class="kalpa-imprint-svg">
+          <h3>{{ ui.author.name }}</h3>
+          {% if _e.author_quote %}
+            <blockquote>“{{ _e.author_quote }}”</blockquote>
+          {% else %}
+            <p>{{ ui.author.bio }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ck-guarantee-card">
+        <strong>🛡 {{ ui.guarantee.title }}</strong>
+        <p>{{ ui.guarantee.text }}</p>
+      </div>
+
+      <div class="ck-head ck-faq-head">
+        <span class="ck-eyebrow">{{ ui.app.faq_eyebrow }}</span>
+        <h2>{{ ui.app.faq_title }}</h2>
+        <p class="ck-section-sub">{{ ui.app.faq_sub }}</p>
+      </div>
+
+      <div class="ck-faqs">
+        {% for faq in _e.faqs %}
+          <details class="ck-faq-item">
+            <summary>{{ faq.question }}</summary>
+            <p>{{ faq.answer }}</p>
+          </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CIERRE FINAL -->
+  <section class="ck-section ck-closing" id="ck-closing-cta">
+    <div class="ck-container ck-narrow ck-center">
+      <img src="/img/brand/kalpagrafica-logo-light.svg" alt="Editorial Kalpagráfica" width="148" height="29" class="closing-kalpa-logo">
+      <h2>{{ _e.closing_headline | default(value=section.title) }}</h2>
+      {% if _e.author_quote %}<p class="ck-closing-lead">{{ _e.author_quote }}</p>{% endif %}
+      <div class="ck-closing-actions">
+        <a href="{{ _e.cta_hotmart_url }}"
+           data-pg-checkout
+           data-pg-currency="USD"
+           data-pg-value="{{ _price_usd }}"
+           class="btn-solid btn-lg">
+          {{ _e.cta_label | default(value=ui.app.buy_btn) }} — ${{ _price_usd }} USD
+        </a>
+      </div>
+      <p class="ck-micro-trust">🔒 {{ ui.legal.notice }}</p>
+      <p class="ck-copy">{{ ui.footer.rights }}</p>
+    </div>
+  </section>
+
+  <!-- STICKY CONVERSION BAR (Móvil & Desktop al hacer scroll fuera del Hero) -->
+  <aside id="ck-sticky-bar" class="ck-sticky-bar" aria-label="{{ ui.app.buy_btn }}" hidden>
+    <div class="ck-sticky-inner">
+      <img src="{{ _e.pack_mockup_image | default(value=_e.cover_image) }}" alt="{{ section.title }}" width="44" height="44" class="ck-sticky-thumb" loading="lazy">
+      <div class="ck-sticky-meta">
+        <strong>{{ section.title }}</strong>
+        <span>${{ _price_usd }} USD · {{ ui.app.sticky_sub }}</span>
+      </div>
+      <a href="{{ _e.cta_hotmart_url }}"
+         data-pg-checkout
+         data-pg-currency="USD"
+         data-pg-value="{{ _price_usd }}"
+         class="btn-solid ck-sticky-btn">
+        {{ ui.app.sticky_btn }} — ${{ _price_usd }}
+      </a>
+    </div>
+  </aside>
+
+</div>
+{% endblock %}

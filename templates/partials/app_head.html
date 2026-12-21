@@ -1,0 +1,123 @@
+{# app_head.html — SEO, Google Search Console, hreflang + x-default, OpenGraph, PepaGold PWA & JSON-LD #}
+{% set catalog = load_data(path="data/_generated_catalog.json", format="json") %}
+{% set _lang = lang | default(value="es") %}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#12313F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PepaGold">
+{% if config.extra.google_site_verification %}
+  <meta name="google-site-verification" content="{{ config.extra.google_site_verification }}">
+{% endif %}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+{% if _lang == "en" %}
+  <link rel="manifest" href="/manifest.en.json">
+  <meta name="language" content="en-US">
+{% else %}
+  <link rel="manifest" href="/manifest.es.json">
+  <meta name="language" content="es-AR">
+{% endif %}
+
+{% set _meta_desc %}
+  {% if page and page.description %}{{ page.description }}
+  {% elif section and section.description %}{{ section.description }}
+  {% elif config.languages and _lang == "en" and config.languages.en.description %}{{ config.languages.en.description }}
+  {% else %}{{ config.description }}{% endif %}
+{% endset %}
+<meta name="description" content="{{ _meta_desc | trim }}">
+
+{% set _canonical = current_url | default(value=config.base_url ~ "/") %}
+<link rel="canonical" href="{{ _canonical }}">
+
+{# OpenGraph / Social Sharing #}
+{% set _og_img = "/img/el-regalo-de-la-vida/en/pack-mockup.webp" if _lang == "en" else "/img/el-regalo-de-la-vida/es/pack-mockup.webp" %}
+{% if section and section.extra and section.extra.pack_mockup_image %}
+  {% set _og_img = section.extra.pack_mockup_image %}
+{% elif page and page.extra and page.extra.cover_image %}
+  {% set _og_img = page.extra.cover_image %}
+{% endif %}
+<meta property="og:site_name" content="PepaGold · Editorial Kalpagráfica">
+<meta property="og:type" content="{% if section and section.extra and section.extra.book_id %}product{% else %}website{% endif %}">
+<meta property="og:url" content="{{ _canonical }}">
+<meta property="og:title" content="{{ _title | default(value=config.title) | trim }}">
+<meta property="og:description" content="{{ _meta_desc | trim }}">
+<meta property="og:image" content="{{ config.base_url }}{{ _og_img }}">
+<meta property="og:locale" content="{% if _lang == 'en' %}en_US{% else %}es_AR{% endif %}">
+<meta property="og:locale:alternate" content="{% if _lang == 'en' %}es_AR{% else %}en_US{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ _title | default(value=config.title) | trim }}">
+<meta name="twitter:description" content="{{ _meta_desc | trim }}">
+<meta name="twitter:image" content="{{ config.base_url }}{{ _og_img }}">
+
+{# hreflang ES <-> EN + x-default (Google Search Console) #}
+{% if page and page.extra and page.extra.story_id and catalog.translation_map.stories %}
+  {% set _t = catalog.translation_map.stories | get(key=page.extra.story_id, default=false) %}
+  {% if _t %}
+    {% set _es_url = _t | get(key="es", default=false) %}
+    {% set _en_url = _t | get(key="en", default=false) %}
+    {% if _es_url %}
+      <link rel="alternate" hreflang="es" href="{{ config.base_url }}{{ _es_url }}">
+      <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}{{ _es_url }}">
+    {% endif %}
+    {% if _en_url %}<link rel="alternate" hreflang="en" href="{{ config.base_url }}{{ _en_url }}">{% endif %}
+  {% endif %}
+{% elif section and section.extra and section.extra.book_id and catalog.translation_map.books %}
+  {% set _t = catalog.translation_map.books | get(key=section.extra.book_id, default=false) %}
+  {% if _t %}
+    {% set _es_url = _t | get(key="es", default=false) %}
+    {% set _en_url = _t | get(key="en", default=false) %}
+    {% if _es_url %}
+      <link rel="alternate" hreflang="es" href="{{ config.base_url }}{{ _es_url }}">
+      <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}{{ _es_url }}">
+    {% endif %}
+    {% if _en_url %}<link rel="alternate" hreflang="en" href="{{ config.base_url }}{{ _en_url }}">{% endif %}
+  {% endif %}
+{% else %}
+  <link rel="alternate" hreflang="es" href="{{ config.base_url }}/">
+  <link rel="alternate" hreflang="en" href="{{ config.base_url }}/en/">
+  <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}/">
+{% endif %}
+
+{# Global JSON-LD #}
+{% if catalog.json_ld_global %}
+  <script type="application/ld+json">{{ catalog.json_ld_global.Organization | json_encode() | safe }}</script>
+  <script type="application/ld+json">{{ catalog.json_ld_global.Person | json_encode() | safe }}</script>
+  <script type="application/ld+json">{{ catalog.json_ld_global.WebSite | json_encode() | safe }}</script>
+{% endif %}
+
+{# Per-book JSON-LD on purchase pages #}
+{% set _ctx_book_id = false %}
+{% if section and section.extra and section.extra.book_id %}
+  {% set _ctx_book_id = section.extra.book_id %}
+{% elif page and page.extra and page.extra.book_id and not page.extra.story_id %}
+  {% set _ctx_book_id = page.extra.book_id %}
+{% endif %}
+{% if _ctx_book_id %}
+  {% set _lang_books = catalog.books_by_lang | get(key=_lang, default=catalog.books) %}
+  {% for book in _lang_books %}
+    {% if book.book_id == _ctx_book_id and book.json_ld %}
+      <script type="application/ld+json">{{ book.json_ld | json_encode() | safe }}</script>
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{# Per-story Chapter + AudioObject JSON-LD on story reader & root / and /en/ #}
+{% set _ctx_story_id = false %}
+{% if page and page.extra and page.extra.story_id %}
+  {% set _ctx_story_id = page.extra.story_id %}
+{% elif not page and not (section and section.extra and section.extra.book_id) and (current_path == "/" or current_path == "/en/") %}
+  {% set _ctx_story_id = "el-regalo-de-la-vida-01" %}
+{% endif %}
+{% if _ctx_story_id and catalog.story_json_ld %}
+  {% set _lang_stories_ld = catalog.story_json_ld | get(key=_lang, default=false) %}
+  {% if _lang_stories_ld %}
+    {% set _st_ld = _lang_stories_ld | get(key=_ctx_story_id, default=false) %}
+    {% if _st_ld %}
+      <script type="application/ld+json">{{ _st_ld | json_encode() | safe }}</script>
+    {% endif %}
+  {% endif %}
+{% endif %}

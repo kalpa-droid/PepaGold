@@ -22,10 +22,14 @@ pub struct SiteConfig {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SiteExtra {
+    #[serde(default)]
+    pub store_name: Option<String>,
     pub brand_name: String,
     pub author_name: String,
     pub default_locale: String,
     pub meta_pixel_id: String,
+    #[serde(default)]
+    pub google_site_verification: Option<String>,
     pub enable_sticky_cta: bool,
     pub enable_utm_passthrough: bool,
     pub instagram: String,
@@ -45,7 +49,8 @@ pub struct GatewayConfig {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GatewaysConfig {
-    pub ars: GatewayConfig,
+    #[serde(default)]
+    pub ars: Option<GatewayConfig>,
     pub usd: GatewayConfig,
 }
 
@@ -96,8 +101,10 @@ pub struct BookExtra {
     pub pages_count: u32,
     pub audio_tracks_count: u32,
     pub ai_summary: String,
+    #[serde(default)]
     pub price_ars: u64,
     pub price_usd_cents: u32,
+    #[serde(default)]
     pub cta_mp_ars_url: String,
     pub cta_hotmart_url: String,
     pub sample_download_url: String,
@@ -120,6 +127,115 @@ pub struct BookExtra {
     pub preview_video_file: Option<String>,
     #[serde(default)]
     pub preview_video_poster: Option<String>,
+    #[serde(default)]
+    pub locale: Option<String>,
+    #[serde(default)]
+    pub bilingual: Option<bool>,
+    #[serde(default)]
+    pub subtitle: Option<String>,
+    #[serde(default)]
+    pub badge_label: Option<String>,
+    #[serde(default)]
+    pub back_cover_image: Option<String>,
+    #[serde(default)]
+    pub cta_label: Option<String>,
+    #[serde(default)]
+    pub hero_hook: Option<String>,
+    #[serde(default)]
+    pub hero_hook_body: Option<String>,
+    #[serde(default)]
+    pub hero_value_title: Option<String>,
+    #[serde(default)]
+    pub hero_value_body: Option<String>,
+    #[serde(default)]
+    pub closing_headline: Option<String>,
+    #[serde(default)]
+    pub author_quote: Option<String>,
+    #[serde(default)]
+    pub first_story_slug: Option<String>,
+    #[serde(default)]
+    pub characters: Option<Vec<CharacterItem>>,
+    #[serde(default)]
+    pub summary_rows: Option<Vec<SummaryRow>>,
+    #[serde(default)]
+    pub preview_carousel: Option<Vec<PreviewSlide>>,
+    #[serde(default)]
+    pub companion_book_id: Option<String>,
+    #[serde(default)]
+    pub intro_audio_file: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CharacterItem {
+    pub name: String,
+    pub description: String,
+    pub image: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SummaryRow {
+    pub item: String,
+    pub detail: String,
+    pub benefit: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PreviewSlide {
+    pub image: String,
+    pub title: String,
+    pub caption: String,
+    #[serde(default)]
+    pub tag: Option<String>,
+    #[serde(default)]
+    pub width: Option<u32>,
+    #[serde(default)]
+    pub height: Option<u32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StoryFrontmatter {
+    pub title: String,
+    pub description: Option<String>,
+    pub slug: Option<String>,
+    pub template: Option<String>,
+    pub weight: Option<u32>,
+    pub extra: StoryExtra,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StoryExtra {
+    pub story_id: String,
+    pub book_id: String,
+    pub book_title: String,
+    pub universe: String,
+    pub locale: String,
+    pub story_num: u32,
+    pub gift_subtitle: String,
+    pub value_pill: String,
+    pub value_desc: String,
+    pub audio_file: String,
+    pub cover_image: String,
+    pub game_title: String,
+    pub game_body: String,
+    pub reflection_title: String,
+    pub reflection_prompt: String,
+    pub questions: Vec<String>,
+    pub scenes: Vec<SceneItem>,
+    #[serde(default)]
+    pub prev_slug: Option<String>,
+    #[serde(default)]
+    pub prev_title: Option<String>,
+    #[serde(default)]
+    pub next_slug: Option<String>,
+    #[serde(default)]
+    pub next_title: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SceneItem {
+    pub image: String,
+    pub alt: String,
+    pub text: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -150,6 +266,24 @@ pub struct UiConfig {
     pub author: AuthorConfig,
     pub footer: FooterConfig,
     pub legal: LegalConfig,
+    #[serde(default)]
+    pub app: Option<AppUiConfig>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AppUiConfig {
+    pub library_btn: String,
+    pub buy_btn: String,
+    pub buy_btn_short: String,
+    pub install_btn: String,
+    pub drawer_title: String,
+    pub switch_lang_code: String,
+    pub current_lang_code: String,
+    pub listen_btn: String,
+    pub pause_btn: String,
+    pub next_story: String,
+    pub prev_story: String,
+    pub back_to_story: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -282,6 +416,21 @@ pub fn validate_ui_config(ui: &UiConfig) -> Vec<ValidationError> {
 
     require_non_empty!("legal.notice", &ui.legal.notice);
 
+    if let Some(app) = &ui.app {
+        require_non_empty!("app.library_btn", &app.library_btn);
+        require_non_empty!("app.buy_btn", &app.buy_btn);
+        require_non_empty!("app.buy_btn_short", &app.buy_btn_short);
+        require_non_empty!("app.install_btn", &app.install_btn);
+        require_non_empty!("app.drawer_title", &app.drawer_title);
+        require_non_empty!("app.switch_lang_code", &app.switch_lang_code);
+        require_non_empty!("app.current_lang_code", &app.current_lang_code);
+        require_non_empty!("app.listen_btn", &app.listen_btn);
+        require_non_empty!("app.pause_btn", &app.pause_btn);
+        require_non_empty!("app.next_story", &app.next_story);
+        require_non_empty!("app.prev_story", &app.prev_story);
+        require_non_empty!("app.back_to_story", &app.back_to_story);
+    }
+
     errors
 }
 
@@ -411,6 +560,24 @@ mod tests {
             reading_time_minutes: None,
             preview_video_file: None,
             preview_video_poster: None,
+            locale: None,
+            bilingual: None,
+            subtitle: None,
+            badge_label: None,
+            back_cover_image: None,
+            cta_label: None,
+            hero_hook: None,
+            hero_hook_body: None,
+            hero_value_title: None,
+            hero_value_body: None,
+            closing_headline: None,
+            author_quote: None,
+            first_story_slug: None,
+            characters: None,
+            summary_rows: None,
+            preview_carousel: None,
+            companion_book_id: None,
+            intro_audio_file: None,
         }
     }
 
@@ -537,6 +704,7 @@ mod tests {
             legal: LegalConfig {
                 notice: "Este sitio vende libros digitales y audiolibros.".to_string(),
             },
+            app: None,
         }
     }
 
@@ -623,10 +791,12 @@ marca = ""
             generate_sitemap: true,
             build_search_index: false,
             extra: SiteExtra {
+                store_name: Some("PepaGold".to_string()),
                 brand_name: "Editorial Kalpagráfica".to_string(),
                 author_name: "José Ramiro Burgos".to_string(),
                 default_locale: "es_AR".to_string(),
                 meta_pixel_id: "".to_string(),
+                google_site_verification: None,
                 enable_sticky_cta: true,
                 enable_utm_passthrough: true,
                 instagram: "".to_string(),
@@ -638,11 +808,7 @@ marca = ""
     fn test_commerce_config() -> CommerceConfig {
         CommerceConfig {
             gateways: GatewaysConfig {
-                ars: GatewayConfig {
-                    name: "Mercado Pago".to_string(),
-                    label: "Comprar en Pesos Argentinos".to_string(),
-                    currency: "ARS".to_string(),
-                },
+                ars: None,
                 usd: GatewayConfig {
                     name: "Hotmart".to_string(),
                     label: "Comprar Internacional en USD".to_string(),
@@ -820,7 +986,7 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
         let _ = fs::remove_dir_all(&tmp);
     }
 
-    // --- Test #30: JSON-LD válido en ficha real de el-regalo-de-la-vida ---
+    // --- Test #30: JSON-LD válido y Hotmart directo en ficha real de el-regalo-de-la-vida ---
     #[test]
     fn test_jsonld_el_regalo_de_la_vida() {
         let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -831,13 +997,10 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
         assert!(html_path.exists(), "public/ debe existir: corri `zola build` antes de cargo test");
         let html = std::fs::read_to_string(&html_path)
             .expect("no se pudo leer public/infantil/el-regalo-de-la-vida/index.html");
-        // Al menos un bloque JSON-LD
         let jsonld_count = html.matches("<script type=\"application/ld+json\">").count();
         assert!(jsonld_count > 0, "debe haber al menos un bloque JSON-LD en la ficha");
-        // Cero llaves {{ sin renderizar
         assert!(!html.contains("{{"), "no debe haber llaves {{ sin renderizar");
         assert!(!html.contains("}}"), "no debe haber llaves }} sin renderizar");
-        // Esquemas esperados
         assert!(html.contains("\"@type\": \"Book\"") || html.contains("\"@type\":\"Book\""),
             "debe contener esquema Book");
         assert!(html.contains("\"@type\": \"Product\"") || html.contains("\"@type\":\"Product\""),
@@ -846,9 +1009,10 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
             "debe contener esquema Audiobook");
         assert!(html.contains("\"@type\": \"FAQPage\"") || html.contains("\"@type\":\"FAQPage\""),
             "debe contener esquema FAQPage");
-        // Precios formateados presentes
-        assert!(html.contains("24.900"), "HTML debe contener precio ARS formateado 24.900");
         assert!(html.contains("21.00"), "HTML debe contener precio USD formateado 21.00");
+        assert!(html.contains("https://pay.hotmart.com/H108728885M"), "debe enlazar al checkout Hotmart H108728885M");
+        assert!(!html.contains("mpago.la"), "NO debe contener enlaces de Mercado Pago");
+        assert!(!html.contains("hotmart.host"), "NO debe salir a hotmart.host");
     }
 
     // --- Test #31: Paridad CompiledManifest + llms.txt/llms-full.txt + HTML real ---
@@ -869,8 +1033,6 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
             .expect("static/llms-full.txt debe existir: corri --pre-build antes de cargo test");
         assert!(llms_full.contains("El regalo de la vida"),
             "llms-full.txt debe contener el título del libro");
-        assert!(llms_full.contains("24.900"),
-            "llms-full.txt debe contener precio ARS 24.900");
         assert!(llms_full.contains("21.00"),
             "llms-full.txt debe contener precio USD 21.00");
 
@@ -879,8 +1041,6 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
             .expect("public/ debe existir: corri `zola build` antes de cargo test");
         assert!(html.contains("El regalo de la vida"),
             "HTML debe contener el título del libro");
-        assert!(html.contains("24.900"),
-            "HTML debe contener precio ARS formateado 24.900");
         assert!(html.contains("21.00"),
             "HTML debe contener precio USD formateado 21.00");
         assert!(html.contains("data-pg-view-content"),
@@ -891,90 +1051,71 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
             "HTML debe contener enlace data-pg-lead para evento Lead");
     }
 
-    // --- Test #32: Ficha juvenil novela-modelo — campos juveniles, JSON-LD sin Audiobook ---
+    // --- Test #32: Las 4 ediciones bilingües tienen sus 4 links exactos de Hotmart y cero Mercado Pago ---
     #[test]
-    fn test_jsonld_novela_modelo_juvenil() {
+    fn test_cuatro_checkouts_hotmart_exactos_es_y_en() {
         let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
             .ancestors()
             .nth(2)
             .unwrap_or(Path::new("."));
-        let html_path = project_root.join("public/juvenil/novela-modelo/index.html");
-        assert!(html_path.exists(), "public/ debe existir: corri `zola build` antes de cargo test");
-        let html = std::fs::read_to_string(&html_path)
-            .expect("no se pudo leer public/juvenil/novela-modelo/index.html");
-        // Cero llaves sin renderizar
-        assert!(!html.contains("{{"), "no debe haber llaves {{ sin renderizar");
-        assert!(!html.contains("}}"), "no debe haber llaves }} sin renderizar");
-        // Esquemas esperados
-        assert!(html.contains("\"@type\": \"Book\"") || html.contains("\"@type\":\"Book\""),
-            "debe contener esquema Book");
-        assert!(html.contains("\"@type\": \"Product\"") || html.contains("\"@type\":\"Product\""),
-            "debe contener esquema Product");
-        assert!(!html.contains("\"@type\": \"Audiobook\"") && !html.contains("\"@type\":\"Audiobook\""),
-            "NO debe contener esquema Audiobook (audio_tracks_count = 0)");
-        assert!(html.contains("\"@type\": \"FAQPage\"") || html.contains("\"@type\":\"FAQPage\""),
-            "debe contener esquema FAQPage");
-        // Campos juveniles presentes en HTML
-        assert!(html.contains("Enemigos a amantes"), "debe contener tropo 'Enemigos a amantes'");
-        assert!(html.contains("Escuela de magia"), "debe contener tropo 'Escuela de magia'");
-        assert!(html.contains("Advertencias de contenido"), "debe contener bloque de advertencias");
-        assert!(html.contains("La puerta entre los libros"), "debe contener título del Capítulo 1");
-        assert!(html.contains("6 min de lectura estimada"), "debe contener tiempo de lectura");
-        assert!(html.contains("¿Te atrapó el primer capítulo?"), "debe contener CTA de cierre de capítulo");
-        // Precios formateados (unidades reales, no centavos)
-        assert!(html.contains("18.900"), "HTML debe contener precio ARS formateado 18.900");
-        assert!(html.contains("15.00"), "HTML debe contener precio USD formateado 15.00");
-        // data-pg-value en USD debe ser 15.00, no 1500
-        assert!(html.contains("data-pg-value=\"15.00\""), "data-pg-value USD debe ser 15.00");
-        assert!(!html.contains("data-pg-value=\"1500\""), "data-pg-value USD no debe ser 1500 centavos");
+        let expected = [
+            ("public/infantil/el-regalo-de-la-vida/index.html", "https://pay.hotmart.com/H108728885M", "El regalo de la vida"),
+            ("public/en/infantil/el-regalo-de-la-vida/index.html", "https://pay.hotmart.com/D108738252Y", "The Gift of Life"),
+            ("public/infantil/las-siete-estrellas-de-navidad/index.html", "https://pay.hotmart.com/A109090205S", "Las siete estrellas de Navidad"),
+            ("public/en/infantil/las-siete-estrellas-de-navidad/index.html", "https://pay.hotmart.com/P109091093Q", "The Seven Stars of Christmas"),
+        ];
+        for (rel, hotmart_url, title) in expected {
+            let html = std::fs::read_to_string(project_root.join(rel))
+                .unwrap_or_else(|_| panic!("debe existir {rel}"));
+            assert!(html.contains(title), "{rel} debe contener título {title}");
+            assert!(html.contains(hotmart_url), "{rel} debe contener checkout {hotmart_url}");
+            assert!(!html.contains("mpago.la"), "{rel} NO debe contener enlaces Mercado Pago");
+            assert!(!html.contains("hotmart.host"), "{rel} NO debe redirigir a hotmart.host");
+            assert!(!html.contains("{{"), "{rel} no debe tener llaves sin renderizar");
+        }
     }
 
-    // --- Test #33: Paridad multi-universo — exactamente 2 libros ---
+    // --- Test #33: Paridad de catálogo bilingüe (2 libros ES + 2 libros EN + 14 story_id bilingües) ---
     #[test]
     fn test_paridad_multi_universo_dos_libros() {
         let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
             .ancestors()
             .nth(2)
             .unwrap_or(Path::new("."));
-        // llms.txt: exactamente 2 libros
         let llms_txt = std::fs::read_to_string(project_root.join("static/llms.txt"))
             .expect("static/llms.txt debe existir: corri --pre-build antes de cargo test");
-        assert!(llms_txt.contains("el-regalo-de-la-vida"), "llms.txt debe listar el libro infantil");
-        assert!(llms_txt.contains("novela-modelo"), "llms.txt debe listar el libro juvenil");
-        assert!(llms_txt.contains("infantil"), "llms.txt debe indicar universo infantil");
-        assert!(llms_txt.contains("juvenil"), "llms.txt debe indicar universo juvenil");
-        // Contar líneas de libros (empiezan con "- ")
+        assert!(llms_txt.contains("el-regalo-de-la-vida"), "llms.txt debe listar el-regalo-de-la-vida");
+        assert!(llms_txt.contains("las-siete-estrellas-de-navidad"), "llms.txt debe listar las-siete-estrellas-de-navidad");
         let book_lines: Vec<&str> = llms_txt.lines().filter(|l| l.starts_with("- ")).collect();
-        assert_eq!(book_lines.len(), 2, "llms.txt debe listar exactamente 2 libros, obtuvo {}", book_lines.len());
+        assert_eq!(book_lines.len(), 2, "llms.txt debe listar 2 libros ES, obtuvo {}", book_lines.len());
 
-        // llms-full.txt: ambos títulos y precios exactos
         let llms_full = std::fs::read_to_string(project_root.join("static/llms-full.txt"))
             .expect("static/llms-full.txt debe existir: corri --pre-build antes de cargo test");
-        assert!(llms_full.contains("El regalo de la vida"), "llms-full.txt debe contener título infantil");
-        assert!(llms_full.contains("Novela Modelo Juvenil"), "llms-full.txt debe contener título juvenil");
-        assert!(llms_full.contains("24.900"), "llms-full.txt debe contener precio ARS infantil 24.900");
-        assert!(llms_full.contains("21.00"), "llms-full.txt debe contener precio USD infantil 21.00");
-        assert!(llms_full.contains("18.900"), "llms-full.txt debe contener precio ARS juvenil 18.900");
-        assert!(llms_full.contains("15.00"), "llms-full.txt debe contener precio USD juvenil 15.00");
+        assert!(llms_full.contains("El regalo de la vida"), "llms-full.txt debe contener El regalo de la vida");
+        assert!(llms_full.contains("Las siete estrellas de Navidad"), "llms-full.txt debe contener Las siete estrellas de Navidad");
+        assert!(llms_full.contains("The Gift of Life"), "llms-full.txt debe contener The Gift of Life");
+        assert!(llms_full.contains("The Seven Stars of Christmas"), "llms-full.txt debe contener The Seven Stars of Christmas");
+        assert!(llms_full.contains("21.00"), "llms-full.txt debe contener precio USD 21.00");
 
-        // catalog.json: válido y con 2 entradas
         let catalog_json = std::fs::read_to_string(project_root.join("static/catalog.json"))
             .expect("static/catalog.json debe existir: corri --pre-build antes de cargo test");
         let catalog: serde_json::Value = serde_json::from_str(&catalog_json)
             .expect("static/catalog.json debe ser JSON válido");
         let books = catalog.get("books").and_then(|b| b.as_array())
             .expect("catalog.json debe tener campo 'books' como array");
-        assert_eq!(books.len(), 2, "catalog.json debe tener exactamente 2 libros, obtuvo {}", books.len());
-
-        // HTML juvenil: título, precios, marcadores de tracking
-        let html_path = project_root.join("public/juvenil/novela-modelo/index.html");
-        let html = std::fs::read_to_string(&html_path)
-            .expect("no se pudo leer public/juvenil/novela-modelo/index.html");
-        assert!(html.contains("Novela Modelo Juvenil"), "HTML juvenil debe contener el título");
-        assert!(html.contains("18.900"), "HTML juvenil debe contener precio ARS 18.900");
-        assert!(html.contains("15.00"), "HTML juvenil debe contener precio USD 15.00");
-        assert!(html.contains("data-pg-checkout"), "HTML juvenil debe contener data-pg-checkout");
-        assert!(html.contains("data-pg-lead"), "HTML juvenil debe contener data-pg-lead");
+        assert_eq!(books.len(), 2, "catalog.json debe tener 2 libros ES, obtuvo {}", books.len());
+        let books_en = catalog
+            .get("books_by_lang")
+            .and_then(|m| m.get("en"))
+            .and_then(|b| b.as_array())
+            .expect("catalog.json debe tener books_by_lang.en");
+        assert_eq!(books_en.len(), 2, "books_by_lang.en debe tener 2 libros bilingües");
+        let story_map = catalog
+            .get("translation_map")
+            .and_then(|m| m.get("stories"))
+            .and_then(|s| s.as_object())
+            .expect("catalog.json debe tener translation_map.stories");
+        assert_eq!(story_map.len(), 14, "debe haber 14 story_id bilingües");
     }
 
     // --- Test #34: static/robots.txt habilita bots IA y declara Sitemap coherente con config.toml ---
@@ -1091,5 +1232,37 @@ faqs = [{ question = "Pregunta 1", answer = "Respuesta 1" }]
         let extra_sin: BookExtra = toml::from_str(toml_sin_video).unwrap();
         assert_eq!(extra_sin.preview_video_file, None);
         assert_eq!(extra_sin.preview_video_poster, None);
+    }
+
+    // --- Test #37: Sitemap multilingüe xhtml:link hreflang + Chapter/AudioObject JSON-LD en cuentos para pepagold.blog ---
+    #[test]
+    fn test_sitemap_xhtml_hreflang_y_story_jsonld_pepagold_blog() {
+        let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(2)
+            .unwrap_or(Path::new("."));
+        let sitemap = std::fs::read_to_string(project_root.join("public/sitemap.xml"))
+            .expect("public/sitemap.xml debe existir");
+        assert!(sitemap.contains("https://pepagold.blog/"), "sitemap.xml debe usar https://pepagold.blog/");
+        assert!(!sitemap.contains("pepagold.com.ar"), "sitemap.xml no debe contener dominio viejo pepagold.com.ar");
+        assert!(sitemap.contains("xmlns:xhtml=\"http://www.w3.org/1999/xhtml\""), "sitemap.xml debe declarar xmlns:xhtml");
+        assert!(sitemap.contains("hreflang=\"es\""), "sitemap.xml debe contener xhtml:link hreflang=es");
+        assert!(sitemap.contains("hreflang=\"en\""), "sitemap.xml debe contener xhtml:link hreflang=en");
+        assert!(sitemap.contains("hreflang=\"x-default\""), "sitemap.xml debe contener xhtml:link hreflang=x-default");
+
+        let story_html = std::fs::read_to_string(
+            project_root.join("public/infantil/el-regalo-de-la-vida/01-el-tesoro-del-museo/index.html"),
+        )
+        .expect("debe existir cuento 01 ES");
+        assert!(story_html.contains("hreflang=\"x-default\""), "HTML debe incluir hreflang x-default");
+        assert!(story_html.contains("max-image-preview:large"), "HTML debe incluir directiva max-image-preview:large");
+        assert!(
+            story_html.contains("\"@type\":\"Chapter\"") || story_html.contains("\"@type\": \"Chapter\""),
+            "cuento debe incluir esquema JSON-LD Chapter"
+        );
+        assert!(
+            story_html.contains("\"@type\":\"AudioObject\"") || story_html.contains("\"@type\": \"AudioObject\""),
+            "cuento debe incluir esquema JSON-LD AudioObject"
+        );
     }
 }

@@ -1,62 +1,12 @@
-{% extends "base.html" %}
-
-{% block universe %}dual{% endblock %}
-
+{% extends "app_shell.html" %}
+{% block universe %}infantil{% endblock %}
+{% block body_class %}is-reader{% endblock %}
 {% block content %}
-{% set ui = load_data(path="data/ui.toml", format="toml") %}
-{% set commerce = load_data(path="data/commerce.toml", format="toml") %}
-
-<section class="hero-dual">
-  <div class="container">
-    <h1 class="hero-titulo-inmersion">Apagá la pantalla. Encendé la lámpara.</h1>
-    <p class="hero-bajada">{{ ui.header.eslogan }}</p>
-    <div class="dual-picker">
-      <a href="/infantil/" class="card-picker" data-tipo="infantil">
-        <h3>{{ ui.universes.infantil.nombre }}</h3>
-        <p class="badge">{{ ui.universes.infantil.edad }}</p>
-        <p>{{ ui.universes.infantil.descripcion }}</p>
-      </a>
-      <a href="/juvenil/" class="card-picker" data-tipo="juvenil">
-        <h3>{{ ui.universes.juvenil.nombre }}</h3>
-        <p class="badge">{{ ui.universes.juvenil.edad }}</p>
-        <p>{{ ui.universes.juvenil.descripcion }}</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-{% set catalog = load_data(path="data/_generated_catalog.json", format="json") %}
-{% set books = catalog.books | default(value=[]) %}
-{% if books | length > 0 %}
-  <section class="destacados">
-    <h2>Obras destacadas</h2>
-    <div class="grid grid-2">
-      {% for book in books %}
-        <article class="card">
-          {% if book.cover_image %}
-            <img src="{{ book.cover_image }}" alt="Portada de {{ book.title }}" width="200" height="267" loading="lazy" class="card-cover">
-          {% endif %}
-          <div class="card-meta">
-            <h3>{{ book.title }}</h3>
-            <p>{{ book.age_range }} · {{ book.reading_format }}</p>
-            <p class="precio">{{ book.price_ars_formatted }} ARS · {{ book.price_usd_formatted }} USD</p>
-            <a href="/{{ book.universe }}/{{ book.slug }}/" class="btn">{{ ui.buttons.go_to_checkout }}</a>
-          </div>
-        </article>
-      {% endfor %}
-    </div>
-  </section>
-{% else %}
-  <section class="vacio">
-    <p>Próximamente nuevas obras en este catálogo.</p>
-  </section>
-{% endif %}
-
-<section class="autoridad">
-  <h2>{{ ui.author.label }}</h2>
-  <img src="/img/brand/jose-ramiro-burgos.webp" alt="Foto de José Ramiro Burgos, autor" width="600" height="600" loading="lazy" class="autor-foto">
-  <p>{{ ui.author.bio }}</p>
-  <p>{{ ui.pricing.delivery }} · {{ ui.guarantee.title }}</p>
-  <a href="/sobre-el-autor/" class="btn">{{ ui.nav.sobre_el_autor }}</a>
-</section>
+  {% set _lang = lang | default(value="es") %}
+  {% if _lang == "en" %}
+    {% set story_page = get_page(path=config.extra.default_story_en) %}
+  {% else %}
+    {% set story_page = get_page(path=config.extra.default_story_es) %}
+  {% endif %}
+  {% include "partials/story_body.html" %}
 {% endblock %}

@@ -1,0 +1,124 @@
+{# app_topbar.html — Barra superior única (60px): Tienda PepaGold + Instalar PWA | Cuentos | ES/EN + Comprar PDF #}
+{% set _lang = lang | default(value="es") %}
+{% set _other_lang = "en" if _lang == "es" else "es" %}
+{% set _home_url = "/en/" if _lang == "en" else "/" %}
+
+{% set_global _active_book_id = "el-regalo-de-la-vida" %}
+{% set_global _active_story_id = false %}
+{% set_global _is_checkout = false %}
+
+{% if section and section.extra and section.extra.book_id %}
+  {% set_global _active_book_id = section.extra.book_id %}
+  {% set_global _is_checkout = true %}
+{% elif page and page.extra and page.extra.story_id %}
+  {% set_global _active_book_id = page.extra.book_id %}
+  {% set_global _active_story_id = page.extra.story_id %}
+{% elif page and page.extra and page.extra.book_id %}
+  {% set_global _active_book_id = page.extra.book_id %}
+  {% set_global _is_checkout = true %}
+{% else %}
+  {% set_global _active_story_id = "el-regalo-de-la-vida-01" %}
+{% endif %}
+
+{% set_global _buy_url = "/en/infantil/el-regalo-de-la-vida/" if _lang == "en" else "/infantil/el-regalo-de-la-vida/" %}
+{% set _lang_books = catalog.books_by_lang | get(key=_lang, default=catalog.books) %}
+{% for b in _lang_books %}
+  {% if b.book_id == _active_book_id %}
+    {% set_global _buy_url = b.url %}
+  {% endif %}
+{% endfor %}
+
+{% set_global _back_story_url = _home_url %}
+{% for b in _lang_books %}
+  {% if b.book_id == _active_book_id and b.stories and b.stories | length > 0 %}
+    {% set_global _back_story_url = b.stories[0].url %}
+  {% endif %}
+{% endfor %}
+
+{% set_global _switch_url = "/" if _other_lang == "es" else "/en/" %}
+{% if _active_story_id %}
+  {% set _pair = catalog.translation_map.stories | get(key=_active_story_id, default=false) %}
+  {% if _pair %}
+    {% set _target = _pair | get(key=_other_lang, default=false) %}
+    {% if _target %}{% set_global _switch_url = _target %}{% endif %}
+  {% endif %}
+{% elif _active_book_id %}
+  {% set _pair = catalog.translation_map.books | get(key=_active_book_id, default=false) %}
+  {% if _pair %}
+    {% set _target = _pair | get(key=_other_lang, default=false) %}
+    {% if _target %}{% set_global _switch_url = _target %}{% endif %}
+  {% endif %}
+{% endif %}
+
+<header class="app-topbar" role="banner">
+  <div class="topbar-left">
+    <a href="{{ _home_url }}" class="topbar-brand" aria-label="PepaGold — Editorial Kalpagráfica">
+      <img src="/img/brand/pepagold-badge.svg" alt="Icono de tienda PepaGold" width="32" height="32" class="topbar-logo">
+      <img src="/img/brand/pepagold-logo.svg" alt="Logo PepaGold" width="112" height="32" class="topbar-wordmark">
+    </a>
+    <button type="button" id="pwa-install-btn" class="topbar-pill topbar-install" hidden aria-label="{{ ui.app.install_btn }}">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+      </svg>
+      <span class="install-label">{{ ui.app.install_btn }}</span>
+    </button>
+  </div>
+
+  <div class="topbar-center">
+    <button type="button" id="library-toggle" class="topbar-pill topbar-library" aria-expanded="false" aria-controls="library-drawer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <span>{{ ui.app.library_btn }}</span>
+      <svg class="caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="topbar-right">
+    <button type="button" id="lamp-toggle" class="topbar-icon-btn" title="{{ ui.app.lamp_btn }}" aria-label="{{ ui.app.lamp_btn }}" aria-pressed="false">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+
+    <button type="button" id="fullscreen-toggle" class="topbar-icon-btn topbar-fs" title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+    </button>
+
+    <a href="{{ _switch_url }}" class="topbar-lang" hreflang="{{ _other_lang }}" title="{{ ui.app.switch_lang_label }}" aria-label="{{ ui.app.switch_lang_label }}">
+      <span class="lang-current">{{ ui.app.current_lang_code }}</span>
+      <span class="lang-sep">/</span>
+      <span class="lang-other">{{ ui.app.switch_lang_code }}</span>
+    </a>
+
+    {% if _is_checkout %}
+      <a href="{{ _back_story_url }}" class="topbar-cta topbar-cta-back">
+        <span class="cta-full">← {{ ui.app.back_to_story }}</span>
+        <span class="cta-short">← {{ ui.app.library_btn }}</span>
+      </a>
+    {% else %}
+      <a href="{{ _buy_url }}" class="topbar-cta">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="cta-full">{{ ui.app.buy_btn }}</span>
+        <span class="cta-short">{{ ui.app.buy_btn_short }}</span>
+      </a>
+    {% endif %}
+  </div>
+</header>
+
+<dialog id="ios-install-modal" class="ios-install-dialog" aria-labelledby="ios-install-title">
+  <div class="ios-install-card">
+    <h3 id="ios-install-title">{{ ui.app.install_title }}</h3>
+    <ol>
+      <li>{{ ui.app.install_ios_step1 }}</li>
+      <li>{{ ui.app.install_ios_step2 }}</li>
+    </ol>
+    <button type="button" id="ios-install-close" class="btn-solid">{{ ui.app.close_btn }}</button>
+  </div>
+</dialog>

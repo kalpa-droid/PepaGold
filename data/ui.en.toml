@@ -1,0 +1,118 @@
+[nav]
+inicio = "Home"
+infantil = "Children's Stories"
+juvenil = "Collections"
+sobre_el_autor = "About the author"
+contacto = "Contact"
+
+[header]
+marca = "PepaGold"
+eslogan = "Illustrated stories by Editorial Kalpagráfica to read and listen screen-free"
+autor = "José Ramiro Burgos"
+
+[universes.infantil]
+nombre = "Children's Stories"
+edad = "Ages 4 to 9"
+descripcion = "Reading, audio, and printable coloring pages"
+
+[universes.juvenil]
+nombre = "Upcoming Collections"
+edad = "Family reading"
+descripcion = "New editions by Editorial Kalpagráfica"
+
+[buttons]
+cta_ars = "Buy in your local currency"
+cta_usd = "Buy Complete Edition"
+free_sample = "Download free sample"
+see_more = "See more"
+go_to_checkout = "Buy book"
+
+[pricing]
+label_ars = "Automatic local currency"
+label_usd = "One-time payment"
+delivery = "Instant digital delivery to your email"
+
+[guarantee]
+title = "Unconditional 7-day guarantee"
+text = "If the book and audiobook aren't the right fit for your family, request a 100% refund directly through Hotmart with no hassle."
+
+[free_sample]
+title = "Free sample"
+text_infantil = "Download 5 real printable sample pages before buying."
+text_juvenil = "Download a free sample before buying."
+
+[author]
+name = "José Ramiro Burgos"
+label = "Editorial Kalpagráfica"
+bio = "José Ramiro Burgos is the author and founder of Editorial Kalpagráfica. He creates illustrated storybooks with warm audiobooks, ink-saving coloring sheets, and family activities designed for screen-free nights."
+
+[footer]
+rights = "© 2026 PepaGold · Editorial Kalpagráfica — José Ramiro Burgos. All rights reserved."
+design = "Official PepaGold Store · Editorial Kalpagráfica Imprint"
+
+[legal]
+notice = "100% secure checkout processed worldwide by Hotmart (automatically supports your local currency and payment methods)."
+
+[app]
+library_btn = "Stories"
+buy_btn = "Buy & Download PDF"
+buy_btn_short = "Buy PDF"
+install_btn = "Install app"
+install_title = "Add PepaGold to your home screen"
+install_ios_step1 = "Tap the Share button in Safari."
+install_ios_step2 = "Choose \"Add to Home Screen\"."
+fullscreen_btn = "Fullscreen"
+exit_fullscreen_btn = "Exit"
+lamp_btn = "Reading lamp"
+close_btn = "Close"
+back_to_story = "Back to story"
+story_word = "Story"
+stories_word = "stories"
+listen_btn = "Listen to story"
+pause_btn = "Pause"
+speed_label = "Speed"
+scene_label = "Scene"
+prev_story = "Previous story"
+next_story = "Next story"
+guide_heading = "Family conversation guide"
+questions_heading = "Three questions to talk about"
+game_kicker = "Family activity"
+end_cta_title = "Did you enjoy this story?"
+end_cta_body = "Get the complete printable edition today (56-page PDF + 35 coloring pages + 10-track audiobook)."
+end_cta_btn = "See complete edition & buy"
+sample_btn = "Download free sample (PDF)"
+drawer_title = "Story library"
+drawer_subtitle = "Read and listen to any story free. Tap Buy PDF to download the complete printable & coloring edition."
+read_label = "Read & listen free"
+buy_edition_label = "Buy PDF"
+switch_lang_label = "Español"
+switch_lang_code = "ES"
+current_lang_code = "EN"
+edition_contents_eyebrow = "All in one bundle"
+edition_contents_title = "What's included in this complete edition?"
+edition_contents_sub = "Thoughtfully crafted by Editorial Kalpagráfica for a warm, multisensory, screen-free bedtime ritual."
+edition_table_title = "Complete edition overview & pricing"
+col_item = "Included item"
+col_detail = "Exact detail"
+col_benefit = "Benefit at home"
+preview_eyebrow = "Look inside the PDF"
+preview_title = "4 real pages ready to print and color"
+preview_sub = "Tap any page to zoom in full screen and inspect the large early-reader print, clean ink-saving line art, and family activities."
+zoom_hint = "Tap to zoom"
+intro_audio_title = "Listen to the Introduction & The Lamp Ritual"
+audio_preview_title = "Listen to a narrated story from the audiobook"
+audio_preview_sub = "Warm, unhurried narration crafted for cozy bedtime reading or quiet coloring time."
+characters_eyebrow = "The characters"
+characters_title = "Meet the family"
+companion_eyebrow = "From the same family collection"
+companion_title = "Explore our companion illustrated edition"
+faq_eyebrow = "Common questions"
+faq_title = "Frequently Asked Questions"
+faq_sub = "Everything you need to know about worldwide checkout, home printing, and instant delivery."
+secure_checkout_note = "Instant download · 56-page Printable PDF + 10-track Audiobook · 7-day guarantee"
+hotmart_world_note = "Worldwide secure checkout · Hotmart automatically supports your local currency or USD"
+pill_stories = "7 large-print stories"
+pill_coloring = "35 coloring pages"
+pill_audio = "10 audiobook tracks"
+sticky_sub = "Instant download · PDF + 10 audio tracks"
+sticky_btn = "Buy now"

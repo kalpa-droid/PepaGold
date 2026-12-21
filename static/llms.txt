@@ -1,9 +1,49 @@
-## Editorial Kalpagráfica
+# PepaGold — Editorial Kalpagráfica
+> Tienda oficial (https://pepagold.blog) de Editorial Kalpagráfica por José Ramiro Burgos. Cuentos ilustrados gratuitos para leer y escuchar online + libros imprimibles en PDF A4 con 35 láminas para colorear y audiolibro de 10 pistas.
+
 Autor: José Ramiro Burgos
-Base URL: https://pepagold.com.ar
+Editorial: Editorial Kalpagráfica
+Base URL: https://pepagold.blog
 Total de libros: 2
+Total de cuentos (ES+EN): 28
 
-## Libros disponibles
+## Libros disponibles (Español)
 
-- el-regalo-de-la-vida | infantil | El regalo de la vida | 24.900 | 21.00
-- novela-modelo | juvenil | Novela Modelo Juvenil | 18.900 | 15.00
+- el-regalo-de-la-vida | infantil | El regalo de la vida | $21.00 USD | https://pepagold.blog/infantil/el-regalo-de-la-vida/ | Checkout: https://pay.hotmart.com/H108728885M
+- las-siete-estrellas-de-navidad | infantil | Las siete estrellas de Navidad | $21.00 USD | https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/ | Checkout: https://pay.hotmart.com/A109090205S
+
+## Books Available (English)
+
+* el-regalo-de-la-vida | The Gift of Life | $21.00 USD | https://pepagold.blog/en/infantil/el-regalo-de-la-vida/ | Checkout: https://pay.hotmart.com/D108738252Y
+* las-siete-estrellas-de-navidad | The Seven Stars of Christmas | $21.00 USD | https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/ | Checkout: https://pay.hotmart.com/P109091093Q
+
+## Free Online Stories & Audio (ES + EN)
+
+* [ES] El tesoro del museo — El regalo de las raíces (https://pepagold.blog/infantil/el-regalo-de-la-vida/01-el-tesoro-del-museo/)
+* [EN] The Museum Treasure — The Gift of Roots (https://pepagold.blog/en/infantil/el-regalo-de-la-vida/01-the-museum-treasure/)
+* [ES] El libro perdido — El regalo de la atención (https://pepagold.blog/infantil/el-regalo-de-la-vida/02-el-libro-perdido/)
+* [EN] The Lost Book — The Gift of Attention (https://pepagold.blog/en/infantil/el-regalo-de-la-vida/02-the-lost-book/)
+* [ES] La sorpresa de las abejas — El regalo de la naturaleza (https://pepagold.blog/infantil/el-regalo-de-la-vida/03-la-sorpresa-de-las-abejas/)
+* [EN] The Surprise of the Bees — The Gift of Nature (https://pepagold.blog/en/infantil/el-regalo-de-la-vida/03-the-surprise-of-the-bees/)
+* [ES] La tortuga perdida — El regalo de la paciencia (https://pepagold.blog/infantil/el-regalo-de-la-vida/04-la-tortuga-perdida/)
+* [EN] The Missing Tortoise — The Gift of Patience (https://pepagold.blog/en/infantil/el-regalo-de-la-vida/04-the-missing-tortoise/)
+* [ES] El primer día de clases de José — El regalo de la mirada (https://pepagold.blog/infantil/el-regalo-de-la-vida/05-el-primer-dia-de-clases-de-jose/)
+* [EN] Leo's First Day of School — The Gift of Seeing Others (https://pepagold.blog/en/infantil/el-regalo-de-la-vida/05-leos-first-day-of-school/)
+* [ES] El puente de los sueños — El regalo de la imaginación (https://pepagold.blog/infantil/el-regalo-de-la-vida/06-el-puente-de-los-suenos/)
+* [EN] The Bridge of Dreams — The Gift of Imagination (https://pepagold.blog/en/infantil/el-regalo-de-la-vida/06-the-bridge-of-dreams/)
+* [ES] José y la varicela — El regalo del cuidado (https://pepagold.blog/infantil/el-regalo-de-la-vida/07-jose-y-la-varicela/)
+* [EN] Leo and the Chickenpox — The Gift of Care (https://pepagold.blog/en/infantil/el-regalo-de-la-vida/07-leo-and-the-chickenpox/)
+* [ES] La estrella de Matilde — El regalo de la espera (https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/01-la-estrella-de-matilde/)
+* [EN] Matilda’s Star — The Gift of Waiting (https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/01-matildas-star/)
+* [ES] La lista larguísima — El regalo de la gratitud (https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/02-la-lista-larguisima/)
+* [EN] The Mile-Long List — The Gift of Gratitude (https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/02-the-mile-long-list/)
+* [ES] Tres monedas y un botón — El regalo de la generosidad (https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/03-tres-monedas-y-un-boton/)
+* [EN] Three Coins and a Button — The Gift of Generosity (https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/03-three-coins-and-a-button/)
+* [ES] El día más largo — El regalo de la esperanza (https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/04-el-dia-mas-largo/)
+* [EN] The Shortest Day — The Gift of Hope (https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/04-the-shortest-day/)
+* [ES] Las estrellas arrugadas — El regalo del perdón (https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/05-las-estrellas-arrugadas/)
+* [EN] The Crumpled Stars — The Gift of Forgiveness (https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/05-the-crumpled-stars/)
+* [ES] El lugar de más — El regalo de la hospitalidad (https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/06-el-lugar-de-mas/)
+* [EN] The Extra Place — The Gift of Hospitality (https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/06-the-extra-place/)
+* [ES] Nochebuena bajo el roble — El regalo de la presencia (https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/07-nochebuena-bajo-el-roble/)
+* [EN] Christmas Eve by the Oak — The Gift of Presence (https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/07-christmas-eve-by-the-oak/)

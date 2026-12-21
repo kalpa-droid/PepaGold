@@ -68,8 +68,13 @@ for artifact in \
   public/llms.txt \
   public/llms-full.txt \
   public/catalog.json \
+  public/favicon.svg \
+  public/manifest.es.json \
+  public/manifest.en.json \
   public/infantil/el-regalo-de-la-vida/index.html \
-  public/juvenil/novela-modelo/index.html; do
+  public/en/infantil/el-regalo-de-la-vida/index.html \
+  public/infantil/las-siete-estrellas-de-navidad/index.html \
+  public/en/infantil/las-siete-estrellas-de-navidad/index.html; do
   if [ ! -s "$artifact" ]; then
     echo "FALLO: artefacto faltante o vacío: $artifact"
     exit 1
