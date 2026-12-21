@@ -1,15 +1,15 @@
-/* Kalpagráfica Story Reader Service Worker (v1)
-   - App shell & static assets (CSS, JS, fonts, icons, images, audio): Cache-First after first visit
-   - HTML pages & catalog.json: Stale-While-Revalidate so new stories appear immediately
+/* PepaGold · Editorial Kalpagráfica Service Worker (v2)
+   - HTML, CSS, JS, and catalog.json: Network-First with offline cache fallback so deploys update immediately
+   - Static media (images, fonts, icons, audio, PDFs): Cache-First after first load
 */
-const CACHE_NAME = "kalpa-reader-v1";
+const CACHE_NAME = "pepagold-v2";
 const PRECACHE_URLS = [
   "/",
   "/en/",
-  "/main.css",
-  "/js/reader.js",
-  "/js/pwa.js",
-  "/js/commerce.js",
+  "/main.css?v=2",
+  "/js/reader.js?v=2",
+  "/js/pwa.js?v=2",
+  "/js/commerce.js?v=2",
   "/catalog.json",
   "/icons/icon-192.png",
   "/icons/icon-512.png"
@@ -37,21 +37,23 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never cache range-byte audio streams awkwardly; pass through unless normal GET
+  // Never intercept byte-range audio/video streams
   if (req.headers.has("range")) return;
 
-  const isHtmlOrCatalog =
+  const isAppShellOrData =
     req.mode === "navigate" ||
     url.pathname.endsWith(".html") ||
     url.pathname.endsWith("/") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith(".js") ||
     url.pathname === "/catalog.json";
 
-  if (isHtmlOrCatalog) {
+  if (isAppShellOrData) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         fetch(req)
           .then((res) => {
-            if (res.ok) cache.put(req, res.clone());
+            if (res.ok && res.status === 200) cache.put(req, res.clone());
             return res;
           })
           .catch(() => cache.match(req))
@@ -60,7 +62,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for static assets (images, fonts, CSS, JS, audio)
+  // Cache-first for static media (images, fonts, icons, audio, PDFs)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

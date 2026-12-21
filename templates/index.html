@@ -3,7 +3,6 @@
 {% block body_class %}is-reader{% endblock %}
 {% block content %}
   {% set _lang = lang | default(value="es") %}
-  {% set is_home_reader = true %}
   {% if _lang == "en" %}
     {% set story_page = get_page(path=config.extra.default_story_en) %}
   {% else %}

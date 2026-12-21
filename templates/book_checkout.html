@@ -280,7 +280,7 @@
             {% if _companion.stories and _companion.stories | length > 0 %}
               <a href="{{ _companion.stories[0].url }}" class="btn-ghost">{{ ui.app.read_label }}</a>
             {% endif %}
-            <a href="{{ _companion.url }}" class="btn-outline">{{ ui.app.buy_edition_label }} — ${{ _companion.price_usd_formatted }} USD</a>
+            <a href="{{ _companion.url }}" class="btn-ghost">{{ ui.app.buy_edition_label }} — ${{ _companion.price_usd_formatted }} USD</a>
           </div>
         </div>
       </div>

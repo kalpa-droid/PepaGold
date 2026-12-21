@@ -2,11 +2,32 @@
 {% block universe %}infantil{% endblock %}
 {% block body_class %}is-catalog{% endblock %}
 {% block content %}
+{% set _lang = lang | default(value="es") %}
+{% set _catalog_url = "/en/infantil/" if _lang == "en" else "/infantil/" %}
+{% set _home_url = "/en/" if _lang == "en" else "/" %}
+
 <section class="ck-section">
   <div class="ck-container ck-narrow">
-    <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="140" height="28" class="kalpa-imprint-svg" style="margin-bottom:1rem;">
-    <h1>{{ page.title }}</h1>
-    <div class="ck-lead">{{ page.content | safe }}</div>
+    <div class="editorial-head">
+      <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="140" height="28" class="kalpa-imprint-svg">
+      <span class="ck-eyebrow">{{ ui.app.brand_relation }}</span>
+      <h1>{{ page.title }}</h1>
+    </div>
+
+    <article class="editorial-prose">
+      {{ page.content | safe }}
+    </article>
+
+    <div class="editorial-actions">
+      <a href="{{ _catalog_url }}" class="btn-solid">{{ ui.app.welcome_secondary_btn }}</a>
+      <a href="{{ _home_url }}" class="btn-ghost">{{ ui.app.read_label }}</a>
+    </div>
+
+    <nav class="reader-colophon" aria-label="PepaGold">
+      <span>{{ ui.app.brand_relation }}</span>
+      <span aria-hidden="true">·</span>
+      <a href="{{ _catalog_url }}">{{ ui.app.catalog_link_label }}</a>
+    </nav>
   </div>
 </section>
 {% endblock %}

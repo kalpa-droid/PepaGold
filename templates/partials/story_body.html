@@ -1,4 +1,4 @@
-{# story_body.html — Shared full-screen Story Reader + Audio Player + Family Guide + Collection Bridge #}
+{# story_body.html — Shared full-screen Story Reader + Audio Player + Family Guide + Unified Collection Card #}
 {% set _s = story_page %}
 {% set _e = _s.extra %}
 {% set _lang = lang | default(value="es") %}
@@ -25,29 +25,6 @@
      data-story-title="{{ _s.title }}"
      data-book-title="{{ _e.book_title }}"
      data-cover="{{ _e.cover_image }}">
-
-  {% if is_home_reader is defined and is_home_reader %}
-  <aside class="welcome-banner" aria-label="{{ ui.app.welcome_eyebrow }}">
-    <div class="welcome-copy">
-      <span class="welcome-eyebrow">{{ ui.app.welcome_eyebrow }}</span>
-      <h2 class="welcome-title">{{ ui.app.welcome_title }}</h2>
-      <p class="welcome-body">{{ ui.app.welcome_body }}</p>
-      <ul class="welcome-pills">
-        <li>📖 {{ ui.app.pill_stories }}</li>
-        <li>🎨 {{ ui.app.pill_coloring }}</li>
-        <li>🎧 {{ ui.app.pill_audio }}</li>
-      </ul>
-    </div>
-    <div class="welcome-actions">
-      <a href="{{ _book_buy_url }}" class="btn-solid" data-pg-origin="home-welcome">
-        {{ ui.app.welcome_primary_btn }} — ${{ _price_usd }} USD
-      </a>
-      <a href="{{ _catalog_url }}" class="btn-ghost" data-open-drawer>
-        {{ ui.app.welcome_secondary_btn }}
-      </a>
-    </div>
-  </aside>
-  {% endif %}
 
   <section class="reader-hero">
     <div class="reader-imprint">
@@ -128,16 +105,24 @@
         </a>
         <div class="end-buy-copy">
           <img src="/img/brand/kalpagrafica-logo-light.svg" alt="Editorial Kalpagráfica" width="124" height="24" class="end-kalpa-logo">
-          <span class="end-buy-eyebrow">{{ ui.app.end_collection_eyebrow }}</span>
+          <span class="end-buy-eyebrow">{{ ui.app.brand_relation }} · {{ ui.app.end_collection_eyebrow }}</span>
           <h2>{{ _e.book_title }}</h2>
           {% if _reading_format %}
             <p class="end-buy-format">{{ _age_range }} · {{ _reading_format }}</p>
           {% endif %}
-          <p>{{ ui.app.end_collection_summary }}</p>
+          <p class="end-buy-desc">{{ ui.app.end_collection_summary }}</p>
+          <ul class="end-buy-pills">
+            <li>📖 {{ ui.app.pill_stories }}</li>
+            <li>🎨 {{ ui.app.pill_coloring }}</li>
+            <li>🎧 {{ ui.app.pill_audio }}</li>
+          </ul>
         </div>
         <div class="end-buy-actions">
           <a href="{{ _book_buy_url }}" class="btn-solid btn-lg" data-pg-origin="story-end-{{ _e.story_id }}">
             {{ ui.app.end_cta_btn }} — ${{ _price_usd }} USD
+          </a>
+          <a href="{{ _catalog_url }}" class="btn-ghost end-explore-btn" data-open-drawer>
+            {{ ui.app.welcome_secondary_btn }}
           </a>
           <a href="{{ _sample_pdf_url }}" class="end-sample-link" download data-pg-lead>
             ↓ {{ ui.app.sample_btn }}
