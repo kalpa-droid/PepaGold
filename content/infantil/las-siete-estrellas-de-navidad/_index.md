@@ -167,6 +167,10 @@ question = "¿Cómo recibo el PDF y el audiolibro?"
 answer = "La entrega es 100 % digital e inmediata por correo electrónico tras completar el pago en Hotmart. Incluye el PDF imprimible A4 de 56 páginas y las 10 pistas de audio."
 
 [[extra.faqs]]
+question = "¿Cómo funciona la experiencia «sin pantallas» si se descarga por internet?"
+answer = "La descarga digital es únicamente para el adulto: imprimes el PDF A4 en casa y pones a reproducir el audiolibro desde el enlace o código QR dejando la pantalla apagada, para que los niños lean, conversen y coloreen en papel."
+
+[[extra.faqs]]
 question = "¿Tiene garantía?"
 answer = "Sí, cuentas con 7 días de garantía incondicional de devolución del 100 % directamente a través de Hotmart."
 

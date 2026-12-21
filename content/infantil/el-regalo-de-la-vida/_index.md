@@ -161,7 +161,11 @@ answer = "Descarga el PDF de 56 páginas en tamaño A4 e imprímelo completo (a 
 
 [[extra.faqs]]
 question = "¿Cómo recibo el material después de la compra?"
-answer = "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibís un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
+answer = "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibes un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
+
+[[extra.faqs]]
+question = "¿Cómo funciona la propuesta «sin pantallas» si la entrega es digital?"
+answer = "El adulto utiliza su celular o computadora una sola vez para descargar e imprimir el PDF A4 (o las páginas de esa noche). Durante el ritual de lectura, los niños leen y colorean sobre papel real y escuchan la narración del audiolibro con la pantalla apagada."
 
 [[extra.faqs]]
 question = "¿Qué pasa si el material no es lo que esperaba para mi familia?"

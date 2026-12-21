@@ -1878,6 +1878,252 @@ html[data-lamp="night"] .topbar-lang .lang-current {
 }
 
 // ---------------------------------------------------------------------------
+// HOMEPAGE WELCOME BANNER, POST-STORY COLLECTION CARD & CATALOG CARDS
+// ---------------------------------------------------------------------------
+.welcome-banner {
+  background: var(--app-surface);
+  border: 1.5px solid rgba(201, 162, 91, 0.5);
+  border-radius: 20px;
+  padding: clamp(1rem, 2.2vw, 1.45rem) clamp(1.1rem, 2.6vw, 1.75rem);
+  margin-bottom: clamp(1.15rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+  box-shadow: 0 8px 24px rgba(18, 49, 63, 0.06);
+}
+
+.welcome-copy {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.welcome-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-terra);
+  margin-bottom: 0.25rem;
+}
+
+.welcome-title {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.22rem, 2.1vw, 1.58rem);
+  line-height: 1.2;
+  margin: 0 0 0.4rem;
+  color: var(--app-ink);
+}
+
+.welcome-body {
+  margin: 0 0 0.7rem;
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: var(--app-muted);
+}
+
+.welcome-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.welcome-pills li {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: var(--app-bg-alt);
+  border: 1px solid var(--app-border);
+  color: var(--app-ink);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 0 1 250px;
+}
+
+.reader-imprint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.reader-brand-rel {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--app-muted);
+}
+
+.ck-brand-rel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--app-muted);
+}
+
+.ck-screenfree-trust {
+  margin-top: 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--app-border);
+}
+
+.end-buy-pack {
+  flex: 0 0 132px;
+  width: 132px;
+  height: 132px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FAF6EE;
+  border: 2px solid rgba(253, 249, 241, 0.22);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  display: block;
+}
+
+.end-buy-pack img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.end-buy-eyebrow {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #F4C97E;
+  margin-bottom: 0.2rem;
+}
+
+.end-buy-format {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #FDF9F1 !important;
+  margin: 0 0 0.45rem !important;
+}
+
+.end-buy-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.end-sample-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(253, 249, 241, 0.88);
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.end-sample-link:hover {
+  color: #FFFFFF;
+}
+
+.reader-colophon,
+.ck-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--app-muted);
+  padding-top: 0.35rem;
+}
+
+.reader-colophon a,
+.ck-colophon a {
+  color: var(--app-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ck-colophon {
+  margin-top: 0.75rem;
+}
+
+.ck-closing .ck-colophon,
+.ck-closing .ck-colophon a {
+  color: rgba(253, 249, 241, 0.85);
+}
+
+.catalog-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.catalog-book-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 28px rgba(18, 49, 63, 0.07);
+}
+
+.catalog-book-media {
+  display: block;
+  aspect-ratio: 1 / 1;
+  max-height: 320px;
+  background: #FAF6EE;
+  overflow: hidden;
+}
+
+.catalog-book-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.catalog-book-body {
+  padding: 1.35rem 1.45rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.catalog-book-body h2 {
+  font-size: 1.45rem;
+  margin: 0.2rem 0 0.3rem;
+}
+
+.catalog-book-sub {
+  margin: 0 0 0.35rem;
+  font-style: italic;
+  color: var(--app-muted);
+}
+
+.catalog-book-format {
+  margin: 0 0 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--app-ink);
+}
+
+.catalog-book-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+// ---------------------------------------------------------------------------
 // RESPONSIVE
 // ---------------------------------------------------------------------------
 @media (max-width: 900px) {
@@ -1977,5 +2223,13 @@ html[data-lamp="night"] .topbar-lang .lang-current {
   }
   .ck-companion-card {
     grid-template-columns: 1fr;
+  }
+  .welcome-actions {
+    flex: 1 1 100%;
+  }
+  .end-buy-pack {
+    width: 108px;
+    height: 108px;
+    flex-basis: 108px;
   }
 }

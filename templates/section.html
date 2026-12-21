@@ -6,30 +6,48 @@
 {% set _lang = lang | default(value="es") %}
 {% set _lang_books = catalog.books_by_lang | get(key=_lang, default=catalog.books) %}
 {% set _cat_id = section.extra.universe | default(value="infantil") %}
+{% set _about_url = "/en/sobre-el-autor/" if _lang == "en" else "/sobre-el-autor/" %}
 
 <section class="ck-section">
   <div class="ck-container">
     <div class="ck-head">
+      <span class="ck-eyebrow">{{ ui.app.brand_relation }}</span>
       <h1>{{ section.title }}</h1>
-      {% if section.description %}<p class="ck-section-sub">{{ section.description }}</p>{% endif %}
+      {% if section.content %}
+        <div class="ck-section-sub">{{ section.content | safe }}</div>
+      {% elif section.description %}
+        <p class="ck-section-sub">{{ section.description }}</p>
+      {% endif %}
     </div>
 
-    <div class="ck-stack-grid">
+    <div class="catalog-cards-grid">
       {% for book in _lang_books %}
         {% if book.universe == _cat_id %}
-          <article class="ck-stack-card">
-            <img src="{{ book.cover_image }}" alt="{{ book.title }}" width="480" height="270" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:1rem;">
-            <h3>{{ book.title }}</h3>
-            <p>{{ book.age_range }} · {{ book.reading_format }}</p>
-            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.9rem;">
-              {% if book.stories and book.stories | length > 0 %}
-                <a href="{{ book.stories[0].url }}" class="btn-solid">{{ ui.app.read_label }}</a>
-              {% endif %}
-              <a href="{{ book.url }}" class="btn-ghost">{{ ui.app.buy_edition_label }}</a>
+          <article class="catalog-book-card">
+            <a href="{{ book.url }}" class="catalog-book-media" data-pg-origin="catalog-card-{{ book.book_id }}">
+              <img src="/img/{{ book.book_id }}/{{ _lang }}/pack-mockup.webp" alt="{{ book.title }}" width="480" height="480" loading="lazy">
+            </a>
+            <div class="catalog-book-body">
+              <span class="ck-eyebrow">{{ book.age_range }}</span>
+              <h2>{{ book.title }}</h2>
+              {% if book.subtitle %}<p class="catalog-book-sub">{{ book.subtitle }}</p>{% endif %}
+              <p class="catalog-book-format">{{ book.reading_format }}</p>
+              <div class="catalog-book-actions">
+                <a href="{{ book.url }}" class="btn-solid" data-pg-origin="catalog-cta-{{ book.book_id }}">
+                  {{ ui.app.buy_edition_label }} — ${{ book.price_usd_formatted }} USD
+                </a>
+                {% if book.stories and book.stories | length > 0 %}
+                  <a href="{{ book.stories[0].url }}" class="btn-ghost">{{ ui.app.read_label }}</a>
+                {% endif %}
+              </div>
             </div>
           </article>
         {% endif %}
       {% endfor %}
+    </div>
+
+    <div class="ck-center" style="margin-top:2rem;">
+      <a href="{{ _about_url }}" class="btn-ghost">{{ ui.app.about_author_link }}</a>
     </div>
   </div>
 </section>

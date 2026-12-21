@@ -33,6 +33,7 @@
       <div class="ck-hero-header">
         <div class="ck-imprint-row">
           <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="128" height="25" class="kalpa-imprint-svg">
+          <span class="ck-brand-rel">{{ ui.app.brand_relation }}</span>
           {% if _e.badge_label %}
             <span class="ck-badge">✨ {{ _e.badge_label }}</span>
           {% endif %}
@@ -63,8 +64,9 @@
 
       <div class="ck-hero-cta">
         <div class="ck-buy-box" id="buy-box">
-          <a href="{{ _e.cta_hotmart_url }}"
+          <a href="{{ _e.cta_hotmart_url }}?sck={{ _e.book_id }}-{{ _lang }}-hero"
              data-pg-checkout
+             data-pg-sck="{{ _e.book_id }}-{{ _lang }}-hero"
              data-pg-currency="USD"
              data-pg-value="{{ _price_usd }}"
              class="btn-solid btn-block btn-lg">
@@ -72,6 +74,7 @@
           </a>
           <small class="ck-buy-note">🌎 {{ ui.app.hotmart_world_note }}</small>
           <p class="ck-micro-trust">📥 {{ ui.app.secure_checkout_note }}</p>
+          <p class="ck-micro-trust ck-screenfree-trust">🎧 {{ ui.app.screen_free_note }}</p>
         </div>
 
         <p class="ck-lead">{{ _e.ai_summary }}</p>
@@ -330,8 +333,9 @@
       <h2>{{ _e.closing_headline | default(value=section.title) }}</h2>
       {% if _e.author_quote %}<p class="ck-closing-lead">{{ _e.author_quote }}</p>{% endif %}
       <div class="ck-closing-actions">
-        <a href="{{ _e.cta_hotmart_url }}"
+        <a href="{{ _e.cta_hotmart_url }}?sck={{ _e.book_id }}-{{ _lang }}-closing"
            data-pg-checkout
+           data-pg-sck="{{ _e.book_id }}-{{ _lang }}-closing"
            data-pg-currency="USD"
            data-pg-value="{{ _price_usd }}"
            class="btn-solid btn-lg">
@@ -340,6 +344,11 @@
       </div>
       <p class="ck-micro-trust">🔒 {{ ui.legal.notice }}</p>
       <p class="ck-copy">{{ ui.footer.rights }}</p>
+      <nav class="ck-colophon" aria-label="PepaGold">
+        <a href="{{ '/en/infantil/' if _lang == 'en' else '/infantil/' }}">{{ ui.app.catalog_link_label }}</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ '/en/sobre-el-autor/' if _lang == 'en' else '/sobre-el-autor/' }}">{{ ui.app.about_author_link }}</a>
+      </nav>
     </div>
   </section>
 
@@ -351,8 +360,9 @@
         <strong>{{ section.title }}</strong>
         <span>${{ _price_usd }} USD · {{ ui.app.sticky_sub }}</span>
       </div>
-      <a href="{{ _e.cta_hotmart_url }}"
+      <a href="{{ _e.cta_hotmart_url }}?sck={{ _e.book_id }}-{{ _lang }}-sticky"
          data-pg-checkout
+         data-pg-sck="{{ _e.book_id }}-{{ _lang }}-sticky"
          data-pg-currency="USD"
          data-pg-value="{{ _price_usd }}"
          class="btn-solid ck-sticky-btn">

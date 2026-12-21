@@ -35,6 +35,7 @@ def main() -> None:
 
     register_pair("/", "/en/")
     register_pair("/infantil/", "/en/infantil/")
+    register_pair("/sobre-el-autor/", "/en/sobre-el-autor/")
 
     tmap = catalog.get("translation_map", {})
     for group_key in ("books", "stories"):

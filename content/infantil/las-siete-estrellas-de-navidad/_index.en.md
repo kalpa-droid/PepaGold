@@ -167,6 +167,10 @@ question = "How do I get the PDF and audiobook?"
 answer = "Delivery is instant via email right after checkout on Hotmart. You get direct access to the 56-page printable PDF (US Letter & A4 compatible) and all 10 audiobook tracks."
 
 [[extra.faqs]]
+question = "How does a screen-free book work as a digital download?"
+answer = "Parents download and print the PDF once, then play the audiobook via the link or QR code with the screen turned off—so children read, talk, and color on real paper without looking at a device."
+
+[[extra.faqs]]
 question = "Is there a guarantee?"
 answer = "Yes—you are protected by an unconditional 7-day money-back guarantee through Hotmart."
 

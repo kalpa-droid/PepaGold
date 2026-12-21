@@ -1,4 +1,4 @@
-{# story_body.html — Shared full-screen Story Reader + Audio Player + Family Guide #}
+{# story_body.html — Shared full-screen Story Reader + Audio Player + Family Guide + Collection Bridge #}
 {% set _s = story_page %}
 {% set _e = _s.extra %}
 {% set _lang = lang | default(value="es") %}
@@ -10,9 +10,14 @@
   {% endif %}
 {% endfor %}
 
-{% set _book_buy_url = _parent_book.url if _parent_book else "/" %}
+{% set _book_buy_url = _parent_book.url if _parent_book else ("/en/infantil/el-regalo-de-la-vida/" if _lang == "en" else "/infantil/el-regalo-de-la-vida/") %}
 {% set _sample_pdf_url = _parent_book.sample_download_url if _parent_book else "/samples/muestra-el-regalo-de-la-vida-es.pdf" %}
 {% set _price_usd = _parent_book.price_usd_formatted if _parent_book else "21.00" %}
+{% set _pack_img = ("/img/" ~ _e.book_id ~ "/" ~ _lang ~ "/pack-mockup.webp") %}
+{% set _age_range = _parent_book.age_range if _parent_book else ("Ages 4 to 9" if _lang == "en" else "De 4 a 9 años") %}
+{% set _reading_format = _parent_book.reading_format if _parent_book else "" %}
+{% set _catalog_url = "/en/infantil/" if _lang == "en" else "/infantil/" %}
+{% set _about_url = "/en/sobre-el-autor/" if _lang == "en" else "/sobre-el-autor/" %}
 {% set _base_book_path = ("/en/" if _lang == "en" else "/") ~ _e.universe ~ "/" ~ _e.book_id ~ "/" %}
 
 <div class="reader-shell"
@@ -21,12 +26,36 @@
      data-book-title="{{ _e.book_title }}"
      data-cover="{{ _e.cover_image }}">
 
+  {% if is_home_reader is defined and is_home_reader %}
+  <aside class="welcome-banner" aria-label="{{ ui.app.welcome_eyebrow }}">
+    <div class="welcome-copy">
+      <span class="welcome-eyebrow">{{ ui.app.welcome_eyebrow }}</span>
+      <h2 class="welcome-title">{{ ui.app.welcome_title }}</h2>
+      <p class="welcome-body">{{ ui.app.welcome_body }}</p>
+      <ul class="welcome-pills">
+        <li>📖 {{ ui.app.pill_stories }}</li>
+        <li>🎨 {{ ui.app.pill_coloring }}</li>
+        <li>🎧 {{ ui.app.pill_audio }}</li>
+      </ul>
+    </div>
+    <div class="welcome-actions">
+      <a href="{{ _book_buy_url }}" class="btn-solid" data-pg-origin="home-welcome">
+        {{ ui.app.welcome_primary_btn }} — ${{ _price_usd }} USD
+      </a>
+      <a href="{{ _catalog_url }}" class="btn-ghost" data-open-drawer>
+        {{ ui.app.welcome_secondary_btn }}
+      </a>
+    </div>
+  </aside>
+  {% endif %}
+
   <section class="reader-hero">
     <div class="reader-imprint">
       <img src="/img/brand/kalpagrafica-logo.svg" alt="Editorial Kalpagráfica" width="110" height="22" class="kalpa-imprint-svg">
+      <span class="reader-brand-rel">{{ ui.app.brand_relation }}</span>
     </div>
     <div class="reader-hero-meta">
-      <a href="{{ _book_buy_url }}" class="reader-book-chip">{{ _e.book_title }}</a>
+      <a href="{{ _book_buy_url }}" class="reader-book-chip" data-pg-origin="story-chip-{{ _e.story_id }}">{{ _e.book_title }}</a>
       <span class="reader-dot" aria-hidden="true">·</span>
       <span class="reader-badge">{{ ui.app.story_word }} {{ _e.story_num }} · {{ _e.value_pill }}</span>
     </div>
@@ -93,6 +122,29 @@
     </section>
 
     <section class="reader-footer-cta">
+      <div class="end-buy-card">
+        <a href="{{ _book_buy_url }}" class="end-buy-pack" data-pg-origin="story-end-{{ _e.story_id }}">
+          <img src="{{ _pack_img }}" alt="{{ _e.book_title }}" width="168" height="168" loading="lazy">
+        </a>
+        <div class="end-buy-copy">
+          <img src="/img/brand/kalpagrafica-logo-light.svg" alt="Editorial Kalpagráfica" width="124" height="24" class="end-kalpa-logo">
+          <span class="end-buy-eyebrow">{{ ui.app.end_collection_eyebrow }}</span>
+          <h2>{{ _e.book_title }}</h2>
+          {% if _reading_format %}
+            <p class="end-buy-format">{{ _age_range }} · {{ _reading_format }}</p>
+          {% endif %}
+          <p>{{ ui.app.end_collection_summary }}</p>
+        </div>
+        <div class="end-buy-actions">
+          <a href="{{ _book_buy_url }}" class="btn-solid btn-lg" data-pg-origin="story-end-{{ _e.story_id }}">
+            {{ ui.app.end_cta_btn }} — ${{ _price_usd }} USD
+          </a>
+          <a href="{{ _sample_pdf_url }}" class="end-sample-link" download data-pg-lead>
+            ↓ {{ ui.app.sample_btn }}
+          </a>
+        </div>
+      </div>
+
       <div class="story-pager">
         {% if _e.prev_slug %}
           <a href="{{ _base_book_path }}{{ _e.prev_slug }}/" class="pager-btn pager-prev">
@@ -111,21 +163,13 @@
         {% endif %}
       </div>
 
-      <div class="end-buy-card">
-        <div class="end-buy-copy">
-          <img src="/img/brand/kalpagrafica-logo-light.svg" alt="Editorial Kalpagráfica" width="124" height="24" class="end-kalpa-logo">
-          <h2>{{ ui.app.end_cta_title }}</h2>
-          <p>{{ ui.app.end_cta_body }}</p>
-        </div>
-        <div class="end-buy-actions">
-          <a href="{{ _book_buy_url }}" class="btn-solid btn-lg">
-            {{ ui.app.end_cta_btn }} — ${{ _price_usd }} USD
-          </a>
-          <a href="{{ _sample_pdf_url }}" class="btn-ghost" download data-pg-lead>
-            {{ ui.app.sample_btn }}
-          </a>
-        </div>
-      </div>
+      <nav class="reader-colophon" aria-label="PepaGold">
+        <span>{{ ui.app.brand_relation }}</span>
+        <span aria-hidden="true">·</span>
+        <a href="{{ _catalog_url }}">{{ ui.app.catalog_link_label }}</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ _about_url }}">{{ ui.app.about_author_link }}</a>
+      </nav>
     </section>
   </div>
 

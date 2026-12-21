@@ -118,9 +118,17 @@
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibís un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
+                "text": "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibes un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
               },
               "name": "¿Cómo recibo el material después de la compra?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "El adulto utiliza su celular o computadora una sola vez para descargar e imprimir el PDF A4 (o las páginas de esa noche). Durante el ritual de lectura, los niños leen y colorean sobre papel real y escuchan la narración del audiolibro con la pantalla apagada."
+              },
+              "name": "¿Cómo funciona la propuesta «sin pantallas» si la entrega es digital?"
             },
             {
               "@type": "Question",
@@ -355,6 +363,14 @@
                 "text": "La entrega es 100 % digital e inmediata por correo electrónico tras completar el pago en Hotmart. Incluye el PDF imprimible A4 de 56 páginas y las 10 pistas de audio."
               },
               "name": "¿Cómo recibo el PDF y el audiolibro?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La descarga digital es únicamente para el adulto: imprimes el PDF A4 en casa y pones a reproducir el audiolibro desde el enlace o código QR dejando la pantalla apagada, para que los niños lean, conversen y coloreen en papel."
+              },
+              "name": "¿Cómo funciona la experiencia «sin pantallas» si se descarga por internet?"
             },
             {
               "@type": "Question",
@@ -597,6 +613,14 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
+                  "text": "Only the parent uses a device once to download and print the PDF pages. At bedtime, children read and color on real paper and listen to the warm audiobook narration with the screen turned off."
+                },
+                "name": "How is it a screen-free experience if delivery is digital?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
                   "text": "You're covered by an unconditional 7-day guarantee through Hotmart. If you feel the book and audiobook didn't bring warmth to your children's evening routine, request a full 100% refund with no hassle."
                 },
                 "name": "What if it isn't the right fit for my family?"
@@ -831,6 +855,14 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
+                  "text": "Parents download and print the PDF once, then play the audiobook via the link or QR code with the screen turned off—so children read, talk, and color on real paper without looking at a device."
+                },
+                "name": "How does a screen-free book work as a digital download?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
                   "text": "Yes—you are protected by an unconditional 7-day money-back guarantee through Hotmart."
                 },
                 "name": "Is there a guarantee?"
@@ -1059,9 +1091,17 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibís un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
+                  "text": "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibes un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
                 },
                 "name": "¿Cómo recibo el material después de la compra?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "El adulto utiliza su celular o computadora una sola vez para descargar e imprimir el PDF A4 (o las páginas de esa noche). Durante el ritual de lectura, los niños leen y colorean sobre papel real y escuchan la narración del audiolibro con la pantalla apagada."
+                },
+                "name": "¿Cómo funciona la propuesta «sin pantallas» si la entrega es digital?"
               },
               {
                 "@type": "Question",
@@ -1296,6 +1336,14 @@
                   "text": "La entrega es 100 % digital e inmediata por correo electrónico tras completar el pago en Hotmart. Incluye el PDF imprimible A4 de 56 páginas y las 10 pistas de audio."
                 },
                 "name": "¿Cómo recibo el PDF y el audiolibro?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La descarga digital es únicamente para el adulto: imprimes el PDF A4 en casa y pones a reproducir el audiolibro desde el enlace o código QR dejando la pantalla apagada, para que los niños lean, conversen y coloreen en papel."
+                },
+                "name": "¿Cómo funciona la experiencia «sin pantallas» si se descarga por internet?"
               },
               {
                 "@type": "Question",
@@ -1542,6 +1590,14 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
+                      "text": "Only the parent uses a device once to download and print the PDF pages. At bedtime, children read and color on real paper and listen to the warm audiobook narration with the screen turned off."
+                    },
+                    "name": "How is it a screen-free experience if delivery is digital?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
                       "text": "You're covered by an unconditional 7-day guarantee through Hotmart. If you feel the book and audiobook didn't bring warmth to your children's evening routine, request a full 100% refund with no hassle."
                     },
                     "name": "What if it isn't the right fit for my family?"
@@ -1771,6 +1827,14 @@
                       "text": "Delivery is instant via email right after checkout on Hotmart. You get direct access to the 56-page printable PDF (US Letter & A4 compatible) and all 10 audiobook tracks."
                     },
                     "name": "How do I get the PDF and audiobook?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Parents download and print the PDF once, then play the audiobook via the link or QR code with the screen turned off—so children read, talk, and color on real paper without looking at a device."
+                    },
+                    "name": "How does a screen-free book work as a digital download?"
                   },
                   {
                     "@type": "Question",
@@ -2010,9 +2074,17 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibís un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
+                      "text": "La entrega es 100 % inmediata. Apenas se confirma el pago en Hotmart, recibes un correo electrónico con acceso directo para descargar el PDF completo de 56 páginas y las 10 pistas del audiolibro."
                     },
                     "name": "¿Cómo recibo el material después de la compra?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "El adulto utiliza su celular o computadora una sola vez para descargar e imprimir el PDF A4 (o las páginas de esa noche). Durante el ritual de lectura, los niños leen y colorean sobre papel real y escuchan la narración del audiolibro con la pantalla apagada."
+                    },
+                    "name": "¿Cómo funciona la propuesta «sin pantallas» si la entrega es digital?"
                   },
                   {
                     "@type": "Question",
@@ -2247,6 +2319,14 @@
                       "text": "La entrega es 100 % digital e inmediata por correo electrónico tras completar el pago en Hotmart. Incluye el PDF imprimible A4 de 56 páginas y las 10 pistas de audio."
                     },
                     "name": "¿Cómo recibo el PDF y el audiolibro?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "La descarga digital es únicamente para el adulto: imprimes el PDF A4 en casa y pones a reproducir el audiolibro desde el enlace o código QR dejando la pantalla apagada, para que los niños lean, conversen y coloreen en papel."
+                    },
+                    "name": "¿Cómo funciona la experiencia «sin pantallas» si se descarga por internet?"
                   },
                   {
                     "@type": "Question",

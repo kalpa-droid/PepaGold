@@ -76,6 +76,14 @@
     {% endif %}
     {% if _en_url %}<link rel="alternate" hreflang="en" href="{{ config.base_url }}{{ _en_url }}">{% endif %}
   {% endif %}
+{% elif page and page.slug == "sobre-el-autor" %}
+  <link rel="alternate" hreflang="es" href="{{ config.base_url }}/sobre-el-autor/">
+  <link rel="alternate" hreflang="en" href="{{ config.base_url }}/en/sobre-el-autor/">
+  <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}/sobre-el-autor/">
+{% elif current_path is defined and (current_path == "/infantil/" or current_path == "/en/infantil/") %}
+  <link rel="alternate" hreflang="es" href="{{ config.base_url }}/infantil/">
+  <link rel="alternate" hreflang="en" href="{{ config.base_url }}/en/infantil/">
+  <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}/infantil/">
 {% else %}
   <link rel="alternate" hreflang="es" href="{{ config.base_url }}/">
   <link rel="alternate" hreflang="en" href="{{ config.base_url }}/en/">

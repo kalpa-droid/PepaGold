@@ -293,4 +293,54 @@
     stickyIo.observe(heroBuyBox);
     if (closingCta) stickyIo.observe(closingCta);
   }
+
+  // 8. Drawer trigger links ([data-open-drawer]) — keeps crawlable /infantil/ fallback for non-JS crawlers
+  var openDrawerLinks = Array.prototype.slice.call(document.querySelectorAll("[data-open-drawer]"));
+  openDrawerLinks.forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      if (drawer && backdrop) {
+        e.preventDefault();
+        openDrawer();
+      }
+    });
+  });
+
+  // 9. Privacy-first Funnel Attribution for Hotmart (src & sck via sessionStorage, zero cookies / zero pixels)
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var extSrc = params.get("src") || "";
+    if (!extSrc) {
+      var utmParts = [params.get("utm_source"), params.get("utm_medium"), params.get("utm_campaign")]
+        .filter(Boolean)
+        .join("-");
+      if (utmParts) extSrc = utmParts;
+    }
+    if (extSrc) {
+      sessionStorage.setItem("pg_ext_src", extSrc.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64));
+    }
+
+    var originLinks = Array.prototype.slice.call(document.querySelectorAll("[data-pg-origin]"));
+    originLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        var orig = link.getAttribute("data-pg-origin") || "";
+        if (orig) {
+          try { sessionStorage.setItem("pg_int_origin", orig.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48)); } catch (err) {}
+        }
+      });
+    });
+
+    var checkoutBtns = Array.prototype.slice.call(document.querySelectorAll("a[data-pg-checkout]"));
+    if (checkoutBtns.length) {
+      var savedSrc = sessionStorage.getItem("pg_ext_src") || "";
+      var savedOrigin = sessionStorage.getItem("pg_int_origin") || "";
+      checkoutBtns.forEach(function (btn) {
+        var baseSck = btn.getAttribute("data-pg-sck") || "checkout";
+        var fullSck = savedOrigin ? (baseSck + "__" + savedOrigin) : baseSck;
+        var u = new URL(btn.href);
+        u.searchParams.set("sck", fullSck.slice(0, 80));
+        if (savedSrc) u.searchParams.set("src", savedSrc);
+        btn.href = u.toString();
+      });
+    }
+  } catch (e) {}
 })();

@@ -185,6 +185,7 @@ fn enrich_multilingual_sitemap(project_root: &Path, public_dir: &Path) -> Result
 
     register_pair("/", "/en/");
     register_pair("/infantil/", "/en/infantil/");
+    register_pair("/sobre-el-autor/", "/en/sobre-el-autor/");
 
     if let Some(tmap) = catalog.get("translation_map") {
         for group_key in ["books", "stories"] {

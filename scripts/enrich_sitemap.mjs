@@ -24,6 +24,7 @@ if (fs.existsSync(SITEMAP_PATH) && fs.existsSync(CATALOG_PATH)) {
 
     registerPair("/", "/en/");
     registerPair("/infantil/", "/en/infantil/");
+    registerPair("/sobre-el-autor/", "/en/sobre-el-autor/");
 
     const tmap = catalog.translation_map || {};
     for (const groupKey of ["books", "stories"]) {

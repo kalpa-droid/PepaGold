@@ -29,7 +29,7 @@
                 <h4>{{ book.title }}</h4>
                 <span class="drawer-book-age">{{ book.age_range }}{% if book.stories and book.stories | length > 0 %} · {{ book.stories | length }} {{ ui.app.stories_word }}{% endif %}</span>
               </div>
-              <a href="{{ book.url }}" class="drawer-book-buy">{{ ui.app.buy_edition_label }}</a>
+              <a href="{{ book.url }}" class="drawer-book-buy" data-pg-origin="drawer-{{ book.book_id }}">{{ ui.app.buy_edition_label }}</a>
             </div>
 
             {% if book.stories and book.stories | length > 0 %}

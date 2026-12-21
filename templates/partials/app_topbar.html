@@ -36,12 +36,17 @@
 {% endfor %}
 
 {% set_global _switch_url = "/" if _other_lang == "es" else "/en/" %}
-{% if _active_story_id %}
+{% if page and page.slug == "sobre-el-autor" %}
+  {% set_global _switch_url = "/sobre-el-autor/" if _other_lang == "es" else "/en/sobre-el-autor/" %}
+{% elif _active_story_id and (page and page.extra and page.extra.story_id or current_path == "/" or current_path == "/en/") %}
   {% set _pair = catalog.translation_map.stories | get(key=_active_story_id, default=false) %}
   {% if _pair %}
     {% set _target = _pair | get(key=_other_lang, default=false) %}
     {% if _target %}{% set_global _switch_url = _target %}{% endif %}
   {% endif %}
+  {% if current_path == "/" %}{% set_global _switch_url = "/en/" %}{% elif current_path == "/en/" %}{% set_global _switch_url = "/" %}{% endif %}
+{% elif section and not (section.extra and section.extra.book_id) and (current_path == "/infantil/" or current_path == "/en/infantil/") %}
+  {% set_global _switch_url = "/infantil/" if _other_lang == "es" else "/en/infantil/" %}
 {% elif _active_book_id %}
   {% set _pair = catalog.translation_map.books | get(key=_active_book_id, default=false) %}
   {% if _pair %}
@@ -101,7 +106,7 @@
         <span class="cta-short">← {{ ui.app.library_btn }}</span>
       </a>
     {% else %}
-      <a href="{{ _buy_url }}" class="topbar-cta">
+      <a href="{{ _buy_url }}" class="topbar-cta" data-pg-origin="topbar">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
         </svg>
