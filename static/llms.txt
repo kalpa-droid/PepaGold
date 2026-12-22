@@ -4,16 +4,18 @@
 Tienda: PepaGold Ebooks
 Editorial actual en catálogo: Editorial Kalpagráfica
 Base URL: https://pepagold.blog
-Total de libros: 2
+Total de libros: 3
 Total de cuentos (ES+EN): 28
 
 ## Libros disponibles (Español)
 
+- coleccion-mindy | montessori | Colección Mindy — Método de Lectura Táctil Montessori | $21.00 USD | https://pepagold.blog/montessori/coleccion-mindy/ | Checkout: https://pay.hotmart.com/N103590503V
 - el-regalo-de-la-vida | infantil | El regalo de la vida | $21.00 USD | https://pepagold.blog/infantil/el-regalo-de-la-vida/ | Checkout: https://pay.hotmart.com/H108728885M
 - las-siete-estrellas-de-navidad | infantil | Las siete estrellas de Navidad | $21.00 USD | https://pepagold.blog/infantil/las-siete-estrellas-de-navidad/ | Checkout: https://pay.hotmart.com/A109090205S
 
 ## Books Available (English)
 
+* coleccion-mindy | Mindy Collection — Spanish Montessori Tactile Reading System | $21.00 USD | https://pepagold.blog/en/montessori/coleccion-mindy/ | Checkout: https://pay.hotmart.com/N103590503V
 * el-regalo-de-la-vida | The Gift of Life | $21.00 USD | https://pepagold.blog/en/infantil/el-regalo-de-la-vida/ | Checkout: https://pay.hotmart.com/D108738252Y
 * las-siete-estrellas-de-navidad | The Seven Stars of Christmas | $21.00 USD | https://pepagold.blog/en/infantil/las-siete-estrellas-de-navidad/ | Checkout: https://pay.hotmart.com/P109091093Q
 

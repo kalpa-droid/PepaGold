@@ -48,6 +48,9 @@ pub struct CompiledBook {
     pub author: String,
     pub publisher: Option<String>,
     pub publisher_logo: Option<String>,
+    pub interactive_url: Option<String>,
+    pub interactive_label: Option<String>,
+    pub collection_tag: Option<String>,
     pub age_range: String,
     pub reading_format: String,
     pub pages_count: u32,
@@ -136,6 +139,11 @@ fn jsonld_book(
     locale: &str,
 ) -> Value {
     let publisher_name = fm.extra.publisher.as_deref().unwrap_or(default_publisher);
+    let (min_age, max_age) = match fm.extra.universe.as_str() {
+        "montessori" => (3, 7),
+        "juvenil" => (13, 18),
+        _ => (4, 9),
+    };
     json!({
         "@context": "https://schema.org",
         "@type": "Book",
@@ -156,8 +164,8 @@ fn jsonld_book(
         "inLanguage": locale,
         "audience": {
             "@type": "PeopleAudience",
-            "suggestedMinAge": 4,
-            "suggestedMaxAge": 9,
+            "suggestedMinAge": min_age,
+            "suggestedMaxAge": max_age,
         },
     })
 }
@@ -297,6 +305,8 @@ fn assemble_jsonld(
         ("infantil", "en") => "Children's Stories",
         ("infantil", _) => "Cuentos Infantiles",
         ("juvenil", "en") => "Young Adult",
+        ("montessori", "en") => "Montessori Literacy",
+        ("montessori", _) => "Lectoescritura Montessori",
         ("juvenil", _) => "Universo Juvenil",
         (other, _) => other,
     };
@@ -495,6 +505,9 @@ fn book_to_json(b: &CompiledBook) -> Value {
         "author": b.author,
         "publisher": b.publisher,
         "publisher_logo": b.publisher_logo,
+        "interactive_url": b.interactive_url,
+        "interactive_label": b.interactive_label,
+        "collection_tag": b.collection_tag,
         "price_ars": b.price_ars_formatted,
         "price_usd": b.price_usd_formatted,
         "price_ars_formatted": b.price_ars_formatted,
@@ -535,8 +548,10 @@ fn build_categories_json(books: &[CompiledBook], lang: &str) -> Value {
         .map(|(cat_id, mut cat_books)| {
             cat_books.sort_by_key(|b| (b.weight, b.slug.clone()));
             let label = match (cat_id.as_str(), lang) {
-                ("infantil", "en") => "Children's Stories (Ages 4–9)",
-                ("infantil", _) => "Cuentos Infantiles (4 a 9 años)",
+                ("infantil", "en") => "Children's Stories & Audiobooks (Ages 4–9)",
+                ("infantil", _) => "Cuentos y Audiolibros (4 a 9 años)",
+                ("montessori", "en") => "Montessori Tactile Literacy (Ages 3–7)",
+                ("montessori", _) => "Lectoescritura Montessori (3 a 7 años)",
                 ("juvenil", "en") => "Young Adult (+13)",
                 ("juvenil", _) => "Novela Juvenil (+13 años)",
                 (other, _) => other,
@@ -695,6 +710,9 @@ pub fn compile_manifest(
                                 author: fm.extra.author.clone(),
                                 publisher: fm.extra.publisher.clone(),
                                 publisher_logo: fm.extra.publisher_logo.clone(),
+                                interactive_url: fm.extra.interactive_url.clone(),
+                                interactive_label: fm.extra.interactive_label.clone(),
+                                collection_tag: fm.extra.collection_tag.clone(),
                                 age_range: fm.extra.age_range.clone(),
                                 reading_format: fm.extra.reading_format.clone(),
                                 pages_count: fm.extra.pages_count,

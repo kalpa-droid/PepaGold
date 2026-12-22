@@ -167,6 +167,38 @@ pub struct BookExtra {
     pub publisher: Option<String>,
     #[serde(default)]
     pub publisher_logo: Option<String>,
+    #[serde(default)]
+    pub interactive_url: Option<String>,
+    #[serde(default)]
+    pub interactive_label: Option<String>,
+    #[serde(default)]
+    pub collection_logo: Option<String>,
+    #[serde(default)]
+    pub mascota_image: Option<String>,
+    #[serde(default)]
+    pub collection_tag: Option<String>,
+    #[serde(default)]
+    pub quick_pills: Option<Vec<String>>,
+    #[serde(default)]
+    pub pillars: Option<Vec<PillarItem>>,
+    #[serde(default)]
+    pub testimonials: Option<Vec<TestimonialItem>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PillarItem {
+    #[serde(default)]
+    pub icon: Option<String>,
+    pub title: String,
+    pub description: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TestimonialItem {
+    pub quote: String,
+    pub author: String,
+    #[serde(default)]
+    pub role: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -584,6 +616,14 @@ mod tests {
             intro_audio_file: None,
             publisher: None,
             publisher_logo: None,
+            interactive_url: None,
+            interactive_label: None,
+            collection_logo: None,
+            mascota_image: None,
+            collection_tag: None,
+            quick_pills: None,
+            pillars: None,
+            testimonials: None,
         }
     }
 
@@ -1069,6 +1109,8 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
             ("public/en/infantil/el-regalo-de-la-vida/index.html", "https://pay.hotmart.com/D108738252Y", "The Gift of Life"),
             ("public/infantil/las-siete-estrellas-de-navidad/index.html", "https://pay.hotmart.com/A109090205S", "Las siete estrellas de Navidad"),
             ("public/en/infantil/las-siete-estrellas-de-navidad/index.html", "https://pay.hotmart.com/P109091093Q", "The Seven Stars of Christmas"),
+            ("public/montessori/coleccion-mindy/index.html", "https://pay.hotmart.com/N103590503V", "Colección Mindy"),
+            ("public/en/montessori/coleccion-mindy/index.html", "https://pay.hotmart.com/N103590503V", "Mindy Collection"),
         ];
         for (rel, hotmart_url, title) in expected {
             let html = std::fs::read_to_string(project_root.join(rel))
@@ -1092,15 +1134,18 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
             .expect("static/llms.txt debe existir: corri --pre-build antes de cargo test");
         assert!(llms_txt.contains("el-regalo-de-la-vida"), "llms.txt debe listar el-regalo-de-la-vida");
         assert!(llms_txt.contains("las-siete-estrellas-de-navidad"), "llms.txt debe listar las-siete-estrellas-de-navidad");
+        assert!(llms_txt.contains("coleccion-mindy"), "llms.txt debe listar coleccion-mindy");
         let book_lines: Vec<&str> = llms_txt.lines().filter(|l| l.starts_with("- ")).collect();
-        assert_eq!(book_lines.len(), 2, "llms.txt debe listar 2 libros ES, obtuvo {}", book_lines.len());
+        assert_eq!(book_lines.len(), 3, "llms.txt debe listar 3 libros ES, obtuvo {}", book_lines.len());
 
         let llms_full = std::fs::read_to_string(project_root.join("static/llms-full.txt"))
             .expect("static/llms-full.txt debe existir: corri --pre-build antes de cargo test");
         assert!(llms_full.contains("El regalo de la vida"), "llms-full.txt debe contener El regalo de la vida");
         assert!(llms_full.contains("Las siete estrellas de Navidad"), "llms-full.txt debe contener Las siete estrellas de Navidad");
+        assert!(llms_full.contains("Colección Mindy"), "llms-full.txt debe contener Colección Mindy");
         assert!(llms_full.contains("The Gift of Life"), "llms-full.txt debe contener The Gift of Life");
         assert!(llms_full.contains("The Seven Stars of Christmas"), "llms-full.txt debe contener The Seven Stars of Christmas");
+        assert!(llms_full.contains("Mindy Collection"), "llms-full.txt debe contener Mindy Collection");
         assert!(llms_full.contains("21.00"), "llms-full.txt debe contener precio USD 21.00");
 
         let catalog_json = std::fs::read_to_string(project_root.join("static/catalog.json"))
@@ -1109,13 +1154,13 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
             .expect("static/catalog.json debe ser JSON válido");
         let books = catalog.get("books").and_then(|b| b.as_array())
             .expect("catalog.json debe tener campo 'books' como array");
-        assert_eq!(books.len(), 2, "catalog.json debe tener 2 libros ES, obtuvo {}", books.len());
+        assert_eq!(books.len(), 3, "catalog.json debe tener 3 libros ES, obtuvo {}", books.len());
         let books_en = catalog
             .get("books_by_lang")
             .and_then(|m| m.get("en"))
             .and_then(|b| b.as_array())
             .expect("catalog.json debe tener books_by_lang.en");
-        assert_eq!(books_en.len(), 2, "books_by_lang.en debe tener 2 libros bilingües");
+        assert_eq!(books_en.len(), 3, "books_by_lang.en debe tener 3 libros bilingües");
         let story_map = catalog
             .get("translation_map")
             .and_then(|m| m.get("stories"))

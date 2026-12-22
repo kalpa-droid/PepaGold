@@ -51,6 +51,13 @@
                   </li>
                 {% endfor %}
               </ul>
+            {% elif book.interactive_url %}
+              <ul class="drawer-mindy-links">
+                <li><a href="{{ book.interactive_url }}#manos">🖐️ {% if _lang == "en" %}Syllabic Hands A–Z{% else %}Manos Silábicas A–Z{% endif %}</a></li>
+                <li><a href="{{ book.interactive_url }}#memoria">🃏 {% if _lang == "en" %}Memory Card Deck{% else %}Memotest Baraja Real{% endif %}</a></li>
+                <li><a href="{{ book.interactive_url }}#dedos">🎯 {% if _lang == "en" %}5 Fingers Match{% else %}Los 5 Dedos{% endif %}</a></li>
+                <li><a href="{{ book.interactive_url }}#murales">🖼️ {% if _lang == "en" %}A–Z Posters (147){% else %}Murales A–Z (147){% endif %}</a></li>
+              </ul>
             {% endif %}
           </div>
         {% endfor %}

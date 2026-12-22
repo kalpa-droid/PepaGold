@@ -36,7 +36,9 @@
                 <a href="{{ book.url }}" class="btn-solid" data-pg-origin="catalog-cta-{{ book.book_id }}">
                   {{ ui.app.buy_edition_label }} — ${{ book.price_usd_formatted }} USD
                 </a>
-                {% if book.stories and book.stories | length > 0 %}
+                {% if book.interactive_url %}
+                  <a href="{{ book.interactive_url }}" class="btn-ghost">🎮 {{ book.interactive_label | default(value=ui.app.practice_free_label) }}</a>
+                {% elif book.stories and book.stories | length > 0 %}
                   <a href="{{ book.stories[0].url }}" class="btn-ghost">{{ ui.app.read_label }}</a>
                 {% endif %}
               </div>

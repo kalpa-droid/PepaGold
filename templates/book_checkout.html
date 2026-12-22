@@ -17,7 +17,9 @@
 {% endfor %}
 
 {% set _price_usd = _libro.price_usd_formatted if _libro else "21.00" %}
-{% set _first_story_url = (_libro.stories[0].url if (_libro and _libro.stories and _libro.stories | length > 0) else ("/en/" if _lang == "en" else "/")) %}
+{% set _has_interactive = _e.interactive_url is defined and _e.interactive_url %}
+{% set _first_story_url = _e.interactive_url if _has_interactive else (_libro.stories[0].url if (_libro and _libro.stories and _libro.stories | length > 0) else ("/en/" if _lang == "en" else "/")) %}
+{% set _first_action_label = (_e.interactive_label | default(value=ui.app.practice_free_label)) if _has_interactive else ui.app.back_to_story %}
 
 <div data-pg-view-content
      data-pg-content-ids="{{ _e.book_id }}"
@@ -27,11 +29,16 @@
 
 <div class="checkout-page">
 
-  <!-- 1. HERO DE CONVERSIÓN DIRECTA (Optimizado post-clic móvil Meta Ads: Pack + Chips + Precio $21 USD arriba sin scroll) -->
+  <!-- 1. HERO DE CONVERSIÓN DIRECTA (Pack + Precio + Formato Digital Imprimible + Acción Gratuita) -->
   <section class="ck-hero">
     <div class="ck-container ck-hero-grid">
       <div class="ck-hero-header">
-        {% if _e.badge_label %}
+        {% if _e.collection_logo %}
+          <div class="ck-collection-brand">
+            <img src="{{ _e.collection_logo }}" alt="{{ section.title }}" width="132" height="48" class="ck-mindy-logo">
+            {% if _e.badge_label %}<span class="ck-badge">✨ {{ _e.badge_label }}</span>{% endif %}
+          </div>
+        {% elif _e.badge_label %}
           <div class="ck-imprint-row">
             <span class="ck-badge">✨ {{ _e.badge_label }}</span>
           </div>
@@ -41,9 +48,15 @@
         <p class="ck-format-line">{{ _e.reading_format }}</p>
 
         <ul class="ck-quick-pills">
-          <li>📖 {{ ui.app.pill_stories }}</li>
-          <li>🎨 {{ ui.app.pill_coloring }}</li>
-          <li>🎧 {{ ui.app.pill_audio }}</li>
+          {% if _e.quick_pills and _e.quick_pills | length > 0 %}
+            {% for pill in _e.quick_pills %}
+              <li>{{ pill }}</li>
+            {% endfor %}
+          {% else %}
+            <li>📖 {{ ui.app.pill_stories }}</li>
+            <li>🎨 {{ ui.app.pill_coloring }}</li>
+            <li>🎧 {{ ui.app.pill_audio }}</li>
+          {% endif %}
         </ul>
       </div>
 
@@ -70,119 +83,37 @@
              class="btn-solid btn-block btn-lg">
             {{ _e.cta_label | default(value=ui.app.buy_btn) }} — ${{ _price_usd }} USD
           </a>
+          <div class="ck-digital-pill">📄 {{ ui.app.digital_format_badge }}</div>
           <small class="ck-buy-note">🌎 {{ ui.app.hotmart_world_note }}</small>
-          <p class="ck-micro-trust">📥 {{ ui.app.secure_checkout_note }}</p>
-          <p class="ck-micro-trust ck-screenfree-trust">🎧 {{ ui.app.screen_free_note }}</p>
+          {% if _has_interactive %}
+            <p class="ck-micro-trust">📥 {% if _lang == "en" %}Instant digital delivery via email · 5 Printable 300-DPI PDF Kits + 25-p. Manual · 7-day refund guarantee{% else %}Descarga digital inmediata por correo · 5 entregables PDF 300 DPI + Manual 25 págs. · Garantía de reembolso de 7 días{% endif %}</p>
+          {% else %}
+            <p class="ck-micro-trust">📥 {{ ui.app.secure_checkout_note }}</p>
+            <p class="ck-micro-trust ck-screenfree-trust">🎧 {{ ui.app.screen_free_note }}</p>
+          {% endif %}
         </div>
 
         <p class="ck-lead">{{ _e.ai_summary }}</p>
 
         <div class="ck-hero-secondary">
-          <a href="{{ _first_story_url }}" class="btn-ghost">← {{ ui.app.back_to_story }}</a>
-          <a href="{{ _e.sample_download_url }}" class="btn-ghost" download data-pg-lead>↓ {{ ui.app.sample_btn }}</a>
+          <a href="{{ _first_story_url }}" class="btn-ghost">{% if _has_interactive %}🎮 {{ _first_action_label }}{% else %}← {{ _first_action_label }}{% endif %}</a>
+          <a href="#look-inside-section" class="btn-ghost">{{ ui.app.look_inside_jump }}</a>
+          <a href="{{ _e.sample_download_url }}" class="btn-ghost" download data-pg-lead>↓ {% if _has_interactive %}{% if _lang == "en" %}Download free A4 print sample (Letter A + 15 cards){% else %}Descargar muestra A4 gratis (Letra A + 15 fichas){% endif %}{% else %}{{ ui.app.sample_btn }}{% endif %}</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. EL RITUAL NOCTURNO + VIDEO / INTRODUCCIÓN -->
-  {% if _e.hero_hook %}
-  <section class="ck-section ck-alt">
-    <div class="ck-container ck-narrow ck-center">
-      <h2>{{ _e.hero_hook }}</h2>
-      <p class="ck-section-sub">{{ _e.hero_hook_body }}</p>
-
-      {% if _e.preview_video_file %}
-        <div class="ck-video-wrap">
-          <video controls preload="none" poster="{{ _e.preview_video_poster | default(value=_e.cover_image) }}" width="1280" height="720">
-            <source src="{{ _e.preview_video_file }}" type="video/mp4">
-          </video>
-        </div>
-      {% endif %}
-
-      <div class="ck-value-callout">
-        <h3>{{ _e.hero_value_title }}</h3>
-        <p>{{ _e.hero_value_body }}</p>
-      </div>
-    </div>
-  </section>
-  {% endif %}
-
-  <!-- 3. PERSONAJES (Localizados ES / EN) -->
-  {% if _e.characters and _e.characters | length > 0 %}
-  <section class="ck-section">
-    <div class="ck-container">
-      <div class="ck-head">
-        <span class="ck-eyebrow">{{ ui.app.characters_eyebrow }}</span>
-        <h2>{{ ui.app.characters_title }}</h2>
-      </div>
-      <div class="ck-char-grid">
-        {% for ch in _e.characters %}
-          <article class="ck-char-card">
-            <img src="{{ ch.image }}" alt="{{ ch.name }}" width="160" height="160" loading="lazy">
-            <h3>{{ ch.name }}</h3>
-            <p>{{ ch.description }}</p>
-          </article>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-  {% endif %}
-
-  <!-- 4. VALUE STACK (6 ENTREGABLES) + TABLA RESUMEN -->
-  <section class="ck-section ck-alt">
-    <div class="ck-container">
-      <div class="ck-head">
-        <span class="ck-eyebrow">{{ ui.app.edition_contents_eyebrow }}</span>
-        <h2>{{ ui.app.edition_contents_title }}</h2>
-        <p class="ck-section-sub">{{ ui.app.edition_contents_sub }}</p>
-      </div>
-
-      <div class="ck-stack-grid">
-        {% for item in _e.value_stack %}
-          <article class="ck-stack-card">
-            <span class="ck-stack-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.description }}</p>
-          </article>
-        {% endfor %}
-      </div>
-
-      {% if _e.summary_rows and _e.summary_rows | length > 0 %}
-        <div class="ck-table-wrap">
-          <h3 class="ck-table-title">{{ ui.app.edition_table_title }}</h3>
-          <table class="ck-table">
-            <thead>
-              <tr>
-                <th>{{ ui.app.col_item }}</th>
-                <th>{{ ui.app.col_detail }}</th>
-                <th>{{ ui.app.col_benefit }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for row in _e.summary_rows %}
-                <tr{% if loop.last %} class="is-highlight"{% endif %}>
-                  <td><strong>{{ row.item }}</strong></td>
-                  <td>{{ row.detail }}</td>
-                  <td>{{ row.benefit }}</td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      {% endif %}
-    </div>
-  </section>
-
-  <!-- 5. PÁGINAS DE MUESTRA ÓPTIMAS (Grilla grande 2x2 sin estirar + Zoom Lightbox + Audios) -->
-  <section class="ck-section">
+  <!-- 2. MUESTRA REAL POR DENTRO (Puesto #2 justo debajo del Hero: Páginas reales + Audios + Muestra PDF) -->
+  <section class="ck-section ck-alt" id="look-inside-section">
     <div class="ck-container">
       <div class="ck-head">
         <span class="ck-eyebrow">{{ ui.app.preview_eyebrow }}</span>
-        <h2>{{ ui.app.preview_title }}</h2>
+        <h2>{% if _has_interactive %}{% if _lang == "en" %}Explore the 5 real printable deliverables inside{% else %}Mira por dentro los 5 entregables reales listos para imprimir{% endif %}{% else %}{{ ui.app.preview_title }}{% endif %}</h2>
         <p class="ck-section-sub">{{ ui.app.preview_sub }}</p>
       </div>
 
+      {% if _e.intro_audio_file or _e.sample_audio_file %}
       <div class="ck-audio-grid">
         {% if _e.intro_audio_file %}
           <div class="ck-audio-card">
@@ -203,6 +134,7 @@
           </div>
         {% endif %}
       </div>
+      {% endif %}
 
       {% if _e.preview_carousel and _e.preview_carousel | length > 0 %}
         <div class="ck-sample-grid" id="sample-gallery">
@@ -255,14 +187,134 @@
 
       <div class="ck-sample-bar">
         <a href="{{ _e.sample_download_url }}" class="btn-solid" download data-pg-lead>
-          ↓ {{ ui.app.sample_btn }}
+          ↓ {% if _has_interactive %}{% if _lang == "en" %}Download free A4 print sample (Letter A + 15 cards){% else %}Descargar muestra A4 gratis (Letra A + 15 fichas){% endif %}{% else %}{{ ui.app.sample_btn }}{% endif %}
         </a>
         <a href="{{ _first_story_url }}" class="btn-ghost">
-          📖 {{ ui.app.read_label }}
+          {% if _has_interactive %}🎮 {{ _first_action_label }}{% else %}📖 {{ ui.app.read_label }}{% endif %}
         </a>
       </div>
     </div>
   </section>
+
+  <!-- 3. VALUE STACK (ENTREGABLES) + TABLA RESUMEN -->
+  <section class="ck-section">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow">{{ ui.app.edition_contents_eyebrow }}</span>
+        <h2>{{ ui.app.edition_contents_title }}</h2>
+        <p class="ck-section-sub">{{ ui.app.edition_contents_sub }}</p>
+      </div>
+
+      <div class="ck-stack-grid">
+        {% for item in _e.value_stack %}
+          <article class="ck-stack-card">
+            <span class="ck-stack-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if _e.summary_rows and _e.summary_rows | length > 0 %}
+        <div class="ck-table-wrap">
+          <h3 class="ck-table-title">{{ ui.app.edition_table_title }}</h3>
+          <table class="ck-table">
+            <thead>
+              <tr>
+                <th>{{ ui.app.col_item }}</th>
+                <th>{{ ui.app.col_detail }}</th>
+                <th>{{ ui.app.col_benefit }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in _e.summary_rows %}
+                <tr{% if loop.last %} class="is-highlight"{% endif %}>
+                  <td><strong>{{ row.item }}</strong></td>
+                  <td>{{ row.detail }}</td>
+                  <td>{{ row.benefit }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- 4. PROPUESTA PEDAGÓGICA / RITUAL + PILARES + VIDEO -->
+  {% if _e.hero_hook or (_e.pillars and _e.pillars | length > 0) %}
+  <section class="ck-section ck-alt">
+    <div class="ck-container ck-narrow ck-center">
+      {% if _e.hero_hook %}
+        <h2>{{ _e.hero_hook }}</h2>
+        <p class="ck-section-sub">{{ _e.hero_hook_body }}</p>
+      {% endif %}
+
+      {% if _e.preview_video_file %}
+        <div class="ck-video-wrap">
+          <video controls preload="none" poster="{{ _e.preview_video_poster | default(value=_e.cover_image) }}" width="1280" height="720">
+            <source src="{{ _e.preview_video_file }}" type="video/mp4">
+          </video>
+        </div>
+      {% endif %}
+
+      {% if _e.hero_value_title %}
+        <div class="ck-value-callout">
+          <h3>{{ _e.hero_value_title }}</h3>
+          <p>{{ _e.hero_value_body }}</p>
+        </div>
+      {% endif %}
+
+      {% if _e.pillars and _e.pillars | length > 0 %}
+        <div class="ck-head" style="margin-top:2rem;">
+          <span class="ck-eyebrow">{{ ui.app.pillars_eyebrow }}</span>
+          <h2>{{ ui.app.pillars_title }}</h2>
+        </div>
+        <div class="ck-pillars-grid">
+          {% for pl in _e.pillars %}
+            <article class="ck-pillar-card">
+              {% if pl.icon %}<span class="ck-pillar-ico" aria-hidden="true">{{ pl.icon }}</span>{% endif %}
+              <h3>{{ pl.title }}</h3>
+              <p>{{ pl.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if _e.mascota_image %}
+        <div class="ck-mascot-callout">
+          <img src="{{ _e.mascota_image }}" alt="Mascota Colección Mindy" width="120" height="140" loading="lazy">
+          <div>
+            <h3>{% if _lang == "en" %}Play the free Mindy interactive games before printing{% else %}Prueba gratis los 4 juegos interactivos de Mindy antes de imprimir{% endif %}</h3>
+            <p>{% if _lang == "en" %}Explore all 27 Spanish Syllabic Hands, play Memory Match with the real Infinite Pattern deck, solve the 5-Fingers phonological game, and listen to warm Spanish &amp; English voices.{% else %}Explora las 27 Manos Silábicas A–Z, juega al Memotest con la Baraja Real y su Patrón Infinito, completa los 5 dedos de cada letra y escucha la pronunciación natural en español e inglés.{% endif %}</p>
+            <p style="margin-top:0.75rem;"><a href="{{ _first_story_url }}" class="btn-solid btn-sm">🎮 {{ _first_action_label }} →</a></p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 5. PERSONAJES (Para colecciones narrativas) -->
+  {% if _e.characters and _e.characters | length > 0 %}
+  <section class="ck-section">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow">{{ ui.app.characters_eyebrow }}</span>
+        <h2>{{ ui.app.characters_title }}</h2>
+      </div>
+      <div class="ck-char-grid">
+        {% for ch in _e.characters %}
+          <article class="ck-char-card">
+            <img src="{{ ch.image }}" alt="{{ ch.name }}" width="160" height="160" loading="lazy">
+            <h3>{{ ch.name }}</h3>
+            <p>{{ ch.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
 
   <!-- 6. COLECCIÓN HERMANA (Cross-Sell Interno) -->
   {% if _companion %}
@@ -275,7 +327,9 @@
           <h3>{{ _companion.title }}</h3>
           {% if _companion.subtitle %}<p>{{ _companion.subtitle }} · {{ _companion.age_range }}</p>{% endif %}
           <div class="ck-companion-actions">
-            {% if _companion.stories and _companion.stories | length > 0 %}
+            {% if _companion.interactive_url %}
+              <a href="{{ _companion.interactive_url }}" class="btn-ghost">🎮 {{ ui.app.practice_free_label }}</a>
+            {% elif _companion.stories and _companion.stories | length > 0 %}
               <a href="{{ _companion.stories[0].url }}" class="btn-ghost">{{ ui.app.read_label }}</a>
             {% endif %}
             <a href="{{ _companion.url }}" class="btn-ghost">{{ ui.app.buy_edition_label }} — ${{ _companion.price_usd_formatted }} USD</a>
@@ -286,7 +340,27 @@
   </section>
   {% endif %}
 
-  <!-- 7. AUTOR + GARANTÍA + FAQ -->
+  <!-- 7. TESTIMONIOS REALES (Slot condicional: oculto hasta contar con reseñas verificadas) -->
+  {% if _e.testimonials and _e.testimonials | length > 0 %}
+  <section class="ck-section">
+    <div class="ck-container ck-narrow">
+      <div class="ck-head">
+        <span class="ck-eyebrow">{{ ui.app.testimonials_eyebrow }}</span>
+        <h2>{{ ui.app.testimonials_title }}</h2>
+      </div>
+      <div class="ck-pillars-grid">
+        {% for t in _e.testimonials %}
+          <article class="ck-pillar-card">
+            <p>“{{ t.quote }}”</p>
+            <h3>{{ t.author }}{% if t.role %} · {{ t.role }}{% endif %}</h3>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 8. AUTOR + GARANTÍA + FAQ -->
   <section class="ck-section">
     <div class="ck-container ck-narrow">
       <div class="ck-author-card">
@@ -331,7 +405,7 @@
     </div>
   </section>
 
-  <!-- 8. CIERRE FINAL -->
+  <!-- 9. CIERRE FINAL -->
   <section class="ck-section ck-closing" id="ck-closing-cta">
     <div class="ck-container ck-narrow ck-center">
       <img src="/img/brand/pepagold-badge.svg" alt="PepaGold Ebooks" width="44" height="44" class="closing-store-badge" loading="lazy">
@@ -346,35 +420,29 @@
            class="btn-solid btn-lg">
           {{ _e.cta_label | default(value=ui.app.buy_btn) }} — ${{ _price_usd }} USD
         </a>
+        <a href="{{ _first_story_url }}" class="btn-ghost">{% if _has_interactive %}🎮 {{ _first_action_label }}{% else %}← {{ _first_action_label }}{% endif %}</a>
       </div>
-      <p class="ck-micro-trust">🔒 {{ ui.legal.notice }}</p>
-      <p class="ck-copy">{{ ui.footer.rights }}{% if _e.publisher %} · {{ ui.app.published_by }} {{ _e.publisher }}{% endif %}</p>
-      <nav class="ck-colophon" aria-label="PepaGold Ebooks">
-        <a href="{{ '/en/infantil/' if _lang == 'en' else '/infantil/' }}">{{ ui.app.catalog_link_label }}</a>
-        <span aria-hidden="true">·</span>
-        <a href="{{ '/en/sobre-el-autor/' if _lang == 'en' else '/sobre-el-autor/' }}">{{ ui.app.about_author_link }}</a>
-      </nav>
+      <p class="ck-legal">{{ ui.legal.notice }}</p>
     </div>
   </section>
 
-  <!-- STICKY CONVERSION BAR (Móvil & Desktop al hacer scroll fuera del Hero) -->
-  <aside id="ck-sticky-bar" class="ck-sticky-bar" aria-label="{{ ui.app.buy_btn }}" hidden>
-    <div class="ck-sticky-inner">
-      <img src="{{ _e.pack_mockup_image | default(value=_e.cover_image) }}" alt="{{ section.title }}" width="44" height="44" class="ck-sticky-thumb" loading="lazy">
-      <div class="ck-sticky-meta">
-        <strong>{{ section.title }}</strong>
-        <span>${{ _price_usd }} USD · {{ ui.app.sticky_sub }}</span>
-      </div>
-      <a href="{{ _e.cta_hotmart_url }}?sck={{ _e.book_id }}-{{ _lang }}-sticky"
-         data-pg-checkout
-         data-pg-sck="{{ _e.book_id }}-{{ _lang }}-sticky"
-         data-pg-currency="USD"
-         data-pg-value="{{ _price_usd }}"
-         class="btn-solid ck-sticky-btn">
-        {{ ui.app.sticky_btn }} — ${{ _price_usd }}
-      </a>
-    </div>
-  </aside>
+</div>
 
+<!-- BARRA ADHESIVA INFERIOR -->
+<div class="ck-sticky-bar" id="ck-sticky-bar" hidden>
+  <div class="ck-sticky-inner">
+    <div class="ck-sticky-meta">
+      <strong>{{ section.title }}</strong>
+      <span>${{ _price_usd }} USD · {% if _has_interactive %}{% if _lang == "en" %}Instant download · 5-in-1 Printable PDF Kit{% else %}Descarga inmediata · Ecosistema 5 en 1 PDF{% endif %}{% else %}{{ ui.app.sticky_sub }}{% endif %}</span>
+    </div>
+    <a href="{{ _e.cta_hotmart_url }}?sck={{ _e.book_id }}-{{ _lang }}-sticky"
+       data-pg-checkout
+       data-pg-sck="{{ _e.book_id }}-{{ _lang }}-sticky"
+       data-pg-currency="USD"
+       data-pg-value="{{ _price_usd }}"
+       class="btn-solid">
+      {{ ui.app.sticky_btn }} — ${{ _price_usd }} USD
+    </a>
+  </div>
 </div>
 {% endblock %}

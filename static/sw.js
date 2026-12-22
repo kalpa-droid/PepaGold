@@ -2,14 +2,15 @@
    - HTML, CSS, JS, and catalog.json: Network-First with offline cache fallback so deploys update immediately
    - Static media (images, fonts, icons, audio, PDFs): Cache-First after first load
 */
-const CACHE_NAME = "pepagold-v3";
+const CACHE_NAME = "pepagold-v4";
 const PRECACHE_URLS = [
   "/",
   "/en/",
-  "/main.css?v=3",
-  "/js/reader.js?v=3",
-  "/js/pwa.js?v=3",
-  "/js/commerce.js?v=3",
+  "/main.css?v=4",
+  "/js/reader.js?v=4",
+  "/js/pwa.js?v=4",
+  "/js/commerce.js?v=4",
+  "/js/mindy_lab.js?v=4",
   "/catalog.json",
   "/icons/icon-192.png",
   "/icons/icon-512.png"
@@ -46,7 +47,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("/") ||
     url.pathname.endsWith(".css") ||
     url.pathname.endsWith(".js") ||
-    url.pathname === "/catalog.json";
+    url.pathname === "/catalog.json" ||
+    url.pathname === "/data/mindy-deck.json";
 
   if (isAppShellOrData) {
     event.respondWith(

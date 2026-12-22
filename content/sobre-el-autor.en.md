@@ -21,10 +21,15 @@ Our illustrated children's editions are delivered instantly via email while keep
 ## Featured Publishing Imprints
 
 ### Editorial Kalpagráfica
-An independent publishing house founded by author **José Ramiro Burgos**, currently featured on PepaGold Ebooks with two culturally adapted bilingual collections (English & Spanish) for **ages 4 to 9**:
+An independent publishing house founded by author **José Ramiro Burgos**, currently featured on PepaGold Ebooks with three bilingual collections (English & Spanish):
 
-* **[The Gift of Life](/en/infantil/el-regalo-de-la-vida/)** — 7 everyday stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 coloring pages, 7 talk guides, 7 five-minute games, and a 10-track audiobook (`$21.00 USD`).
-* **[The Seven Stars of Christmas](/en/infantil/las-siete-estrellas-de-navidad/)** — Special holiday edition with 7 Christmas stories, 35 coloring pages, guides, games, Guardian Diploma, and a 10-track audiobook (`$21.00 USD`).
+* **[The Gift of Life](/en/infantil/el-regalo-de-la-vida/)** *(Ages 4–9)* — 7 everyday stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 coloring pages, 7 talk guides, 7 five-minute games, and a 10-track audiobook (`$21.00 USD`).
+* **[The Seven Stars of Christmas](/en/infantil/las-siete-estrellas-de-navidad/)** *(Ages 4–9)* — Special holiday edition with 7 Christmas stories, 35 coloring pages, guides, games, Guardian Diploma, and a 10-track audiobook (`$21.00 USD`).
+* **[Mindy Collection — Spanish Montessori Tactile Reading System](/en/montessori/coleccion-mindy/)** *(Ages 3–7)* — 5-in-1 printable literacy kit (147 A3/A4 Mosaic posters, 28 Fold-Over keychain hands, 28 book spreads, 147 flashcards with Infinite Pattern back & 25-p. craft manual) paired with our free [Voiced Interactive Alphabet Lab](/en/montessori/coleccion-mindy/practicar/) (`$21.00 USD`).
+
+## Educators, libraries & classroom licenses
+
+Standard `$21.00 USD` editions cover personal family use at home or one-on-one tutoring. Teachers, librarians, bilingual immersion schools, and family creators interested in an evaluation copy or classroom license can reach out via our official channels.
 
 ## Upcoming collections & imprints
 

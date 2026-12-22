@@ -3,13 +3,168 @@
   "base_url": "https://pepagold.blog",
   "books": [
     {
+      "age_range": "De 3 a 7 años",
+      "audio_tracks_count": 0,
+      "author": "José Ramiro Burgos",
+      "book_id": "coleccion-mindy",
+      "collection_tag": "Ecosistema 5 en 1 · Montessori",
+      "cover_image": "/img/coleccion-mindy/shared/cover.webp",
+      "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
+      "cta_mp_ars_url": "",
+      "interactive_label": "Practicar Abecedario y 4 Juegos Gratis",
+      "interactive_url": "/montessori/coleccion-mindy/practicar/",
+      "json_ld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Book",
+          "audience": {
+            "@type": "PeopleAudience",
+            "suggestedMaxAge": 7,
+            "suggestedMinAge": 3
+          },
+          "author": {
+            "@type": "Person",
+            "name": "José Ramiro Burgos"
+          },
+          "bookFormat": "https://schema.org/EBook",
+          "description": "Colección Mindy es un sistema digital imprimible 5 en 1 de lectoescritura Montessori para niños de 3 a 7 años, publicado por Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales gigantes A3 y mosaico A4 con solape de 1 cm, 28 manos silábicas Fold-Over en llavero, 28 pliegos de libro, 147 fichas con Patrón Infinito y manual técnico de 25 páginas.",
+          "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
+          "inLanguage": "es-AR",
+          "name": "Colección Mindy — Método de Lectura Táctil Montessori",
+          "numberOfPages": 350,
+          "publisher": {
+            "@type": "Organization",
+            "name": "Editorial Kalpagráfica"
+          },
+          "url": "https://pepagold.blog/montessori/coleccion-mindy/"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "brand": {
+            "@type": "Brand",
+            "name": "Editorial Kalpagráfica"
+          },
+          "description": "Colección Mindy es un sistema digital imprimible 5 en 1 de lectoescritura Montessori para niños de 3 a 7 años, publicado por Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales gigantes A3 y mosaico A4 con solape de 1 cm, 28 manos silábicas Fold-Over en llavero, 28 pliegos de libro, 147 fichas con Patrón Infinito y manual técnico de 25 páginas.",
+          "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
+          "name": "Colección Mindy — Método de Lectura Táctil Montessori",
+          "offers": [
+            {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "price": "21.00",
+              "priceCurrency": "USD",
+              "seller": {
+                "@type": "Organization",
+                "name": "Hotmart"
+              },
+              "url": "https://pay.hotmart.com/N103590503V"
+            }
+          ],
+          "sku": "coleccion-mindy"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "item": "https://pepagold.blog/",
+              "name": "Inicio",
+              "position": 1
+            },
+            {
+              "@type": "ListItem",
+              "item": "https://pepagold.blog/montessori/",
+              "name": "Lectoescritura Montessori",
+              "position": 2
+            },
+            {
+              "@type": "ListItem",
+              "item": "https://pepagold.blog/montessori/coleccion-mindy/",
+              "name": "Colección Mindy — Método de Lectura Táctil Montessori",
+              "position": 3
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Es un ecosistema 100 % digital descargable en formato PDF de alta resolución (300 DPI) listo para imprimir en casa o en una imprenta local. No hay envío físico ni demoras de correo: apenas confirmas el pago en Hotmart recibes acceso inmediato a los 5 entregables."
+              },
+              "name": "¿Es un producto físico enviado a domicilio o una descarga digital?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Además de los 147 archivos A3 nativos, incluimos la versión Mosaico A4 (294 páginas) con un sistema de solapamiento inteligente de 1 cm y guías de corte para que armes pósters gigantes desde cualquier impresora hogareña A4."
+              },
+              "name": "¿Puedo imprimir los Murales Gigantes si solo tengo una impresora A4 común?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica, Estados Unidos o Europa, Hotmart convierte automáticamente el valor de $21 USD a tu moneda local con los medios de pago habilitados en tu país."
+              },
+              "name": "¿Cómo pago desde Argentina o desde cualquier otro país?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La compra estándar de $21 USD incluye licencia personal para uso familiar en casa o trabajo individual con tus propios hijos o pacientes en consultorio. Si deseas distribuir copias impresas para todo un curso o institución educativa, escríbenos desde la sección Acerca de PepaGold para una licencia escolar."
+              },
+              "name": "¿Puedo usar este material como docente, psicopedagogo o en un jardín/aula?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que Colección Mindy no se adapta a tu hogar o práctica educativa, solicitas el reembolso del 100 % con un clic."
+              },
+              "name": "¿Qué pasa si el sistema no es lo que esperaba para mi hijo?"
+            }
+          ]
+        }
+      ],
+      "lang": "es",
+      "locale": "es-AR",
+      "pages_count": 350,
+      "price_ars": "0",
+      "price_ars_formatted": "0",
+      "price_usd": "21.00",
+      "price_usd_formatted": "21.00",
+      "publisher": "Editorial Kalpagráfica",
+      "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
+      "reading_format": "Sistema PDF Imprimible «Cero Errores» (5 entregables + Manual de 25 págs.)",
+      "sample_download_url": "/samples/muestra-coleccion-mindy-es.pdf",
+      "slug": "coleccion-mindy",
+      "stories": [],
+      "subtitle": "Ingeniería Montessori: Lectura Táctil y Memoria Muscular",
+      "title": "Colección Mindy — Método de Lectura Táctil Montessori",
+      "tropes": null,
+      "universe": "montessori",
+      "url": "/montessori/coleccion-mindy/",
+      "weight": 1
+    },
+    {
       "age_range": "De 4 a 9 años",
       "audio_tracks_count": 10,
       "author": "José Ramiro Burgos",
       "book_id": "el-regalo-de-la-vida",
+      "collection_tag": null,
       "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
       "cta_hotmart_url": "https://pay.hotmart.com/H108728885M",
       "cta_mp_ars_url": "",
+      "interactive_label": null,
+      "interactive_url": null,
       "json_ld": [
         {
           "@context": "https://schema.org",
@@ -134,6 +289,14 @@
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
+                "text": "La compra estándar de $21 USD cubre el uso familiar en casa. Si eres docente, narrador o trabajas en una biblioteca o escuela y deseas una muestra de evaluación o licencia de aula para compartir con un curso, contáctanos desde la sección Acerca de PepaGold."
+              },
+              "name": "¿Puedo usar este material como docente, biblioteca o en el aula?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
                 "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que el libro y el audiolibro no sumaron valor a las noches de tus hijos, solicitas el reembolso del 100 % con un clic."
               },
               "name": "¿Qué pasa si el material no es lo que esperaba para mi familia?"
@@ -251,9 +414,12 @@
       "audio_tracks_count": 10,
       "author": "José Ramiro Burgos",
       "book_id": "las-siete-estrellas-de-navidad",
+      "collection_tag": null,
       "cover_image": "/img/las-siete-estrellas-de-navidad/es/cover.webp",
       "cta_hotmart_url": "https://pay.hotmart.com/A109090205S",
       "cta_mp_ars_url": "",
+      "interactive_label": null,
+      "interactive_url": null,
       "json_ld": [
         {
           "@context": "https://schema.org",
@@ -378,6 +544,14 @@
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
+                "text": "La compra estándar de $21 USD cubre el uso familiar en casa. Si eres docente, narrador o trabajas en una biblioteca o escuela y deseas una muestra de evaluación o licencia de aula para compartir con un curso, contáctanos desde la sección Acerca de PepaGold."
+              },
+              "name": "¿Puedo usar este material como docente, biblioteca o en el aula?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
                 "text": "Sí, cuentas con 7 días de garantía incondicional de devolución del 100 % directamente a través de Hotmart."
               },
               "name": "¿Tiene garantía?"
@@ -494,13 +668,168 @@
   "books_by_lang": {
     "en": [
       {
+        "age_range": "Ages 3 to 7",
+        "audio_tracks_count": 0,
+        "author": "José Ramiro Burgos",
+        "book_id": "coleccion-mindy",
+        "collection_tag": "5-in-1 System · Spanish Montessori",
+        "cover_image": "/img/coleccion-mindy/shared/cover.webp",
+        "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
+        "cta_mp_ars_url": "",
+        "interactive_label": "Play 4 Free Alphabet Games (ES/EN Voice)",
+        "interactive_url": "/en/montessori/coleccion-mindy/practicar/",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "audience": {
+              "@type": "PeopleAudience",
+              "suggestedMaxAge": 7,
+              "suggestedMinAge": 3
+            },
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "bookFormat": "https://schema.org/EBook",
+            "description": "Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.",
+            "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
+            "inLanguage": "en-US",
+            "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+            "numberOfPages": 350,
+            "publisher": {
+              "@type": "Organization",
+              "name": "Editorial Kalpagráfica"
+            },
+            "url": "https://pepagold.blog/en/montessori/coleccion-mindy/"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "brand": {
+              "@type": "Brand",
+              "name": "Editorial Kalpagráfica"
+            },
+            "description": "Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.",
+            "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
+            "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+            "offers": [
+              {
+                "@type": "Offer",
+                "availability": "https://schema.org/InStock",
+                "price": "21.00",
+                "priceCurrency": "USD",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Hotmart"
+                },
+                "url": "https://pay.hotmart.com/N103590503V"
+              }
+            ],
+            "sku": "coleccion-mindy"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/en/",
+                "name": "Home",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/en/montessori/",
+                "name": "Montessori Literacy",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/en/montessori/coleccion-mindy/",
+                "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mindy Collection is specifically engineered to teach Spanish reading and syllables (all 27 Spanish letters A–Z including Ñ, 147 Spanish vocabulary words, and the 25-page craft manual in Spanish). It is ideal for bilingual families, Spanish immersion schools, and parents teaching Spanish literacy alongside our bilingual ES/EN interactive web games."
+                },
+                "name": "What language are the printable PDF materials in?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is a 100% digital high-resolution (300 DPI) printable PDF ecosystem. There is no physical shipping—immediately after completing checkout on Hotmart, you receive instant email access to download and print all 5 deliverables at home or at a local print shop."
+                },
+                "name": "Is this a physical shipped box or a digital download?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes! Alongside all 147 native A3 posters, you receive the 294-page A4 Mosaic edition engineered with a 1 cm smart-overlap seam so you can print and join large wall posters cleanly at home."
+                },
+                "name": "Can I print the Giant Posters on a standard home A4/Letter printer?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The standard $21 USD purchase covers personal family use at home or one-on-one tutoring/therapy sessions. For school-wide distribution or classroom sets for multiple students, please contact us via About PepaGold to arrange a classroom license."
+                },
+                "name": "Can teachers, therapists, or bilingual classrooms use this kit?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You are backed by Hotmart's unconditional 7-day refund guarantee. Request a 100% refund directly from Hotmart within 7 days with no questions asked."
+                },
+                "name": "What if it isn't the right fit for my family?"
+              }
+            ]
+          }
+        ],
+        "lang": "en",
+        "locale": "en-US",
+        "pages_count": 350,
+        "price_ars": "0",
+        "price_ars_formatted": "0",
+        "price_usd": "21.00",
+        "price_usd_formatted": "21.00",
+        "publisher": "Editorial Kalpagráfica",
+        "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
+        "reading_format": "Zero-Error Home-Printable PDF Ecosystem (5 Deliverables + 25-p. Manual)",
+        "sample_download_url": "/samples/muestra-coleccion-mindy-en.pdf",
+        "slug": "coleccion-mindy",
+        "stories": [],
+        "subtitle": "Montessori Pedagogical Engineering: Tactile Spanish Reading & Muscle Memory",
+        "title": "Mindy Collection — Spanish Montessori Tactile Reading System",
+        "tropes": null,
+        "universe": "montessori",
+        "url": "/en/montessori/coleccion-mindy/",
+        "weight": 1
+      },
+      {
         "age_range": "Ages 4 to 9",
         "audio_tracks_count": 10,
         "author": "José Ramiro Burgos",
         "book_id": "el-regalo-de-la-vida",
+        "collection_tag": null,
         "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
         "cta_hotmart_url": "https://pay.hotmart.com/D108738252Y",
         "cta_mp_ars_url": "",
+        "interactive_label": null,
+        "interactive_url": null,
         "json_ld": [
           {
             "@context": "https://schema.org",
@@ -625,6 +954,14 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
+                  "text": "The standard $21 USD purchase covers personal family use at home. If you are a teacher, storyteller, or school looking for an evaluation sample or classroom license to share with a group, please reach out via About PepaGold."
+                },
+                "name": "Can teachers, librarians, or classrooms use this edition?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
                   "text": "You're covered by an unconditional 7-day guarantee through Hotmart. If you feel the book and audiobook didn't bring warmth to your children's evening routine, request a full 100% refund with no hassle."
                 },
                 "name": "What if it isn't the right fit for my family?"
@@ -742,9 +1079,12 @@
         "audio_tracks_count": 10,
         "author": "José Ramiro Burgos",
         "book_id": "las-siete-estrellas-de-navidad",
+        "collection_tag": null,
         "cover_image": "/img/las-siete-estrellas-de-navidad/en/cover.webp",
         "cta_hotmart_url": "https://pay.hotmart.com/P109091093Q",
         "cta_mp_ars_url": "",
+        "interactive_label": null,
+        "interactive_url": null,
         "json_ld": [
           {
             "@context": "https://schema.org",
@@ -869,6 +1209,14 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
+                  "text": "The standard $21 USD purchase covers personal family use at home. If you are a teacher, storyteller, or school looking for an evaluation sample or classroom license to share with a group, please reach out via About PepaGold."
+                },
+                "name": "Can teachers, librarians, or classrooms use this edition?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
                   "text": "Yes—you are protected by an unconditional 7-day money-back guarantee through Hotmart."
                 },
                 "name": "Is there a guarantee?"
@@ -984,13 +1332,168 @@
     ],
     "es": [
       {
+        "age_range": "De 3 a 7 años",
+        "audio_tracks_count": 0,
+        "author": "José Ramiro Burgos",
+        "book_id": "coleccion-mindy",
+        "collection_tag": "Ecosistema 5 en 1 · Montessori",
+        "cover_image": "/img/coleccion-mindy/shared/cover.webp",
+        "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
+        "cta_mp_ars_url": "",
+        "interactive_label": "Practicar Abecedario y 4 Juegos Gratis",
+        "interactive_url": "/montessori/coleccion-mindy/practicar/",
+        "json_ld": [
+          {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "audience": {
+              "@type": "PeopleAudience",
+              "suggestedMaxAge": 7,
+              "suggestedMinAge": 3
+            },
+            "author": {
+              "@type": "Person",
+              "name": "José Ramiro Burgos"
+            },
+            "bookFormat": "https://schema.org/EBook",
+            "description": "Colección Mindy es un sistema digital imprimible 5 en 1 de lectoescritura Montessori para niños de 3 a 7 años, publicado por Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales gigantes A3 y mosaico A4 con solape de 1 cm, 28 manos silábicas Fold-Over en llavero, 28 pliegos de libro, 147 fichas con Patrón Infinito y manual técnico de 25 páginas.",
+            "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
+            "inLanguage": "es-AR",
+            "name": "Colección Mindy — Método de Lectura Táctil Montessori",
+            "numberOfPages": 350,
+            "publisher": {
+              "@type": "Organization",
+              "name": "Editorial Kalpagráfica"
+            },
+            "url": "https://pepagold.blog/montessori/coleccion-mindy/"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "brand": {
+              "@type": "Brand",
+              "name": "Editorial Kalpagráfica"
+            },
+            "description": "Colección Mindy es un sistema digital imprimible 5 en 1 de lectoescritura Montessori para niños de 3 a 7 años, publicado por Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales gigantes A3 y mosaico A4 con solape de 1 cm, 28 manos silábicas Fold-Over en llavero, 28 pliegos de libro, 147 fichas con Patrón Infinito y manual técnico de 25 páginas.",
+            "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
+            "name": "Colección Mindy — Método de Lectura Táctil Montessori",
+            "offers": [
+              {
+                "@type": "Offer",
+                "availability": "https://schema.org/InStock",
+                "price": "21.00",
+                "priceCurrency": "USD",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Hotmart"
+                },
+                "url": "https://pay.hotmart.com/N103590503V"
+              }
+            ],
+            "sku": "coleccion-mindy"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/",
+                "name": "Inicio",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/montessori/",
+                "name": "Lectoescritura Montessori",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "https://pepagold.blog/montessori/coleccion-mindy/",
+                "name": "Colección Mindy — Método de Lectura Táctil Montessori",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Es un ecosistema 100 % digital descargable en formato PDF de alta resolución (300 DPI) listo para imprimir en casa o en una imprenta local. No hay envío físico ni demoras de correo: apenas confirmas el pago en Hotmart recibes acceso inmediato a los 5 entregables."
+                },
+                "name": "¿Es un producto físico enviado a domicilio o una descarga digital?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. Además de los 147 archivos A3 nativos, incluimos la versión Mosaico A4 (294 páginas) con un sistema de solapamiento inteligente de 1 cm y guías de corte para que armes pósters gigantes desde cualquier impresora hogareña A4."
+                },
+                "name": "¿Puedo imprimir los Murales Gigantes si solo tengo una impresora A4 común?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica, Estados Unidos o Europa, Hotmart convierte automáticamente el valor de $21 USD a tu moneda local con los medios de pago habilitados en tu país."
+                },
+                "name": "¿Cómo pago desde Argentina o desde cualquier otro país?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La compra estándar de $21 USD incluye licencia personal para uso familiar en casa o trabajo individual con tus propios hijos o pacientes en consultorio. Si deseas distribuir copias impresas para todo un curso o institución educativa, escríbenos desde la sección Acerca de PepaGold para una licencia escolar."
+                },
+                "name": "¿Puedo usar este material como docente, psicopedagogo o en un jardín/aula?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que Colección Mindy no se adapta a tu hogar o práctica educativa, solicitas el reembolso del 100 % con un clic."
+                },
+                "name": "¿Qué pasa si el sistema no es lo que esperaba para mi hijo?"
+              }
+            ]
+          }
+        ],
+        "lang": "es",
+        "locale": "es-AR",
+        "pages_count": 350,
+        "price_ars": "0",
+        "price_ars_formatted": "0",
+        "price_usd": "21.00",
+        "price_usd_formatted": "21.00",
+        "publisher": "Editorial Kalpagráfica",
+        "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
+        "reading_format": "Sistema PDF Imprimible «Cero Errores» (5 entregables + Manual de 25 págs.)",
+        "sample_download_url": "/samples/muestra-coleccion-mindy-es.pdf",
+        "slug": "coleccion-mindy",
+        "stories": [],
+        "subtitle": "Ingeniería Montessori: Lectura Táctil y Memoria Muscular",
+        "title": "Colección Mindy — Método de Lectura Táctil Montessori",
+        "tropes": null,
+        "universe": "montessori",
+        "url": "/montessori/coleccion-mindy/",
+        "weight": 1
+      },
+      {
         "age_range": "De 4 a 9 años",
         "audio_tracks_count": 10,
         "author": "José Ramiro Burgos",
         "book_id": "el-regalo-de-la-vida",
+        "collection_tag": null,
         "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
         "cta_hotmart_url": "https://pay.hotmart.com/H108728885M",
         "cta_mp_ars_url": "",
+        "interactive_label": null,
+        "interactive_url": null,
         "json_ld": [
           {
             "@context": "https://schema.org",
@@ -1115,6 +1618,14 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
+                  "text": "La compra estándar de $21 USD cubre el uso familiar en casa. Si eres docente, narrador o trabajas en una biblioteca o escuela y deseas una muestra de evaluación o licencia de aula para compartir con un curso, contáctanos desde la sección Acerca de PepaGold."
+                },
+                "name": "¿Puedo usar este material como docente, biblioteca o en el aula?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
                   "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que el libro y el audiolibro no sumaron valor a las noches de tus hijos, solicitas el reembolso del 100 % con un clic."
                 },
                 "name": "¿Qué pasa si el material no es lo que esperaba para mi familia?"
@@ -1232,9 +1743,12 @@
         "audio_tracks_count": 10,
         "author": "José Ramiro Burgos",
         "book_id": "las-siete-estrellas-de-navidad",
+        "collection_tag": null,
         "cover_image": "/img/las-siete-estrellas-de-navidad/es/cover.webp",
         "cta_hotmart_url": "https://pay.hotmart.com/A109090205S",
         "cta_mp_ars_url": "",
+        "interactive_label": null,
+        "interactive_url": null,
         "json_ld": [
           {
             "@context": "https://schema.org",
@@ -1354,6 +1868,14 @@
                   "text": "La descarga digital es únicamente para el adulto: imprimes el PDF A4 en casa y pones a reproducir el audiolibro desde el enlace o código QR dejando la pantalla apagada, para que los niños lean, conversen y coloreen en papel."
                 },
                 "name": "¿Cómo funciona la experiencia «sin pantallas» si se descarga por internet?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La compra estándar de $21 USD cubre el uso familiar en casa. Si eres docente, narrador o trabajas en una biblioteca o escuela y deseas una muestra de evaluación o licencia de aula para compartir con un curso, contáctanos desde la sección Acerca de PepaGold."
+                },
+                "name": "¿Puedo usar este material como docente, biblioteca o en el aula?"
               },
               {
                 "@type": "Question",
@@ -1483,9 +2005,12 @@
             "audio_tracks_count": 10,
             "author": "José Ramiro Burgos",
             "book_id": "el-regalo-de-la-vida",
+            "collection_tag": null,
             "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
             "cta_hotmart_url": "https://pay.hotmart.com/D108738252Y",
             "cta_mp_ars_url": "",
+            "interactive_label": null,
+            "interactive_url": null,
             "json_ld": [
               {
                 "@context": "https://schema.org",
@@ -1610,6 +2135,14 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
+                      "text": "The standard $21 USD purchase covers personal family use at home. If you are a teacher, storyteller, or school looking for an evaluation sample or classroom license to share with a group, please reach out via About PepaGold."
+                    },
+                    "name": "Can teachers, librarians, or classrooms use this edition?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
                       "text": "You're covered by an unconditional 7-day guarantee through Hotmart. If you feel the book and audiobook didn't bring warmth to your children's evening routine, request a full 100% refund with no hassle."
                     },
                     "name": "What if it isn't the right fit for my family?"
@@ -1727,9 +2260,12 @@
             "audio_tracks_count": 10,
             "author": "José Ramiro Burgos",
             "book_id": "las-siete-estrellas-de-navidad",
+            "collection_tag": null,
             "cover_image": "/img/las-siete-estrellas-de-navidad/en/cover.webp",
             "cta_hotmart_url": "https://pay.hotmart.com/P109091093Q",
             "cta_mp_ars_url": "",
+            "interactive_label": null,
+            "interactive_url": null,
             "json_ld": [
               {
                 "@context": "https://schema.org",
@@ -1854,6 +2390,14 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
+                      "text": "The standard $21 USD purchase covers personal family use at home. If you are a teacher, storyteller, or school looking for an evaluation sample or classroom license to share with a group, please reach out via About PepaGold."
+                    },
+                    "name": "Can teachers, librarians, or classrooms use this edition?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
                       "text": "Yes—you are protected by an unconditional 7-day money-back guarantee through Hotmart."
                     },
                     "name": "Is there a guarantee?"
@@ -1968,7 +2512,165 @@
           }
         ],
         "id": "infantil",
-        "label": "Children's Stories (Ages 4–9)"
+        "label": "Children's Stories & Audiobooks (Ages 4–9)"
+      },
+      {
+        "books": [
+          {
+            "age_range": "Ages 3 to 7",
+            "audio_tracks_count": 0,
+            "author": "José Ramiro Burgos",
+            "book_id": "coleccion-mindy",
+            "collection_tag": "5-in-1 System · Spanish Montessori",
+            "cover_image": "/img/coleccion-mindy/shared/cover.webp",
+            "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
+            "cta_mp_ars_url": "",
+            "interactive_label": "Play 4 Free Alphabet Games (ES/EN Voice)",
+            "interactive_url": "/en/montessori/coleccion-mindy/practicar/",
+            "json_ld": [
+              {
+                "@context": "https://schema.org",
+                "@type": "Book",
+                "audience": {
+                  "@type": "PeopleAudience",
+                  "suggestedMaxAge": 7,
+                  "suggestedMinAge": 3
+                },
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "bookFormat": "https://schema.org/EBook",
+                "description": "Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.",
+                "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
+                "inLanguage": "en-US",
+                "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+                "numberOfPages": 350,
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "url": "https://pepagold.blog/en/montessori/coleccion-mindy/"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "brand": {
+                  "@type": "Brand",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "description": "Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.",
+                "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
+                "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+                "offers": [
+                  {
+                    "@type": "Offer",
+                    "availability": "https://schema.org/InStock",
+                    "price": "21.00",
+                    "priceCurrency": "USD",
+                    "seller": {
+                      "@type": "Organization",
+                      "name": "Hotmart"
+                    },
+                    "url": "https://pay.hotmart.com/N103590503V"
+                  }
+                ],
+                "sku": "coleccion-mindy"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/en/",
+                    "name": "Home",
+                    "position": 1
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/en/montessori/",
+                    "name": "Montessori Literacy",
+                    "position": 2
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/en/montessori/coleccion-mindy/",
+                    "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+                    "position": 3
+                  }
+                ]
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Mindy Collection is specifically engineered to teach Spanish reading and syllables (all 27 Spanish letters A–Z including Ñ, 147 Spanish vocabulary words, and the 25-page craft manual in Spanish). It is ideal for bilingual families, Spanish immersion schools, and parents teaching Spanish literacy alongside our bilingual ES/EN interactive web games."
+                    },
+                    "name": "What language are the printable PDF materials in?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "It is a 100% digital high-resolution (300 DPI) printable PDF ecosystem. There is no physical shipping—immediately after completing checkout on Hotmart, you receive instant email access to download and print all 5 deliverables at home or at a local print shop."
+                    },
+                    "name": "Is this a physical shipped box or a digital download?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Yes! Alongside all 147 native A3 posters, you receive the 294-page A4 Mosaic edition engineered with a 1 cm smart-overlap seam so you can print and join large wall posters cleanly at home."
+                    },
+                    "name": "Can I print the Giant Posters on a standard home A4/Letter printer?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "The standard $21 USD purchase covers personal family use at home or one-on-one tutoring/therapy sessions. For school-wide distribution or classroom sets for multiple students, please contact us via About PepaGold to arrange a classroom license."
+                    },
+                    "name": "Can teachers, therapists, or bilingual classrooms use this kit?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "You are backed by Hotmart's unconditional 7-day refund guarantee. Request a 100% refund directly from Hotmart within 7 days with no questions asked."
+                    },
+                    "name": "What if it isn't the right fit for my family?"
+                  }
+                ]
+              }
+            ],
+            "lang": "en",
+            "locale": "en-US",
+            "pages_count": 350,
+            "price_ars": "0",
+            "price_ars_formatted": "0",
+            "price_usd": "21.00",
+            "price_usd_formatted": "21.00",
+            "publisher": "Editorial Kalpagráfica",
+            "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
+            "reading_format": "Zero-Error Home-Printable PDF Ecosystem (5 Deliverables + 25-p. Manual)",
+            "sample_download_url": "/samples/muestra-coleccion-mindy-en.pdf",
+            "slug": "coleccion-mindy",
+            "stories": [],
+            "subtitle": "Montessori Pedagogical Engineering: Tactile Spanish Reading & Muscle Memory",
+            "title": "Mindy Collection — Spanish Montessori Tactile Reading System",
+            "tropes": null,
+            "universe": "montessori",
+            "url": "/en/montessori/coleccion-mindy/",
+            "weight": 1
+          }
+        ],
+        "id": "montessori",
+        "label": "Montessori Tactile Literacy (Ages 3–7)"
       }
     ],
     "es": [
@@ -1979,9 +2681,12 @@
             "audio_tracks_count": 10,
             "author": "José Ramiro Burgos",
             "book_id": "el-regalo-de-la-vida",
+            "collection_tag": null,
             "cover_image": "/img/el-regalo-de-la-vida/shared/cover.webp",
             "cta_hotmart_url": "https://pay.hotmart.com/H108728885M",
             "cta_mp_ars_url": "",
+            "interactive_label": null,
+            "interactive_url": null,
             "json_ld": [
               {
                 "@context": "https://schema.org",
@@ -2106,6 +2811,14 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
+                      "text": "La compra estándar de $21 USD cubre el uso familiar en casa. Si eres docente, narrador o trabajas en una biblioteca o escuela y deseas una muestra de evaluación o licencia de aula para compartir con un curso, contáctanos desde la sección Acerca de PepaGold."
+                    },
+                    "name": "¿Puedo usar este material como docente, biblioteca o en el aula?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
                       "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que el libro y el audiolibro no sumaron valor a las noches de tus hijos, solicitas el reembolso del 100 % con un clic."
                     },
                     "name": "¿Qué pasa si el material no es lo que esperaba para mi familia?"
@@ -2223,9 +2936,12 @@
             "audio_tracks_count": 10,
             "author": "José Ramiro Burgos",
             "book_id": "las-siete-estrellas-de-navidad",
+            "collection_tag": null,
             "cover_image": "/img/las-siete-estrellas-de-navidad/es/cover.webp",
             "cta_hotmart_url": "https://pay.hotmart.com/A109090205S",
             "cta_mp_ars_url": "",
+            "interactive_label": null,
+            "interactive_url": null,
             "json_ld": [
               {
                 "@context": "https://schema.org",
@@ -2350,6 +3066,14 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
+                      "text": "La compra estándar de $21 USD cubre el uso familiar en casa. Si eres docente, narrador o trabajas en una biblioteca o escuela y deseas una muestra de evaluación o licencia de aula para compartir con un curso, contáctanos desde la sección Acerca de PepaGold."
+                    },
+                    "name": "¿Puedo usar este material como docente, biblioteca o en el aula?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
                       "text": "Sí, cuentas con 7 días de garantía incondicional de devolución del 100 % directamente a través de Hotmart."
                     },
                     "name": "¿Tiene garantía?"
@@ -2464,7 +3188,165 @@
           }
         ],
         "id": "infantil",
-        "label": "Cuentos Infantiles (4 a 9 años)"
+        "label": "Cuentos y Audiolibros (4 a 9 años)"
+      },
+      {
+        "books": [
+          {
+            "age_range": "De 3 a 7 años",
+            "audio_tracks_count": 0,
+            "author": "José Ramiro Burgos",
+            "book_id": "coleccion-mindy",
+            "collection_tag": "Ecosistema 5 en 1 · Montessori",
+            "cover_image": "/img/coleccion-mindy/shared/cover.webp",
+            "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
+            "cta_mp_ars_url": "",
+            "interactive_label": "Practicar Abecedario y 4 Juegos Gratis",
+            "interactive_url": "/montessori/coleccion-mindy/practicar/",
+            "json_ld": [
+              {
+                "@context": "https://schema.org",
+                "@type": "Book",
+                "audience": {
+                  "@type": "PeopleAudience",
+                  "suggestedMaxAge": 7,
+                  "suggestedMinAge": 3
+                },
+                "author": {
+                  "@type": "Person",
+                  "name": "José Ramiro Burgos"
+                },
+                "bookFormat": "https://schema.org/EBook",
+                "description": "Colección Mindy es un sistema digital imprimible 5 en 1 de lectoescritura Montessori para niños de 3 a 7 años, publicado por Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales gigantes A3 y mosaico A4 con solape de 1 cm, 28 manos silábicas Fold-Over en llavero, 28 pliegos de libro, 147 fichas con Patrón Infinito y manual técnico de 25 páginas.",
+                "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
+                "inLanguage": "es-AR",
+                "name": "Colección Mindy — Método de Lectura Táctil Montessori",
+                "numberOfPages": 350,
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "url": "https://pepagold.blog/montessori/coleccion-mindy/"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "brand": {
+                  "@type": "Brand",
+                  "name": "Editorial Kalpagráfica"
+                },
+                "description": "Colección Mindy es un sistema digital imprimible 5 en 1 de lectoescritura Montessori para niños de 3 a 7 años, publicado por Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales gigantes A3 y mosaico A4 con solape de 1 cm, 28 manos silábicas Fold-Over en llavero, 28 pliegos de libro, 147 fichas con Patrón Infinito y manual técnico de 25 páginas.",
+                "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
+                "name": "Colección Mindy — Método de Lectura Táctil Montessori",
+                "offers": [
+                  {
+                    "@type": "Offer",
+                    "availability": "https://schema.org/InStock",
+                    "price": "21.00",
+                    "priceCurrency": "USD",
+                    "seller": {
+                      "@type": "Organization",
+                      "name": "Hotmart"
+                    },
+                    "url": "https://pay.hotmart.com/N103590503V"
+                  }
+                ],
+                "sku": "coleccion-mindy"
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/",
+                    "name": "Inicio",
+                    "position": 1
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/montessori/",
+                    "name": "Lectoescritura Montessori",
+                    "position": 2
+                  },
+                  {
+                    "@type": "ListItem",
+                    "item": "https://pepagold.blog/montessori/coleccion-mindy/",
+                    "name": "Colección Mindy — Método de Lectura Táctil Montessori",
+                    "position": 3
+                  }
+                ]
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Es un ecosistema 100 % digital descargable en formato PDF de alta resolución (300 DPI) listo para imprimir en casa o en una imprenta local. No hay envío físico ni demoras de correo: apenas confirmas el pago en Hotmart recibes acceso inmediato a los 5 entregables."
+                    },
+                    "name": "¿Es un producto físico enviado a domicilio o una descarga digital?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Sí. Además de los 147 archivos A3 nativos, incluimos la versión Mosaico A4 (294 páginas) con un sistema de solapamiento inteligente de 1 cm y guías de corte para que armes pósters gigantes desde cualquier impresora hogareña A4."
+                    },
+                    "name": "¿Puedo imprimir los Murales Gigantes si solo tengo una impresora A4 común?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica, Estados Unidos o Europa, Hotmart convierte automáticamente el valor de $21 USD a tu moneda local con los medios de pago habilitados en tu país."
+                    },
+                    "name": "¿Cómo pago desde Argentina o desde cualquier otro país?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "La compra estándar de $21 USD incluye licencia personal para uso familiar en casa o trabajo individual con tus propios hijos o pacientes en consultorio. Si deseas distribuir copias impresas para todo un curso o institución educativa, escríbenos desde la sección Acerca de PepaGold para una licencia escolar."
+                    },
+                    "name": "¿Puedo usar este material como docente, psicopedagogo o en un jardín/aula?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que Colección Mindy no se adapta a tu hogar o práctica educativa, solicitas el reembolso del 100 % con un clic."
+                    },
+                    "name": "¿Qué pasa si el sistema no es lo que esperaba para mi hijo?"
+                  }
+                ]
+              }
+            ],
+            "lang": "es",
+            "locale": "es-AR",
+            "pages_count": 350,
+            "price_ars": "0",
+            "price_ars_formatted": "0",
+            "price_usd": "21.00",
+            "price_usd_formatted": "21.00",
+            "publisher": "Editorial Kalpagráfica",
+            "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
+            "reading_format": "Sistema PDF Imprimible «Cero Errores» (5 entregables + Manual de 25 págs.)",
+            "sample_download_url": "/samples/muestra-coleccion-mindy-es.pdf",
+            "slug": "coleccion-mindy",
+            "stories": [],
+            "subtitle": "Ingeniería Montessori: Lectura Táctil y Memoria Muscular",
+            "title": "Colección Mindy — Método de Lectura Táctil Montessori",
+            "tropes": null,
+            "universe": "montessori",
+            "url": "/montessori/coleccion-mindy/",
+            "weight": 1
+          }
+        ],
+        "id": "montessori",
+        "label": "Lectoescritura Montessori (3 a 7 años)"
       }
     ]
   },
@@ -3369,11 +4251,15 @@
       }
     }
   },
-  "total_books": 2,
-  "total_books_en": 2,
+  "total_books": 3,
+  "total_books_en": 3,
   "total_stories": 28,
   "translation_map": {
     "books": {
+      "coleccion-mindy": {
+        "en": "/en/montessori/coleccion-mindy/",
+        "es": "/montessori/coleccion-mindy/"
+      },
       "el-regalo-de-la-vida": {
         "en": "/en/infantil/el-regalo-de-la-vida/",
         "es": "/infantil/el-regalo-de-la-vida/"

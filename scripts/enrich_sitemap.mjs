@@ -24,6 +24,8 @@ if (fs.existsSync(SITEMAP_PATH) && fs.existsSync(CATALOG_PATH)) {
 
     registerPair("/", "/en/");
     registerPair("/infantil/", "/en/infantil/");
+    registerPair("/montessori/", "/en/montessori/");
+    registerPair("/montessori/coleccion-mindy/practicar/", "/en/montessori/coleccion-mindy/practicar/");
     registerPair("/sobre-el-autor/", "/en/sobre-el-autor/");
 
     const tmap = catalog.translation_map || {};

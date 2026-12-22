@@ -170,6 +170,10 @@ question = "¿Cómo funciona la propuesta «sin pantallas» si la entrega es dig
 answer = "El adulto utiliza su celular o computadora una sola vez para descargar e imprimir el PDF A4 (o las páginas de esa noche). Durante el ritual de lectura, los niños leen y colorean sobre papel real y escuchan la narración del audiolibro con la pantalla apagada."
 
 [[extra.faqs]]
+question = "¿Puedo usar este material como docente, biblioteca o en el aula?"
+answer = "La compra estándar de $21 USD cubre el uso familiar en casa. Si eres docente, narrador o trabajas en una biblioteca o escuela y deseas una muestra de evaluación o licencia de aula para compartir con un curso, contáctanos desde la sección Acerca de PepaGold."
+
+[[extra.faqs]]
 question = "¿Qué pasa si el material no es lo que esperaba para mi familia?"
 answer = "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que el libro y el audiolibro no sumaron valor a las noches de tus hijos, solicitas el reembolso del 100 % con un clic."
 

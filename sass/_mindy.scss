@@ -1,0 +1,1132 @@
+// _mindy.scss — Montessori Fonts (Andika Print + Playwrite ES Cursive), Adaptive Color Coding,
+// 4-Game Interactive Lab, Reader Ribbon, and Mindy Showcase Components.
+// All contrast pairs verified >= 4.5:1 WCAG AA in both Day Mode and Night Mode.
+
+@font-face {
+  font-family: "Andika";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/andika-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Andika";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/andika-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF;
+}
+
+@font-face {
+  font-family: "Andika";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/andika-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Playwrite ES";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/playwrite-es-400-0.woff2") format("woff2");
+}
+
+:root {
+  --m-vowel: #0B46D4;      // Montessori Blue (7.1:1 on white, 6.6:1 on warm cream)
+  --m-cons: #C81E24;       // Montessori Red (5.5:1 on white, 5.1:1 on warm cream)
+  --m-vowel-bg: rgba(11, 70, 212, 0.08);
+  --m-cons-bg: rgba(200, 30, 36, 0.08);
+  --m-vowel-border: rgba(11, 70, 212, 0.34);
+  --m-cons-border: rgba(200, 30, 36, 0.34);
+  --m-font-print: "Andika", "Nunito", system-ui, sans-serif;
+  --m-font-cursive: "Playwrite ES", "Segoe Script", cursive;
+}
+
+html[data-lamp="night"] {
+  --m-vowel: #7FB2FF;      // Luminous Montessori Blue (8.1:1 on dark surface)
+  --m-cons: #FF8A8E;       // Luminous Montessori Red (7.4:1 on dark surface)
+  --m-vowel-bg: rgba(127, 178, 255, 0.14);
+  --m-cons-bg: rgba(255, 138, 142, 0.14);
+  --m-vowel-border: rgba(127, 178, 255, 0.42);
+  --m-cons-border: rgba(255, 138, 142, 0.42);
+}
+
+// Color classes — on pure white poster/cards, always keep deep classic Montessori blue & red
+.m-v { color: var(--m-vowel); }
+.m-c { color: var(--m-cons); }
+.m-word { display: block; line-height: 1.25; }
+.m-print { font-family: var(--m-font-print); font-weight: 700; letter-spacing: 0.01em; }
+.m-cursive { font-family: var(--m-font-cursive); font-weight: 400; font-size: 0.92em; margin-top: 2px; }
+.m-word.is-xl { font-size: clamp(2.1rem, 4.5vw, 3.1rem); display: inline-block; margin-right: 0.45rem; }
+.m-word.is-lg { font-size: clamp(1.7rem, 3.6vw, 2.3rem); display: inline-block; margin-right: 0.35rem; }
+.m-word.is-poster { font-size: clamp(1.85rem, 4.2vw, 2.75rem); }
+
+// ---------------------------------------------------------------------------
+// Cinta Editorial Compacta arriba de cuentos y laboratorio (.reader-ribbon)
+// ---------------------------------------------------------------------------
+body.app-body .reader-ribbon {
+  max-width: 960px;
+  margin: 0.65rem auto 0;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--app-ink-soft);
+  box-shadow: 0 2px 10px rgba(17, 30, 41, 0.04);
+
+  .ribbon-copy {
+    font-weight: 500;
+  }
+
+  .ribbon-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .ribbon-cta {
+    font-weight: 700;
+    color: var(--app-accent-text);
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover { text-decoration: underline; }
+  }
+
+  .ribbon-cat {
+    font-weight: 600;
+    color: var(--app-ink);
+    text-decoration: none;
+    padding: 0.16rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--app-border-strong);
+    font-size: 0.78rem;
+    &:hover { border-color: var(--app-accent-text); color: var(--app-accent-text); }
+  }
+}
+
+@media (max-width: 720px) {
+  body.app-body .reader-ribbon {
+    border-radius: 14px;
+    padding: 0.55rem 0.85rem;
+    margin: 0.55rem 0.8rem 0;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Digital Format Badge + Pillars + Collection Logo on Checkout Pages
+// ---------------------------------------------------------------------------
+body.app-body .ck-digital-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.65rem;
+  padding: 0.4rem 0.78rem;
+  border-radius: 10px;
+  background: var(--app-paper-2);
+  border: 1px solid var(--app-border-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--app-ink);
+  line-height: 1.35;
+}
+
+body.app-body .ck-collection-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.7rem;
+
+  .ck-mindy-logo {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+}
+
+html[data-lamp="night"] .ck-mindy-logo,
+html[data-lamp="night"] .mindy-logo-svg {
+  filter: invert(1) brightness(1.08);
+}
+
+body.app-body .ck-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.4rem;
+}
+
+body.app-body .ck-pillar-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  .ck-pillar-ico {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  h3 {
+    margin: 0.2rem 0 0;
+    font-size: 1.08rem;
+    color: var(--app-ink);
+  }
+  p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--app-ink-soft);
+    line-height: 1.55;
+  }
+}
+
+body.app-body .ck-mascot-callout {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  padding: 1.2rem 1.45rem;
+
+  img {
+    width: 96px;
+    height: auto;
+    flex-shrink: 0;
+  }
+  h3 { margin: 0 0 0.3rem; color: var(--app-ink); font-size: 1.12rem; }
+  p { margin: 0; color: var(--app-ink-soft); line-height: 1.55; font-size: 0.95rem; }
+}
+
+@media (max-width: 820px) {
+  body.app-body .ck-pillars-grid { grid-template-columns: 1fr; }
+  body.app-body .ck-mascot-callout { flex-direction: column; text-align: center; }
+}
+
+// ---------------------------------------------------------------------------
+// MINDY INTERACTIVE LAB SHELL
+// ---------------------------------------------------------------------------
+body.app-body .mindy-lab-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.4rem 1.1rem 4rem;
+}
+
+body.app-body .mindy-hero {
+  margin-top: 1rem;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 22px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+body.app-body .mindy-hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+body.app-body .mindy-mascot-avatar {
+  width: 82px;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 12px rgba(17, 30, 41, 0.16));
+}
+
+body.app-body .mindy-logo-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+body.app-body .mindy-logo-svg {
+  height: 30px;
+  width: auto;
+}
+
+body.app-body .mindy-age-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--app-accent-text);
+  background: var(--app-paper-2);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 999px;
+  padding: 0.18rem 0.65rem;
+}
+
+body.app-body .mindy-hero-copy {
+  h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    line-height: 1.18;
+    color: var(--app-ink);
+  }
+  .mindy-hero-sub {
+    margin: 0.3rem 0 0;
+    font-size: 0.94rem;
+    color: var(--app-ink-soft);
+    line-height: 1.45;
+  }
+}
+
+body.app-body .mindy-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--app-border);
+}
+
+body.app-body .mindy-control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  .mc-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--app-ink-soft);
+  }
+}
+
+body.app-body .mc-seg {
+  display: inline-flex;
+  background: var(--app-paper-2);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+
+  .mc-btn {
+    border: 0;
+    background: transparent;
+    color: var(--app-ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+
+    &.is-active {
+      background: var(--app-terra);
+      color: #ffffff;
+    }
+  }
+}
+
+body.app-body .mindy-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+body.app-body .m-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+
+  &.is-vowel {
+    color: var(--m-vowel);
+    background: var(--m-vowel-bg);
+    border: 1px solid var(--m-vowel-border);
+  }
+  &.is-cons {
+    color: var(--m-cons);
+    background: var(--m-cons-bg);
+    border: 1px solid var(--m-cons-border);
+  }
+}
+
+body.app-body .m-dot-vowel,
+body.app-body .m-dot-cons {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+body.app-body .m-dot-vowel { background: var(--m-vowel); }
+body.app-body .m-dot-cons { background: var(--m-cons); }
+
+// 4 Mode Tabs
+body.app-body .mindy-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+
+body.app-body .mindy-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-radius: 16px;
+  background: var(--app-surface);
+  border: 1.5px solid var(--app-border);
+  color: var(--app-ink);
+  cursor: pointer;
+  transition: border-color 0.16s, transform 0.14s, background 0.16s;
+
+  .mt-ico { font-size: 1.4rem; line-height: 1; flex-shrink: 0; }
+  .mt-txt {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    strong { font-size: 0.92rem; line-height: 1.2; color: var(--app-ink); }
+    small { font-size: 0.75rem; color: var(--app-ink-soft); margin-top: 2px; }
+  }
+
+  &:hover {
+    border-color: var(--app-accent-text);
+    transform: translateY(-1px);
+  }
+
+  &.is-active {
+    background: var(--app-terra);
+    border-color: var(--app-terra);
+    color: #ffffff;
+    .mt-txt strong,
+    .mt-txt small { color: #ffffff; }
+    .mt-txt small { opacity: 0.92; }
+  }
+}
+
+@media (max-width: 840px) {
+  body.app-body .mindy-mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 540px) {
+  body.app-body .mindy-hero-brand { flex-direction: column; text-align: center; }
+  body.app-body .mindy-logo-row { justify-content: center; }
+}
+
+// Main Stage Card
+body.app-body .mindy-stage-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 22px;
+  padding: 1.25rem;
+}
+
+// A-Z Montessori Keyboard Bar
+body.app-body .mindy-az-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.36rem;
+  margin-bottom: 0.95rem;
+}
+
+body.app-body .az-key {
+  min-width: 40px;
+  height: 42px;
+  padding: 0 0.45rem;
+  border-radius: 11px;
+  font-family: var(--m-font-print);
+  font-size: 1.12rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.12s, background 0.15s, color 0.15s;
+
+  &.is-vowel {
+    color: var(--m-vowel);
+    background: var(--m-vowel-bg);
+    border-color: var(--m-vowel-border);
+    &.is-active { background: #0B46D4; color: #ffffff; border-color: #0B46D4; }
+  }
+  &.is-cons {
+    color: var(--m-cons);
+    background: var(--m-cons-bg);
+    border-color: var(--m-cons-border);
+    &.is-active { background: #C81E24; color: #ffffff; border-color: #C81E24; }
+  }
+  &:hover { transform: translateY(-2px); }
+}
+
+// Manos Stage
+body.app-body .manos-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+body.app-body .manos-letter-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+}
+
+body.app-body .manos-syl-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+body.app-body .syl-chip {
+  font-family: var(--m-font-print);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.2rem 0.62rem;
+  border-radius: 10px;
+  background: var(--app-paper-2);
+  border: 1px solid var(--app-border-strong);
+}
+
+body.app-body .manos-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+body.app-body .btn-sm {
+  padding: 0.5rem 0.95rem !important;
+  font-size: 0.85rem !important;
+}
+
+body.app-body .manos-spread-wrap {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid var(--app-border);
+  padding: 0.5rem;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+  }
+}
+
+// 3D Fold-Over Hand Flip
+body.app-body .manos-fold-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+body.app-body .fold-card-scene {
+  width: min(100%, 480px);
+  aspect-ratio: 1 / 1;
+  perspective: 1200px;
+  cursor: pointer;
+
+  .fold-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  &.is-flipped .fold-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .fold-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: #ffffff;
+    border: 2px solid var(--app-border-strong);
+    border-radius: 22px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 32px rgba(17, 30, 41, 0.12);
+
+    img {
+      width: 100%;
+      height: 86%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+  }
+
+  .fold-back {
+    transform: rotateY(180deg);
+  }
+
+  .fold-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #143642;
+    background: #F4EFE6;
+    padding: 0.22rem 0.72rem;
+    border-radius: 999px;
+    margin-bottom: 0.45rem;
+  }
+}
+
+body.app-body .manos-words-head {
+  margin: 1.35rem 0 0.75rem;
+  h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--app-ink);
+  }
+}
+
+body.app-body .manos-words-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 0.75rem;
+}
+
+body.app-body .manos-word-card {
+  position: relative;
+  background: #ffffff;
+  color: #14222D;
+  border-radius: 16px;
+  border: 2px solid var(--m-cons-border);
+  padding: 0.65rem 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: transform 0.14s, box-shadow 0.16s;
+
+  // Classic Montessori colors on pure white card surface (high contrast in both day & night)
+  .m-v { color: #0B46D4; }
+  .m-c { color: #C81E24; }
+
+  &.is-vowel { border-color: rgba(11, 70, 212, 0.42); }
+  &.is-cons { border-color: rgba(200, 30, 36, 0.42); }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(17, 30, 41, 0.12);
+  }
+  &.is-pulse {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 4px rgba(11, 70, 212, 0.22);
+  }
+
+  .mw-syl {
+    align-self: flex-start;
+    font-family: var(--m-font-print);
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: #F6F3EC;
+    padding: 0.1rem 0.48rem;
+    border-radius: 8px;
+  }
+
+  img {
+    width: 100%;
+    max-width: 132px;
+    height: 104px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .mw-labels {
+    text-align: center;
+    .m-word { font-size: 1.08rem; }
+  }
+
+  .mw-en {
+    display: block;
+    font-family: var(--m-font-print);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-top: 2px;
+    opacity: 0.88;
+  }
+
+  .mw-audio-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+// Game Bar + Coach Banner (shared across Memory, 5-Fingers, Murales)
+body.app-body .game-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+body.app-body .game-bar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+}
+
+body.app-body .game-select-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--app-ink-soft);
+}
+
+body.app-body .game-select {
+  background: var(--app-paper-2);
+  color: var(--app-ink);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 10px;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+body.app-body .game-stats {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+body.app-body .gstat {
+  background: var(--app-paper-2);
+  border: 1px solid var(--app-border-strong);
+  color: var(--app-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+}
+
+body.app-body .mindy-coach-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--app-paper-2);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 0.6rem 0.95rem;
+  margin-bottom: 1rem;
+
+  img { width: 42px; height: auto; flex-shrink: 0; }
+  p { margin: 0; font-size: 0.92rem; font-weight: 600; color: var(--app-ink); line-height: 1.4; }
+}
+
+// Memory Board (Real Baraja Cards + Patrón Infinito Back)
+body.app-body .mem-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 780px;
+  margin: 0 auto;
+
+  &.is-pairs-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 540px; }
+  &.is-pairs-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 780px; }
+}
+
+@media (max-width: 600px) {
+  body.app-body .mem-grid,
+  body.app-body .mem-grid.is-pairs-8 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+body.app-body .mem-card {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  aspect-ratio: 320 / 522;
+  perspective: 900px;
+  cursor: pointer;
+
+  .mem-card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  &.is-flipped .mem-card-inner,
+  &.is-matched .mem-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  &.is-matched {
+    cursor: default;
+    .mem-front {
+      box-shadow: 0 0 0 3px #1E8E5A, 0 8px 18px rgba(30, 142, 90, 0.22);
+    }
+  }
+
+  .mem-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(17, 30, 41, 0.14);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .mem-front {
+    transform: rotateY(180deg);
+  }
+
+  .mem-word-face {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border: 4px solid #C81E24;
+    border-radius: 14px;
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    text-align: center;
+
+    &.is-vowel { border-color: #0B46D4; }
+    .m-v { color: #0B46D4; }
+    .m-c { color: #C81E24; }
+    .mwf-letter { font-family: var(--m-font-print); font-size: 1.45rem; font-weight: 700; }
+    .mwf-word .m-word { font-size: clamp(0.95rem, 2.2vw, 1.25rem); }
+    .mwf-sub { font-size: 0.78rem; color: #4A5B68; font-weight: 600; }
+  }
+}
+
+// 5 Fingers Association Game
+body.app-body .dedos-hand-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  background: var(--app-paper-2);
+  border: 1.5px solid var(--app-border-strong);
+  border-radius: 18px;
+  padding: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+body.app-body .dedos-palm {
+  min-width: 138px;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2.5px solid #C81E24;
+  text-align: center;
+
+  &.is-vowel { border-color: #0B46D4; }
+  .m-v { color: #0B46D4; }
+  .m-c { color: #C81E24; }
+  .dp-syls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 0.35rem;
+    font-family: var(--m-font-print);
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+}
+
+body.app-body .dedos-slots {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (max-width: 720px) {
+  body.app-body .dedos-slots { grid-template-columns: repeat(5, minmax(56px, 1fr)); }
+}
+
+body.app-body .dedo-slot {
+  min-height: 108px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  text-align: center;
+
+  &.is-empty {
+    border: 2px dashed var(--app-border-strong);
+    color: var(--app-ink-soft);
+    font-family: var(--m-font-print);
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  &.is-filled {
+    background: #ffffff;
+    border: 2px solid #1E8E5A;
+    .m-v { color: #0B46D4; }
+    .m-c { color: #C81E24; }
+    img { width: 100%; max-width: 72px; height: 56px; object-fit: contain; }
+    .dedo-slot-word .m-word { font-size: 0.78rem; }
+  }
+}
+
+body.app-body .dedos-pool {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 0.75rem;
+}
+
+body.app-body .dedos-card {
+  background: #ffffff;
+  color: #14222D;
+  border-radius: 16px;
+  border: 2px solid rgba(17, 30, 41, 0.14);
+  padding: 0.65rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s, border-color 0.15s;
+
+  .m-v { color: #0B46D4; }
+  .m-c { color: #C81E24; }
+
+  img { width: 100%; max-width: 120px; height: 92px; object-fit: contain; }
+  .dc-word .m-word { font-size: 1rem; }
+  .dc-en { font-size: 0.78rem; color: #4A5B68; font-weight: 600; }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--app-terra);
+  }
+  &.is-picked {
+    opacity: 0.34;
+    cursor: default;
+    border-color: #1E8E5A;
+  }
+  &.is-nudge {
+    animation: mindyNudge 0.42s ease;
+    border-color: #D48A1E;
+  }
+}
+
+@keyframes mindyNudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+// Murales A-Z Fullscreen Clean White Poster Stage
+body.app-body .mural-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+body.app-body .mural-nav-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--app-border-strong);
+  background: var(--app-paper-2);
+  color: var(--app-ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover { border-color: var(--app-terra); color: var(--app-accent-text); }
+}
+
+body.app-body .mural-poster-frame {
+  flex: 1;
+  max-width: 520px;
+  background: #ffffff;
+  color: #14222D;
+  border-radius: 22px;
+  border: 4px solid #C81E24;
+  padding: 1.4rem 1.35rem;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(17, 30, 41, 0.1);
+
+  &.is-vowel { border-color: #0B46D4; }
+  .m-v { color: #0B46D4; }
+  .m-c { color: #C81E24; }
+
+  .mural-poster-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 1.4rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .mural-letter-print {
+    font-family: var(--m-font-print);
+    font-size: clamp(2.6rem, 6vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .mural-letter-cursive {
+    font-family: var(--m-font-cursive);
+    font-size: clamp(2.4rem, 5.5vw, 3.3rem);
+    line-height: 1;
+  }
+
+  .mural-poster-photo {
+    margin: 0.5rem auto 0.85rem;
+    img {
+      width: 100%;
+      max-width: 280px;
+      height: 220px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+  }
+
+  .mural-word-en {
+    margin-top: 0.45rem;
+    font-family: var(--m-font-print);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #364754;
+    background: #F4F1EA;
+    display: inline-block;
+    padding: 0.16rem 0.72rem;
+    border-radius: 999px;
+  }
+
+  .mural-poster-audio {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    .btn-ghost {
+      color: #14222D;
+      border-color: rgba(20, 34, 45, 0.24);
+      background: #F8F6F1;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  body.app-body .mural-stage { position: relative; }
+  body.app-body .mural-nav-btn { width: 38px; height: 38px; font-size: 1.3rem; }
+}
+
+// Drawer interactive sub-links for Colección Mindy
+body.app-body .drawer-mindy-links {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.52rem 0.68rem;
+    border-radius: 11px;
+    background: var(--app-paper-2);
+    border: 1px solid var(--app-border);
+    color: var(--app-ink);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: border-color 0.15s, background 0.15s;
+
+    &:hover {
+      border-color: var(--app-accent-text);
+      color: var(--app-accent-text);
+    }
+  }
+}
+
+body.app-body .mindy-end-section {
+  margin-top: 2rem;
+}
+
+// Responsive polish for 390px mobile topbar with "Biblioteca" + Install PWA button
+@media (max-width: 460px) {
+  body.app-body .app-topbar {
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+  body.app-body .topbar-left,
+  body.app-body .topbar-right {
+    gap: 0.22rem;
+  }
+  body.app-body .topbar-install {
+    display: none !important;
+  }
+  body.app-body .topbar-library {
+    padding: 0 0.58rem;
+    font-size: 0.78rem;
+    gap: 0.28rem;
+    .caret { display: none; }
+  }
+  body.app-body .topbar-lang {
+    padding: 0 0.45rem;
+    font-size: 0.73rem;
+  }
+  body.app-body .topbar-cta {
+    padding: 0 0.62rem;
+    font-size: 0.76rem;
+    svg { display: none; }
+  }
+}

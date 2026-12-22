@@ -173,6 +173,10 @@ question = "¿Cómo funciona la experiencia «sin pantallas» si se descarga por
 answer = "La descarga digital es únicamente para el adulto: imprimes el PDF A4 en casa y pones a reproducir el audiolibro desde el enlace o código QR dejando la pantalla apagada, para que los niños lean, conversen y coloreen en papel."
 
 [[extra.faqs]]
+question = "¿Puedo usar este material como docente, biblioteca o en el aula?"
+answer = "La compra estándar de $21 USD cubre el uso familiar en casa. Si eres docente, narrador o trabajas en una biblioteca o escuela y deseas una muestra de evaluación o licencia de aula para compartir con un curso, contáctanos desde la sección Acerca de PepaGold."
+
+[[extra.faqs]]
 question = "¿Tiene garantía?"
 answer = "Sí, cuentas con 7 días de garantía incondicional de devolución del 100 % directamente a través de Hotmart."
 

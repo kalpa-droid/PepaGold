@@ -28,6 +28,14 @@
      data-book-title="{{ _e.book_title }}"
      data-cover="{{ _e.cover_image }}">
 
+  <div class="reader-ribbon">
+    <span class="ribbon-copy">{{ ui.app.reader_ribbon_text }}</span>
+    <span class="ribbon-links">
+      <a href="{{ _book_buy_url }}" class="ribbon-cta" data-pg-origin="story-ribbon-{{ _e.story_id }}">{{ ui.app.reader_ribbon_cta }} (${{ _price_usd }} USD) →</a>
+      <a href="{{ _catalog_url }}" class="ribbon-cat" data-open-drawer>{{ ui.app.reader_ribbon_catalog }}</a>
+    </span>
+  </div>
+
   <section class="reader-hero">
     <div class="reader-hero-meta">
       <a href="{{ _book_buy_url }}" class="reader-book-chip" data-pg-origin="story-chip-{{ _e.story_id }}">{{ _e.book_title }}</a>

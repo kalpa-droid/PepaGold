@@ -4,10 +4,20 @@ Editorial destacada: Editorial Kalpagráfica
 Base URL: https://pepagold.blog
 Garantía: 7 días
 Entrega: Entrega digital inmediata en tu correo electrónico
-Total de libros: 2
+Total de libros: 3
 Total de cuentos (ES+EN): 28
 
 ## Catálogo completo (Español)
+
+- coleccion-mindy
+  Universo: montessori
+  Título: Colección Mindy — Método de Lectura Táctil Montessori
+  Autor: José Ramiro Burgos
+  Precio USD: $21.00
+  URL Ficha: https://pepagold.blog/montessori/coleccion-mindy/
+  URL Hotmart: https://pay.hotmart.com/N103590503V
+  Cuentos: 0
+  IA Resumen: Colección Mindy es un sistema digital imprimible 5 en 1 de lectoescritura Montessori para niños de 3 a 7 años, publicado por Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales gigantes A3 y mosaico A4 con solape de 1 cm, 28 manos silábicas Fold-Over en llavero, 28 pliegos de libro, 147 fichas con Patrón Infinito y manual técnico de 25 páginas.
 
 - el-regalo-de-la-vida
   Universo: infantil
@@ -31,6 +41,16 @@ Total de cuentos (ES+EN): 28
 
 
 ## English Catalog
+
+- coleccion-mindy
+  Category: montessori
+  Title: Mindy Collection — Spanish Montessori Tactile Reading System
+  Author: José Ramiro Burgos
+  Price USD: $21.00
+  Book URL: https://pepagold.blog/en/montessori/coleccion-mindy/
+  URL Hotmart: https://pay.hotmart.com/N103590503V
+  Stories: 0
+  Summary: Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.
 
 - el-regalo-de-la-vida
   Category: infantil

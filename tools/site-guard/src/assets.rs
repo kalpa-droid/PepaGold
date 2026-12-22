@@ -258,6 +258,14 @@ mod tests {
             intro_audio_file: None,
             publisher: None,
             publisher_logo: None,
+            interactive_url: None,
+            interactive_label: None,
+            collection_logo: None,
+            mascota_image: None,
+            collection_tag: None,
+            quick_pills: None,
+            pillars: None,
+            testimonials: None,
         }
     }
 

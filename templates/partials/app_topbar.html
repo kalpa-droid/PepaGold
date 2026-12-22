@@ -10,6 +10,9 @@
 {% if section and section.extra and section.extra.book_id %}
   {% set_global _active_book_id = section.extra.book_id %}
   {% set_global _is_checkout = true %}
+{% elif page and page.extra and page.extra.interactive_lab %}
+  {% set_global _active_book_id = page.extra.book_id | default(value="coleccion-mindy") %}
+  {% set_global _is_checkout = false %}
 {% elif page and page.extra and page.extra.story_id %}
   {% set_global _active_book_id = page.extra.book_id %}
   {% set_global _active_story_id = page.extra.story_id %}
@@ -29,15 +32,23 @@
 {% endfor %}
 
 {% set_global _back_story_url = _home_url %}
+{% set_global _back_story_label = ui.app.back_to_story %}
 {% for b in _lang_books %}
-  {% if b.book_id == _active_book_id and b.stories and b.stories | length > 0 %}
-    {% set_global _back_story_url = b.stories[0].url %}
+  {% if b.book_id == _active_book_id %}
+    {% if b.interactive_url %}
+      {% set_global _back_story_url = b.interactive_url %}
+      {% set_global _back_story_label = ui.app.back_to_practice %}
+    {% elif b.stories and b.stories | length > 0 %}
+      {% set_global _back_story_url = b.stories[0].url %}
+    {% endif %}
   {% endif %}
 {% endfor %}
 
 {% set_global _switch_url = "/" if _other_lang == "es" else "/en/" %}
 {% if page and page.slug == "sobre-el-autor" %}
   {% set_global _switch_url = "/sobre-el-autor/" if _other_lang == "es" else "/en/sobre-el-autor/" %}
+{% elif page and page.extra and page.extra.interactive_lab %}
+  {% set_global _switch_url = "/montessori/coleccion-mindy/practicar/" if _other_lang == "es" else "/en/montessori/coleccion-mindy/practicar/" %}
 {% elif _active_story_id and (page and page.extra and page.extra.story_id or current_path == "/" or current_path == "/en/") %}
   {% set _pair = catalog.translation_map.stories | get(key=_active_story_id, default=false) %}
   {% if _pair %}
@@ -47,6 +58,8 @@
   {% if current_path == "/" %}{% set_global _switch_url = "/en/" %}{% elif current_path == "/en/" %}{% set_global _switch_url = "/" %}{% endif %}
 {% elif section and not (section.extra and section.extra.book_id) and (current_path == "/infantil/" or current_path == "/en/infantil/") %}
   {% set_global _switch_url = "/infantil/" if _other_lang == "es" else "/en/infantil/" %}
+{% elif section and not (section.extra and section.extra.book_id) and (current_path == "/montessori/" or current_path == "/en/montessori/") %}
+  {% set_global _switch_url = "/montessori/" if _other_lang == "es" else "/en/montessori/" %}
 {% elif _active_book_id %}
   {% set _pair = catalog.translation_map.books | get(key=_active_book_id, default=false) %}
   {% if _pair %}
@@ -109,7 +122,7 @@
 
     {% if _is_checkout %}
       <a href="{{ _back_story_url }}" class="topbar-cta topbar-cta-back">
-        <span class="cta-full">← {{ ui.app.back_to_story }}</span>
+        <span class="cta-full">← {{ _back_story_label }}</span>
         <span class="cta-short">← {{ ui.app.library_btn }}</span>
       </a>
     {% else %}

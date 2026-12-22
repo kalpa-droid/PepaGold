@@ -35,6 +35,8 @@ def main() -> None:
 
     register_pair("/", "/en/")
     register_pair("/infantil/", "/en/infantil/")
+    register_pair("/montessori/", "/en/montessori/")
+    register_pair("/montessori/coleccion-mindy/practicar/", "/en/montessori/coleccion-mindy/practicar/")
     register_pair("/sobre-el-autor/", "/en/sobre-el-autor/")
 
     tmap = catalog.get("translation_map", {})

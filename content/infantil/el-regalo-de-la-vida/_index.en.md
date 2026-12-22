@@ -168,6 +168,10 @@ question = "How is it a screen-free experience if delivery is digital?"
 answer = "Only the parent uses a device once to download and print the PDF pages. At bedtime, children read and color on real paper and listen to the warm audiobook narration with the screen turned off."
 
 [[extra.faqs]]
+question = "Can teachers, librarians, or classrooms use this edition?"
+answer = "The standard $21 USD purchase covers personal family use at home. If you are a teacher, storyteller, or school looking for an evaluation sample or classroom license to share with a group, please reach out via About PepaGold."
+
+[[extra.faqs]]
 question = "What if it isn't the right fit for my family?"
 answer = "You're covered by an unconditional 7-day guarantee through Hotmart. If you feel the book and audiobook didn't bring warmth to your children's evening routine, request a full 100% refund with no hassle."
 
