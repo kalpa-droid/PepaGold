@@ -1855,3 +1855,37 @@ body.app-body .en-svg-hand-scene {
     height: 330px;
   }
 }
+
+
+// V11: Object-first 3D flip cards under hands + bilingual ES/EN Memory label
+body.app-body .manos-word-card.is-flippable {
+  .mwc-photo-face {
+    img, .en-art-photo {
+      width: 118px;
+      height: 106px;
+      object-fit: contain;
+    }
+    .en-art-emoji {
+      font-size: 3.6rem;
+      line-height: 1;
+    }
+  }
+}
+
+body.app-body .mcf-bilingual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  .mcf-es .m-print {
+    font-size: 0.98rem;
+    line-height: 1.1;
+  }
+  .mcf-en {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #5C636A;
+    line-height: 1.1;
+  }
+}

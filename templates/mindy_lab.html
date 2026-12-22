@@ -7,13 +7,13 @@
   {% set _catalog_url = "/en/catalogo/" %}
   {% set _about_url = "/en/sobre-el-autor/" %}
   {% set _sample_url = "/samples/muestra-coleccion-mindy-en.pdf" %}
-  {% set _deck_url = "/data/mindy-phonics-en.json?v=10" %}
+  {% set _deck_url = "/data/mindy-phonics-en.json?v=11" %}
 {% else %}
   {% set _buy_url = "/montessori/coleccion-mindy/" %}
   {% set _catalog_url = "/catalogo/" %}
   {% set _about_url = "/sobre-el-autor/" %}
   {% set _sample_url = "/samples/muestra-coleccion-mindy-es.pdf" %}
-  {% set _deck_url = "/data/mindy-deck.json?v=10" %}
+  {% set _deck_url = "/data/mindy-deck.json?v=11" %}
 {% endif %}
 
 <aside class="reader-ribbon" aria-label="{% if _lang == 'en' %}About the printable edition{% else %}Sobre la edición imprimible{% endif %}">
@@ -56,7 +56,7 @@
     </button>
     <button type="button" role="tab" class="mindy-tab" id="tab-memoria" data-mode="memoria" aria-selected="false" aria-controls="panel-memoria">
       <span class="mt-ico" aria-hidden="true">🃏</span>
-      <span class="mt-txt"><strong>Phonics Memory</strong><small>Infinite Pattern</small></span>
+      <span class="mt-txt"><strong>Spanish Memory</strong><small>EN + ES · Spanish audio</small></span>
     </button>
     <button type="button" role="tab" class="mindy-tab" id="tab-dedos" data-mode="dedos" aria-selected="false" aria-controls="panel-dedos">
       <span class="mt-ico" aria-hidden="true">🎯</span>
@@ -386,8 +386,8 @@
 </div>
 
 {% if _lang == "en" %}
-<script src="/js/mindy_lab_en.js?v=10" defer></script>
+<script src="/js/mindy_lab_en.js?v=11" defer></script>
 {% else %}
-<script src="/js/mindy_lab.js?v=10" defer></script>
+<script src="/js/mindy_lab.js?v=11" defer></script>
 {% endif %}
 {% endblock %}

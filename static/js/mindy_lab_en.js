@@ -13,9 +13,11 @@
   const root = document.getElementById("mindy-lab");
   if (!root || root.dataset.lang !== "en") return;
 
-  const DECK_URL = root.dataset.deckUrl || "/data/mindy-phonics-en.json?v=10";
-  const ASSET_V = "10";
-  const RECENT_MEM_KEY = "pg_mindy_recent_mem_en_v1";
+  const DECK_URL = root.dataset.deckUrl || "/data/mindy-phonics-en.json?v=11";
+  const ES_DECK_URL = "/data/mindy-deck.json?v=11";
+  const ASSET_V = "11";
+  const RECENT_MEM_KEY = "pg_mindy_mem_bag_en_v2";
+  const LAST_MEM_KEY = "pg_mindy_mem_last_en_v2";
 
   // Fixed single warm hand tone (zero skin-tone selector clutter)
   const WARM_SKIN = {
@@ -49,6 +51,7 @@
 
   const state = {
     data: null,
+    bilingualCards: [],
     activeMode: "manos",
     // Game 1: Phonics Hands
     handSeries: "pink",
@@ -174,10 +177,11 @@
     { wx: 510, wy: 722, tx: 626, ty: 800, ang: 34 },  // Pinky
   ];
 
-  function renderWordSVG(tokens, x, y, rotDeg, showButtons) {
+  function renderWordSVG(tokens, x, y, rotDeg, showButtons, useCursive = false) {
     const totalChars = tokens.reduce((acc, t) => acc + t[0].length, 0);
-    const fontSize = totalChars >= 6 ? 27 : 31;
-    const charW = fontSize * 0.6;
+    const fontSize = totalChars >= 6 ? 26 : 30;
+    const fontFam = useCursive ? "'Playwrite ES', cursive" : "Andika, sans-serif";
+    const charW = fontSize * (useCursive ? 0.64 : 0.6);
     const totalW = totalChars * charW;
     let cursor = -totalW / 2;
     const letters = [];
@@ -187,13 +191,13 @@
       const w = txt.length * charW;
       const cx = cursor + w / 2;
       const color = MONTESSORI_EN[type] || "#1A1C1E";
-      letters.push(`<text x="${cx.toFixed(1)}" y="7" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${fontSize}" fill="${color}">${esc(txt)}</text>`);
+      letters.push(`<text x="${cx.toFixed(1)}" y="7" text-anchor="middle" font-family="${fontFam}" font-weight="${useCursive ? "500" : "700"}" font-size="${fontSize}" fill="${color}">${esc(txt)}</text>`);
       if (showButtons && btn !== "none") {
         if (btn === "dot") {
-          btns.push(`<circle cx="${cx.toFixed(1)}" cy="20" r="4.2" fill="${color}" />`);
+          btns.push(`<circle cx="${cx.toFixed(1)}" cy="21" r="4.2" fill="${color}" />`);
         } else if (btn === "dash") {
           const dw = Math.max(18, w * 0.82);
-          btns.push(`<line x1="${(cx - dw / 2).toFixed(1)}" y1="20" x2="${(cx + dw / 2).toFixed(1)}" y2="20" stroke="${color}" stroke-width="5" stroke-linecap="round" />`);
+          btns.push(`<line x1="${(cx - dw / 2).toFixed(1)}" y1="21" x2="${(cx + dw / 2).toFixed(1)}" y2="21" stroke="${color}" stroke-width="5" stroke-linecap="round" />`);
         }
       }
       cursor += w;
@@ -201,24 +205,25 @@
 
     return `
       <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${rotDeg.toFixed(1)})">
-        <rect x="${(-totalW / 2 - 12).toFixed(1)}" y="${(-fontSize + 4).toFixed(1)}" width="${(totalW + 24).toFixed(1)}" height="${(fontSize + (showButtons ? 24 : 12)).toFixed(1)}" rx="10" fill="rgba(255,255,255,0.82)" />
+        <rect x="${(-totalW / 2 - 12).toFixed(1)}" y="${(-fontSize + 4).toFixed(1)}" width="${(totalW + 24).toFixed(1)}" height="${(fontSize + (showButtons ? 25 : 13)).toFixed(1)}" rx="10" fill="rgba(255,255,255,0.84)" />
         ${letters.join("")}
         ${btns.join("")}
       </g>`;
   }
 
-  function renderPalmSVG(hand, x, y, includeSent) {
+  function renderPalmSVG(hand, x, y, includeSent, useCursive = false) {
     const fullTxt = hand.palmTok.map((t) => t[0]).join("");
-    const fontSize = fullTxt.length >= 5 ? 78 : fullTxt.length >= 4 ? 92 : 108;
+    const fontSize = fullTxt.length >= 5 ? 74 : fullTxt.length >= 4 ? 88 : 102;
+    const fontFam = useCursive ? "'Playwrite ES', cursive" : "Andika, sans-serif";
     const tspans = hand.palmTok
       .map(([txt, type]) => `<tspan fill="${MONTESSORI_EN[type] || "#1A1C1E"}">${esc(txt)}</tspan>`)
       .join("");
     return `
       <g transform="translate(${x}, ${y})">
-        <rect x="-135" y="-76" width="270" height="${includeSent ? 168 : 126}" rx="24" fill="rgba(255,255,255,0.72)" />
-        <text x="0" y="14" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${fontSize}">${tspans}</text>
-        <text x="0" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#4B5563">${esc(hand.ipa)}</text>
-        ${includeSent ? `<text x="0" y="78" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="17" fill="#1F2937">${esc(hand.sent)}</text>` : ""}
+        <rect x="-138" y="-76" width="276" height="${includeSent ? 168 : 126}" rx="24" fill="rgba(255,255,255,0.74)" />
+        <text x="0" y="14" text-anchor="middle" font-family="${fontFam}" font-weight="${useCursive ? "500" : "700"}" font-size="${fontSize}">${tspans}</text>
+        <text x="0" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#4B5563">${esc(hand.ipa)}</text>
+        ${includeSent ? `<text x="0" y="80" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="17" fill="#1F2937">${esc(hand.sent)}</text>` : ""}
       </g>`;
   }
 
@@ -228,13 +233,13 @@
       .map((fg, i) => {
         const g = SIDE_FINGERS[i];
         const tabColor = MONTESSORI_EN[fg.tabT] || "#D32F2F";
-        const tabFs = fg.tab.length >= 4 ? 24 : fg.tab.length === 3 ? 28 : 34;
+        const tabFs = fg.tab.length >= 4 ? 22 : fg.tab.length === 3 ? 26 : 32;
         return `
           <g class="en-finger-hit" data-word-audio="${esc(fg.audio)}" data-word="${esc(fg.w)}">
-            ${renderWordSVG(fg.tok, g.wx, g.wy, g.ang, true)}
+            ${renderWordSVG(fg.tok, g.wx, g.wy, g.ang, true, true)}
             <g transform="translate(${g.tx}, ${g.ty}) rotate(${g.ang})">
               <rect x="-42" y="-38" width="84" height="76" rx="18" fill="#FFFFFF" stroke="${borderColor}" stroke-width="4" />
-              <text x="0" y="11" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${tabFs}" fill="${tabColor}">${esc(fg.tab)}</text>
+              <text x="0" y="11" text-anchor="middle" font-family="'Playwrite ES', cursive" font-weight="500" font-size="${tabFs}" fill="${tabColor}">${esc(fg.tab)}</text>
             </g>
           </g>`;
       })
@@ -243,7 +248,7 @@
     return `
       <svg class="en-hand-svg" viewBox="0 0 960 860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phonics Hand ${esc(hand.palm)} front">
         <image href="/img/coleccion-mindy/hands/en-hand-front.webp?v=${ASSET_V}" x="0" y="0" width="960" height="860" preserveAspectRatio="xMidYMid meet" />
-        ${renderPalmSVG(hand, 272, 480, false)}
+        ${renderPalmSVG(hand, 272, 480, false, true)}
         ${fingersSvg}
       </svg>`;
   }
@@ -258,7 +263,7 @@
         const bang = -g.ang;
         return `
           <g class="en-finger-hit" data-word-audio="${esc(fg.audio)}" data-word="${esc(fg.w)}">
-            ${renderWordSVG(fg.tok, bx, g.wy, bang, false)}
+            ${renderWordSVG(fg.tok, bx, g.wy, bang, false, false)}
             <g transform="translate(${btx}, ${g.ty}) rotate(${bang})">
               <rect x="-46" y="-44" width="92" height="88" rx="18" fill="#FFFFFF" stroke="${borderColor}" stroke-width="4" />
               <text x="0" y="16" text-anchor="middle" font-size="48">${fg.icon}</text>
@@ -270,7 +275,7 @@
     return `
       <svg class="en-hand-svg" viewBox="0 0 960 860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phonics Hand ${esc(hand.palm)} back">
         <image href="/img/coleccion-mindy/hands/en-hand-back.webp?v=${ASSET_V}" x="0" y="0" width="960" height="860" preserveAspectRatio="xMidYMid meet" />
-        ${renderPalmSVG(hand, 688, 480, true)}
+        ${renderPalmSVG(hand, 688, 480, true, false)}
         ${fingersSvg}
       </svg>`;
   }
@@ -366,20 +371,21 @@
     }
 
     // 5 Interactive 2-Sided 3D Flip Word Cards below the hand!
+    // Front (visible on entry) = Object illustration/photo
+    // Back (on tap) = Flips 3D to show Print + Cursive word + Sound Buttons + audio!
     const grid = document.getElementById("en-hand-words-grid");
     grid.innerHTML = hand.fingers
       .map(
         (fg, idx) => `
         <button type="button" class="manos-word-card is-flippable is-series-${hand.series}" data-fidx="${idx}" aria-label="${esc(fg.w)}">
           <span class="mwc-inner">
-            <span class="mwc-face mwc-front">
-              <span class="mw-labels is-big-front">${renderTokensBothScripts(fg.tok)}</span>
-              <span class="en-mini-dots">${renderSoundDotsInline(fg.tok)}</span>
+            <span class="mwc-face mwc-front mwc-photo-face">
+              ${renderVisualArt(fg, "is-mini")}
               <span class="mwc-cue">↻</span>
             </span>
-            <span class="mwc-face mwc-back">
-              ${renderVisualArt(fg, "is-mini")}
-              <span class="mw-labels">${renderTokensBothScripts(fg.tok)}</span>
+            <span class="mwc-face mwc-back mwc-word-face">
+              <span class="mw-labels is-big-front">${renderTokensBothScripts(fg.tok)}</span>
+              <span class="en-mini-dots">${renderSoundDotsInline(fg.tok)}</span>
             </span>
           </span>
         </button>`
@@ -413,33 +419,40 @@
   }
 
   // =========================================================================
-  // GAME 2: PHONICS MEMORY (140 Cards, Infinite Pattern, 6 | 12 | 16, non-repeating)
+  // GAME 2: MEMORY (Bilingual ES + EN cards, reads aloud in SPANISH to learn Spanish!
+  //         Guaranteed non-repeating bag across all 147 cards!)
   // =========================================================================
-  function getRecentMemIds() {
+  function drawUniqueMemoryCards(allCards, count) {
+    let bag = [];
+    let lastIds = [];
     try {
-      const arr = JSON.parse(localStorage.getItem(RECENT_MEM_KEY) || "[]");
-      return Array.isArray(arr) ? arr : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveRecentMemIds(ids) {
-    try {
-      const merged = [...ids, ...getRecentMemIds().filter((id) => !ids.includes(id))].slice(0, 48);
-      localStorage.setItem(RECENT_MEM_KEY, JSON.stringify(merged));
+      const rawBag = JSON.parse(localStorage.getItem(RECENT_MEM_KEY) || "[]");
+      if (Array.isArray(rawBag)) bag = rawBag;
+      const rawLast = JSON.parse(localStorage.getItem(LAST_MEM_KEY) || "[]");
+      if (Array.isArray(rawLast)) lastIds = rawLast;
     } catch (_) {}
+
+    const byId = new Map(allCards.map((c) => [c.id, c]));
+    bag = bag.filter((id) => byId.has(id));
+    if (bag.length < count) {
+      const lastSet = new Set(lastIds);
+      const freshRefill = shuffle(allCards.map((c) => c.id).filter((id) => !bag.includes(id) && !lastSet.has(id)));
+      const tailRefill = shuffle(allCards.map((c) => c.id).filter((id) => !bag.includes(id) && lastSet.has(id)));
+      bag = [...bag, ...freshRefill, ...tailRefill];
+    }
+    const pickedIds = bag.slice(0, count);
+    const remaining = bag.slice(count);
+    try {
+      localStorage.setItem(RECENT_MEM_KEY, JSON.stringify(remaining));
+      localStorage.setItem(LAST_MEM_KEY, JSON.stringify(pickedIds));
+    } catch (_) {}
+    return pickedIds.map((id) => byId.get(id)).filter(Boolean);
   }
 
   function startMemoryGame() {
     const pairs = state.memPairs;
-    // Exclude abstract Heart Words from visual memory so every card is concrete & memorable
-    const pool = state.data.cards.filter((c) => c.suit !== "heart");
-    const recent = new Set(getRecentMemIds());
-    const fresh = shuffle(pool.filter((c) => !recent.has(c.id)));
-    const fallback = shuffle(pool.filter((c) => recent.has(c.id)));
-    const chosen = [...fresh, ...fallback].slice(0, pairs);
-    saveRecentMemIds(chosen.map((c) => c.id));
+    const pool = state.bilingualCards.length ? state.bilingualCards : state.data.cards.filter((c) => c.suit !== "heart");
+    const chosen = drawUniqueMemoryCards(pool, pairs);
 
     const deck = [];
     chosen.forEach((c) => {
@@ -467,19 +480,27 @@
         const isMatched = state.memMatched.has(item.pairId);
         const isFlipped = isMatched || state.memFlipped.includes(idx);
         const c = item.card;
+        const labelEs = c.word_es || c.w;
+        const labelEn = c.word_en || c.w;
+        const visualHtml = c.photo_img
+          ? `<img class="en-art-photo is-mem" src="${c.photo_img}?v=${ASSET_V}" alt="${esc(labelEn)}" width="240" height="210" loading="lazy">`
+          : `<span class="en-art-emoji is-mem" role="img" aria-label="${esc(labelEn)}">${c.icon || "✨"}</span>`;
         return `
           <button type="button"
                   class="mem-card${isFlipped ? " is-flipped" : ""}${isMatched ? " is-matched" : ""}"
                   data-idx="${idx}"
-                  aria-label="${isFlipped ? esc(c.w) : "Phonics card"}">
+                  aria-label="${isFlipped ? esc(`${labelEs} - ${labelEn}`) : "Memory card"}">
             <span class="mem-card-inner">
               <span class="mem-face mem-back">
                 <img src="${state.data.back_img}" alt="Infinite Pattern" width="320" height="522">
               </span>
               <span class="mem-face mem-front">
-                <span class="mem-clean-front en-suit-${c.suit}">
-                  ${renderVisualArt(c, "is-mem")}
-                  <span class="mcf-words">${renderSimpleEnWord(c.w)}</span>
+                <span class="mem-clean-front ${c.is_vowel ? "is-vowel" : "is-cons"}">
+                  ${visualHtml}
+                  <span class="mcf-words mcf-bilingual">
+                    <span class="mcf-es">${renderSimpleEsWord(labelEs)}</span>
+                    <span class="mcf-en">${esc(labelEn)}</span>
+                  </span>
                 </span>
               </span>
             </span>
@@ -492,12 +513,12 @@
     });
   }
 
-  function renderSimpleEnWord(word) {
-    const vowels = /[aeiou]/i;
+  function renderSimpleEsWord(word) {
+    const vowels = /[aeiouáéíóúü]/i;
     const html = Array.from(word)
       .map((ch) => (vowels.test(ch) ? `<span class="m-v">${esc(ch)}</span>` : `<span class="m-c">${esc(ch)}</span>`))
       .join("");
-    return `<span class="m-word m-print">${html}</span><span class="m-word m-cursive">${html}</span>`;
+    return `<span class="m-word m-print">${html}</span>`;
   }
 
   function onMemoryFlip(idx, totalPairs) {
@@ -506,7 +527,12 @@
     if (!item || state.memMatched.has(item.pairId) || state.memFlipped.includes(idx)) return;
 
     state.memFlipped.push(idx);
-    playAudio(item.card.audio_word, item.card.w);
+    // Voice reads aloud in SPANISH so English-speaking kids learn Spanish vocabulary!
+    if (item.card.audio_es) {
+      playAudio(item.card.audio_es, item.card.word_es);
+    } else {
+      playAudio(item.card.audio_word, item.card.w);
+    }
     const btn = document.querySelector(`#en-mem-grid .mem-card[data-idx="${idx}"]`);
     if (btn) btn.classList.add("is-flipped");
 
@@ -913,13 +939,18 @@
     switchMode(initialHash);
   }
 
-  fetch(DECK_URL)
-    .then((r) => {
+  Promise.all([
+    fetch(DECK_URL).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
-    })
-    .then((data) => {
+    }),
+    fetch(ES_DECK_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ])
+    .then(([data, esDeck]) => {
       state.data = data;
+      state.bilingualCards = esDeck && Array.isArray(esDeck.cards) ? esDeck.cards : [];
       renderHandsStage(false, true);
       startMemoryGame();
       startFamilyGame("a-at", false);

@@ -12,10 +12,11 @@
 
   const PAGE_LANG = root.dataset.lang === "en" ? "en" : "es";
   const DECK_URL = root.dataset.deckUrl || "/data/mindy-deck.json";
-  const ASSET_V = "10";
+  const ASSET_V = "11";
   const VOWEL_RE = /[aeiouáéíóúüAEIOUÁÉÍÓÚÜ]/;
   const LETTER_RE = /[a-zA-ZñÑáéíóúüÁÉÍÓÚÜ]/;
-  const RECENT_MEM_KEY = "pg_mindy_recent_mem_v1";
+  const RECENT_MEM_KEY = "pg_mindy_mem_bag_es_v2";
+  const LAST_MEM_KEY = "pg_mindy_mem_last_es_v2";
 
   const state = {
     deck: null,
@@ -236,21 +237,20 @@
     }
 
     // Real vocabulary cards below: 2-sided 3D flip cards!
-    // Front = Pure Montessori decoding (Print + Cursive, no photo so child reads first)
-    // Back (on tap) = Real unclipped photo + Print + Cursive + native Spanish voice!
+    // Front (visible on entry) = Real unclipped object photo
+    // Back (on tap) = Flips 3D to show Print + Cursive Montessori word + native Spanish voice!
     const grid = document.getElementById("manos-words-grid");
     const list = cardsForLetter(hand.letter);
     grid.innerHTML = list
       .map((c) => `
         <button type="button" class="manos-word-card is-flippable ${c.is_vowel ? "is-vowel" : "is-cons"}" data-card-id="${c.id}" aria-label="${esc(c.word_es)}">
           <span class="mwc-inner">
-            <span class="mwc-face mwc-front">
-              <span class="mw-labels is-big-front">${renderBothScripts(c.word_es)}</span>
+            <span class="mwc-face mwc-front mwc-photo-face">
+              <img src="${c.photo_img}?v=${ASSET_V}" alt="${esc(c.word_es)}" width="320" height="280" loading="lazy">
               <span class="mwc-cue">↻</span>
             </span>
-            <span class="mwc-face mwc-back">
-              <img src="${c.photo_img}?v=${ASSET_V}" alt="${esc(c.word_es)}" width="320" height="280" loading="lazy">
-              <span class="mw-labels">${renderBothScripts(c.word_es)}</span>
+            <span class="mwc-face mwc-back mwc-word-face">
+              <span class="mw-labels is-big-front">${renderBothScripts(c.word_es)}</span>
             </span>
           </span>
         </button>
@@ -273,32 +273,38 @@
   }
 
   // =========================================================================
-  // JUEGO 2: MEMOTEST BARAJA (6 | 12 | 16, azar real sin repetir entre visitas)
+  // JUEGO 2: MEMOTEST BARAJA (6 | 12 | 16, bolsa aleatoria sin repetir entre partidas)
   // =========================================================================
-  function getRecentMemIds() {
+  function drawUniqueMemoryCards(allCards, count) {
+    let bag = [];
+    let lastIds = [];
     try {
-      const raw = localStorage.getItem(RECENT_MEM_KEY);
-      const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveRecentMemIds(newIds) {
-    try {
-      const merged = [...newIds, ...getRecentMemIds().filter((id) => !newIds.includes(id))].slice(0, 48);
-      localStorage.setItem(RECENT_MEM_KEY, JSON.stringify(merged));
+      const rawBag = JSON.parse(localStorage.getItem(RECENT_MEM_KEY) || "[]");
+      if (Array.isArray(rawBag)) bag = rawBag;
+      const rawLast = JSON.parse(localStorage.getItem(LAST_MEM_KEY) || "[]");
+      if (Array.isArray(rawLast)) lastIds = rawLast;
     } catch (_) {}
+
+    const byId = new Map(allCards.map((c) => [c.id, c]));
+    bag = bag.filter((id) => byId.has(id));
+    if (bag.length < count) {
+      const lastSet = new Set(lastIds);
+      const freshRefill = shuffle(allCards.map((c) => c.id).filter((id) => !bag.includes(id) && !lastSet.has(id)));
+      const tailRefill = shuffle(allCards.map((c) => c.id).filter((id) => !bag.includes(id) && lastSet.has(id)));
+      bag = [...bag, ...freshRefill, ...tailRefill];
+    }
+    const pickedIds = bag.slice(0, count);
+    const remaining = bag.slice(count);
+    try {
+      localStorage.setItem(RECENT_MEM_KEY, JSON.stringify(remaining));
+      localStorage.setItem(LAST_MEM_KEY, JSON.stringify(pickedIds));
+    } catch (_) {}
+    return pickedIds.map((id) => byId.get(id)).filter(Boolean);
   }
 
   function startMemoryGame() {
     const pairs = state.memPairs;
-    const recent = new Set(getRecentMemIds());
-    const freshPool = shuffle(state.deck.cards.filter((c) => !recent.has(c.id)));
-    const fallbackPool = shuffle(state.deck.cards.filter((c) => recent.has(c.id)));
-    const chosen = [...freshPool, ...fallbackPool].slice(0, pairs);
-    saveRecentMemIds(chosen.map((c) => c.id));
+    const chosen = drawUniqueMemoryCards(state.deck.cards, pairs);
 
     const deck = [];
     chosen.forEach((c) => {
