@@ -53,10 +53,10 @@
               </ul>
             {% elif book.interactive_url %}
               <ul class="drawer-mindy-links">
-                <li><a href="{{ book.interactive_url }}#manos">🖐️ {% if _lang == "en" %}Syllabic Hands 3D{% else %}Manos Silábicas 3D{% endif %}</a></li>
-                <li><a href="{{ book.interactive_url }}#memoria">🃏 {% if _lang == "en" %}Memory Card Deck{% else %}Memotest Baraja{% endif %}</a></li>
-                <li><a href="{{ book.interactive_url }}#dedos">🎯 {% if _lang == "en" %}Build the Row{% else %}Arma la Fila{% endif %}</a></li>
-                <li><a href="{{ book.interactive_url }}#murales">🌍 {% if _lang == "en" %}Learn English{% else %}Aprende Inglés{% endif %}</a></li>
+                <li><a href="{{ book.interactive_url }}#manos">🖐️ {% if _lang == "en" %}Phonics Hands 3D{% else %}Manos Silábicas 3D{% endif %}</a></li>
+                <li><a href="{{ book.interactive_url }}#memoria">🃏 {% if _lang == "en" %}Phonics Memory{% else %}Memotest Baraja{% endif %}</a></li>
+                <li><a href="{{ book.interactive_url }}#dedos">🎯 {% if _lang == "en" %}Build the Family{% else %}Arma la Fila{% endif %}</a></li>
+                <li><a href="{{ book.interactive_url }}#murales">{% if _lang == "en" %}📖 Flip &amp; Read{% else %}🌍 Aprende Inglés{% endif %}</a></li>
               </ul>
             {% endif %}
           </div>

@@ -12,7 +12,7 @@
 
   const PAGE_LANG = root.dataset.lang === "en" ? "en" : "es";
   const DECK_URL = root.dataset.deckUrl || "/data/mindy-deck.json";
-  const ASSET_V = "8";
+  const ASSET_V = "9";
   const VOWEL_RE = /[aeiouáéíóúüAEIOUÁÉÍÓÚÜ]/;
   const LETTER_RE = /[a-zA-ZñÑáéíóúüÁÉÍÓÚÜ]/;
   const RECENT_MEM_KEY = "pg_mindy_recent_mem_v1";
@@ -235,14 +235,24 @@
       document.getElementById("fold-card-scene").classList.remove("is-flipped");
     }
 
-    // Real vocabulary cards below (100% unclipped photos + Spanish Print & Cursive)
+    // Real vocabulary cards below: 2-sided 3D flip cards!
+    // Front = Pure Montessori decoding (Print + Cursive, no photo so child reads first)
+    // Back (on tap) = Real unclipped photo + Print + Cursive + native Spanish voice!
     const grid = document.getElementById("manos-words-grid");
     const list = cardsForLetter(hand.letter);
     grid.innerHTML = list
       .map((c) => `
-        <button type="button" class="manos-word-card ${c.is_vowel ? "is-vowel" : "is-cons"}" data-card-id="${c.id}">
-          <img src="${c.photo_img}?v=${ASSET_V}" alt="${esc(c.word_es)}" width="320" height="280" loading="lazy">
-          <span class="mw-labels">${renderBothScripts(c.word_es)}</span>
+        <button type="button" class="manos-word-card is-flippable ${c.is_vowel ? "is-vowel" : "is-cons"}" data-card-id="${c.id}" aria-label="${esc(c.word_es)}">
+          <span class="mwc-inner">
+            <span class="mwc-face mwc-front">
+              <span class="mw-labels is-big-front">${renderBothScripts(c.word_es)}</span>
+              <span class="mwc-cue">↻</span>
+            </span>
+            <span class="mwc-face mwc-back">
+              <img src="${c.photo_img}?v=${ASSET_V}" alt="${esc(c.word_es)}" width="320" height="280" loading="lazy">
+              <span class="mw-labels">${renderBothScripts(c.word_es)}</span>
+            </span>
+          </span>
         </button>
       `)
       .join("");
@@ -251,8 +261,7 @@
       btn.addEventListener("click", () => {
         const card = state.deck.cards.find((x) => x.id === btn.dataset.cardId);
         if (!card) return;
-        btn.classList.add("is-pulse");
-        setTimeout(() => btn.classList.remove("is-pulse"), 420);
+        btn.classList.toggle("is-flipped");
         playAudioFile(card.audio_es, card.word_es, "es");
       });
     });
@@ -475,7 +484,7 @@
   }
 
   // =========================================================================
-  // JUEGO 4: APRENDE INGLÉS (Teclado A-Z + foto limpia + ES imprenta/carta + EN)
+  // JUEGO 4: APRENDE INGLÉS (Carta grande con giro 3D: Frente ES -> Reverso EN)
   // =========================================================================
   function applyMuralLetter(letterVal, shouldSpeak) {
     state.muralLetter = letterVal;
@@ -491,23 +500,41 @@
   function renderMuralCard(shouldSpeak) {
     if (!state.muralList.length) return;
     const card = state.muralList[state.muralIdx];
+    const scene = document.getElementById("mural-flip-scene");
+    if (scene) scene.classList.remove("is-flipped");
 
     document.getElementById("mural-counter").textContent = `${state.muralIdx + 1} / ${state.muralList.length}`;
-    const frame = document.getElementById("mural-poster-frame");
-    frame.className = `mural-poster-frame ${card.is_vowel ? "is-vowel" : "is-cons"}`;
+    const kindCls = card.is_vowel ? "is-vowel" : "is-cons";
+    const frameFront = document.getElementById("mural-poster-frame");
+    const frameBack = document.getElementById("mural-poster-frame-back");
+    if (frameFront) frameFront.className = `flip-flashcard-face flip-flashcard-front mural-poster-frame ${kindCls}`;
+    if (frameBack) frameBack.className = `flip-flashcard-face flip-flashcard-back mural-poster-frame ${kindCls}`;
 
-    const img = document.getElementById("mural-poster-img");
-    img.src = `${card.photo_img}?v=${ASSET_V}`;
-    img.alt = `${card.word_es} — ${card.word_en}`;
+    const imgFront = document.getElementById("mural-poster-img");
+    const imgBack = document.getElementById("mural-poster-img-back");
+    if (imgFront) {
+      imgFront.src = `${card.photo_img}?v=${ASSET_V}`;
+      imgFront.alt = card.word_es;
+    }
+    if (imgBack) {
+      imgBack.src = `${card.photo_img}?v=${ASSET_V}`;
+      imgBack.alt = card.word_en;
+    }
 
-    const wordsEl = document.getElementById("mural-poster-words");
-    wordsEl.innerHTML = `
-      <div class="mural-word-es">${renderBothScripts(card.word_es, "is-poster")}</div>
-      <div class="mural-word-en">${esc(card.word_en)}</div>
-    `;
+    const wordsEs = document.getElementById("mural-poster-words-es");
+    if (wordsEs) {
+      wordsEs.innerHTML = `<div class="mural-word-es">${renderBothScripts(card.word_es, "is-poster")}</div>`;
+    }
+    const wordsEn = document.getElementById("mural-poster-words-en");
+    if (wordsEn) {
+      wordsEn.innerHTML = `
+        <div class="mural-word-es">${renderBothScripts(card.word_en, "is-poster")}</div>
+        <div class="mural-word-en">${esc(card.word_es)}</div>
+      `;
+    }
 
     if (shouldSpeak) {
-      playAudioFile(card.audio_en, card.word_en, "en");
+      playAudioFile(card.audio_es, card.word_es, "es");
     }
   }
 
@@ -590,11 +617,38 @@
       state.muralIdx = (state.muralIdx + 1) % state.muralList.length;
       renderMuralCard(true);
     });
-    document.getElementById("mural-speak-en").addEventListener("click", () => {
+    const flipMuralCard = () => {
+      const scene = document.getElementById("mural-flip-scene");
+      if (!scene) return;
+      const nowFlipped = scene.classList.toggle("is-flipped");
+      const card = state.muralList[state.muralIdx];
+      if (!card) return;
+      if (nowFlipped) {
+        playAudioFile(card.audio_en, card.word_en, "en");
+      } else {
+        playAudioFile(card.audio_es, card.word_es, "es");
+      }
+    };
+    const muralScene = document.getElementById("mural-flip-scene");
+    if (muralScene) {
+      muralScene.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        flipMuralCard();
+      });
+      muralScene.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flipMuralCard();
+        }
+      });
+    }
+    document.getElementById("mural-speak-en").addEventListener("click", (e) => {
+      e.stopPropagation();
       const card = state.muralList[state.muralIdx];
       if (card) playAudioFile(card.audio_en, card.word_en, "en");
     });
-    document.getElementById("mural-speak-es").addEventListener("click", () => {
+    document.getElementById("mural-speak-es").addEventListener("click", (e) => {
+      e.stopPropagation();
       const card = state.muralList[state.muralIdx];
       if (card) playAudioFile(card.audio_es, card.word_es, "es");
     });

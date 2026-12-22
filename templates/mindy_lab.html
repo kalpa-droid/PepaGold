@@ -1,100 +1,258 @@
 {% extends "app_shell.html" %}
-{% block universe %}montessori{% endblock %}
-{% block body_class %}is-mindy-lab{% endblock %}
 
 {% block content %}
-{% set _lang = lang | default(value="es") %}
-{% set _buy_url = "/en/montessori/coleccion-mindy/" if _lang == "en" else "/montessori/coleccion-mindy/" %}
-{% set _sample_url = "/samples/muestra-coleccion-mindy-en.pdf" if _lang == "en" else "/samples/muestra-coleccion-mindy-es.pdf" %}
-{% set _catalog_url = "/en/montessori/" if _lang == "en" else "/montessori/" %}
-{% set _about_url = "/en/sobre-el-autor/" if _lang == "en" else "/sobre-el-autor/" %}
+{% set _lang = page.lang | default(value="es") %}
+{% if _lang == "en" %}
+  {% set _buy_url = "/en/montessori/coleccion-mindy/" %}
+  {% set _catalog_url = "/en/catalogo/" %}
+  {% set _about_url = "/en/sobre-el-autor/" %}
+  {% set _sample_url = "/samples/muestra-coleccion-mindy-en.pdf" %}
+  {% set _deck_url = "/data/mindy-phonics-en.json?v=9" %}
+{% else %}
+  {% set _buy_url = "/montessori/coleccion-mindy/" %}
+  {% set _catalog_url = "/catalogo/" %}
+  {% set _about_url = "/sobre-el-autor/" %}
+  {% set _sample_url = "/samples/muestra-coleccion-mindy-es.pdf" %}
+  {% set _deck_url = "/data/mindy-deck.json?v=9" %}
+{% endif %}
 
-<div class="mindy-lab-shell" id="mindy-lab" data-lang="{{ _lang }}" data-deck-url="/data/mindy-deck.json">
+<aside class="reader-ribbon" aria-label="{% if _lang == 'en' %}About the printable edition{% else %}Sobre la edición imprimible{% endif %}">
+  <span class="ribbon-copy">
+    {% if _lang == "en" %}
+      Free Montessori Phonics Lab (ages 3–7) · Native English Sound Buttons, Word Families &amp; Heart Words
+    {% else %}
+      Laboratorio gratuito (3 a 7 años) · Método Mindy Montessori con voz en español e inglés
+    {% endif %}
+  </span>
+  <span class="ribbon-links">
+    <a class="ribbon-cta" href="{{ _buy_url }}">{% if _lang == "en" %}See Printable Edition ($21.00 USD) →{% else %}Ver Ecosistema 5 en 1 ($21.00 USD) →{% endif %}</a>
+    <a class="ribbon-cat" href="{{ _catalog_url }}" data-open-drawer>{% if _lang == "en" %}Catalog{% else %}Catálogo{% endif %}</a>
+  </span>
+</aside>
 
-  <!-- Cinta superior compacta (1 línea) -->
-  <div class="reader-ribbon">
-    <span class="ribbon-copy">{{ ui.app.mindy_ribbon_text }}</span>
-    <span class="ribbon-links">
-      <a href="{{ _buy_url }}" class="ribbon-cta" data-pg-origin="mindy-ribbon">{{ ui.app.mindy_ribbon_cta }} ($21.00 USD) →</a>
-      <a href="{{ _catalog_url }}" class="ribbon-cat" data-open-drawer>{{ ui.app.reader_ribbon_catalog }}</a>
-    </span>
-  </div>
-
-  <!-- Encabezado visual y breve: Aprende Jugando -->
-  <section class="mindy-hero mindy-hero-compact">
+<div class="mindy-lab-shell" id="mindy-lab" data-lang="{{ _lang }}" data-deck-url="{{ _deck_url }}">
+  <!-- Cabecera limpia y visual -->
+  <header class="mindy-hero mindy-hero-compact">
     <div class="mindy-hero-brand">
-      <img src="/img/coleccion-mindy/shared/mascota.webp" alt="Mascota Colección Mindy" width="76" height="88" class="mindy-mascot-avatar" fetchpriority="high">
+      <img class="mindy-hero-mascot" src="/img/coleccion-mindy/shared/mascota.webp" alt="Mindy" width="96" height="106">
       <div class="mindy-hero-copy">
-        <div class="mindy-logo-row">
-          <img src="/img/coleccion-mindy/shared/logo-mindy.svg" alt="Colección Mindy" width="106" height="40" class="mindy-logo-svg">
-          <span class="mindy-age-pill">{% if _lang == "en" %}Learn by Playing{% else %}Aprende Jugando{% endif %}</span>
+        <div class="mindy-hero-eyebrow">
+          <img class="mindy-hero-logo" src="/img/coleccion-mindy/shared/logo-mindy.svg" alt="Mindy" width="96" height="32">
+          <span>{% if _lang == "en" %}Learn by Playing{% else %}Aprende Jugando{% endif %}</span>
         </div>
-        <h1>{% if _lang == "en" %}Listen &amp; Read the Alphabet{% else %}Escucha y Lee el Abecedario{% endif %}</h1>
+        <h1>{% if _lang == "en" %}Listen &amp; Read with Phonics{% else %}Escucha y Lee el Abecedario{% endif %}</h1>
+      </div>
+    </div>
+  </header>
+
+{% if _lang == "en" %}
+  <!-- =================================================================== -->
+  <!-- 100% NATIVE ENGLISH MONTESSORI PHONICS LAB (ZERO SPANISH MIXED IN)  -->
+  <!-- =================================================================== -->
+  <nav class="mindy-mode-tabs" role="tablist" aria-label="Phonics games">
+    <button type="button" role="tab" class="mindy-tab is-active" id="tab-manos" data-mode="manos" aria-selected="true" aria-controls="panel-manos">
+      <span class="mt-ico" aria-hidden="true">🖐️</span>
+      <span class="mt-txt"><strong>Phonics Hands</strong><small>30 Hands · Tap to flip 3D</small></span>
+    </button>
+    <button type="button" role="tab" class="mindy-tab" id="tab-memoria" data-mode="memoria" aria-selected="false" aria-controls="panel-memoria">
+      <span class="mt-ico" aria-hidden="true">🃏</span>
+      <span class="mt-txt"><strong>Phonics Memory</strong><small>Infinite Pattern</small></span>
+    </button>
+    <button type="button" role="tab" class="mindy-tab" id="tab-dedos" data-mode="dedos" aria-selected="false" aria-controls="panel-dedos">
+      <span class="mt-ico" aria-hidden="true">🎯</span>
+      <span class="mt-txt"><strong>Build the Family</strong><small>5 rhyming cards</small></span>
+    </button>
+    <button type="button" role="tab" class="mindy-tab" id="tab-murales" data-mode="murales" aria-selected="false" aria-controls="panel-murales">
+      <span class="mt-ico" aria-hidden="true">📖</span>
+      <span class="mt-txt"><strong>Flip &amp; Read</strong><small>140 Phonics Cards</small></span>
+    </button>
+  </nav>
+
+  <!-- EN PANEL 1: PHONICS HANDS 3D (3 Series Color Buttons + Single Warm 3D Wrist-Flip Hand) -->
+  <section id="panel-manos" class="mindy-panel is-active" role="tabpanel" aria-labelledby="tab-manos">
+    <div class="en-series-bar" id="en-hands-series" role="tablist" aria-label="Montessori series">
+      <button type="button" class="series-pill is-pink is-active" data-series="pink"><span class="sp-dot"></span>Pink · CVC</button>
+      <button type="button" class="series-pill is-blue" data-series="blue"><span class="sp-dot"></span>Blue · Blends &amp; Digraphs</button>
+      <button type="button" class="series-pill is-green" data-series="green"><span class="sp-dot"></span>Green · Long &amp; R</button>
+    </div>
+    <div class="mindy-az-bar en-pattern-bar" id="en-hands-patterns" role="listbox" aria-label="Select word family"></div>
+
+    <div class="mindy-stage-card manos-clean-stage">
+      <div class="manos-stage-head">
+        <div class="manos-letter-display" id="en-hand-header"></div>
+      </div>
+
+      <div class="manos-canvas-stage">
+        <button type="button" class="mural-nav-btn manos-arrow" id="en-hand-prev" aria-label="Previous hand">‹</button>
+
+        <div class="manos-fold-wrap">
+          <div class="fold-card-scene en-svg-hand-scene" id="en-fold-hand-scene" tabindex="0" role="button" aria-label="Tap hand to flip 3D and listen">
+            <div class="fold-card-inner">
+              <div class="fold-face fold-front" id="en-hand-front-svg"></div>
+              <div class="fold-face fold-back" id="en-hand-back-svg"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="mural-nav-btn manos-arrow" id="en-hand-next" aria-label="Next hand">›</button>
+      </div>
+
+      <!-- 5 Interactive 2-Sided 3D Flip Word Cards -->
+      <div class="manos-words-grid" id="en-hand-words-grid"></div>
+    </div>
+  </section>
+
+  <!-- EN PANEL 2: PHONICS MEMORY (New Deal + 6 | 12 | 16, non-repeating random) -->
+  <section id="panel-memoria" class="mindy-panel" role="tabpanel" aria-labelledby="tab-memoria" hidden>
+    <div class="mindy-stage-card">
+      <div class="game-bar">
+        <div class="game-bar-controls">
+          <button type="button" class="btn-solid btn-sm" id="en-mem-restart">🔀 New Deal</button>
+          <div class="mc-seg" id="en-mem-size-seg" role="radiogroup" aria-label="Number of cards">
+            <button type="button" class="mc-btn" data-mem-pairs="3">6</button>
+            <button type="button" class="mc-btn is-active" data-mem-pairs="6">12</button>
+            <button type="button" class="mc-btn" data-mem-pairs="8">16</button>
+          </div>
+        </div>
+        <div class="game-stats">
+          <span class="gstat" id="en-mem-pairs-stat">0 / 6</span>
+          <span class="gstat" id="en-mem-moves-stat">0 turns</span>
+        </div>
+      </div>
+
+      <div class="mem-grid" id="en-mem-grid"></div>
+      <div class="game-win-banner" id="en-mem-win" hidden></div>
+    </div>
+  </section>
+
+  <!-- EN PANEL 3: BUILD THE FAMILY (3 Series Buttons + Pattern Bar + 5-Slot Row) -->
+  <section id="panel-dedos" class="mindy-panel" role="tabpanel" aria-labelledby="tab-dedos" hidden>
+    <div class="en-series-bar" id="en-fam-series" role="tablist" aria-label="Montessori series">
+      <button type="button" class="series-pill is-pink is-active" data-series="pink"><span class="sp-dot"></span>Pink · CVC</button>
+      <button type="button" class="series-pill is-blue" data-series="blue"><span class="sp-dot"></span>Blue · Blends &amp; Digraphs</button>
+      <button type="button" class="series-pill is-green" data-series="green"><span class="sp-dot"></span>Green · Long &amp; R</button>
+    </div>
+    <div class="mindy-az-bar en-pattern-bar" id="en-fam-patterns" role="listbox" aria-label="Select word family"></div>
+
+    <div class="mindy-stage-card">
+      <div class="game-bar">
+        <div class="game-bar-controls">
+          <button type="button" class="btn-solid btn-sm" id="en-fam-random">🎲 Random family</button>
+        </div>
+        <div class="game-stats">
+          <span class="gstat" id="en-fam-progress">0 / 5</span>
+        </div>
+      </div>
+
+      <div class="dedos-target-row" id="en-fam-slots"></div>
+      <div class="dedos-pool" id="en-fam-pool"></div>
+      <div class="game-win-banner" id="en-fam-win" hidden></div>
+    </div>
+  </section>
+
+  <!-- EN PANEL 4: FLIP & READ (140 2-Sided Phonics Cards · 7 Suit Color Pills) -->
+  <section id="panel-murales" class="mindy-panel" role="tabpanel" aria-labelledby="tab-murales" hidden>
+    <div class="en-suit-bar" id="en-deck-suits" role="listbox" aria-label="Select phonics group">
+      <button type="button" class="suit-pill is-all is-active" data-suit="all">★ All (140)</button>
+      <button type="button" class="suit-pill is-a" data-suit="a"><span class="sp-dot"></span>Short A</button>
+      <button type="button" class="suit-pill is-e" data-suit="e"><span class="sp-dot"></span>Short E</button>
+      <button type="button" class="suit-pill is-i" data-suit="i"><span class="sp-dot"></span>Short I</button>
+      <button type="button" class="suit-pill is-o" data-suit="o"><span class="sp-dot"></span>Short O</button>
+      <button type="button" class="suit-pill is-u" data-suit="u"><span class="sp-dot"></span>Short U</button>
+      <button type="button" class="suit-pill is-long" data-suit="long"><span class="sp-dot"></span>Long Vowels</button>
+      <button type="button" class="suit-pill is-heart" data-suit="heart"><span class="sp-dot"></span>Heart Words</button>
+    </div>
+
+    <div class="mindy-stage-card">
+      <div class="game-bar">
+        <div class="game-bar-controls">
+          <button type="button" class="btn-ghost btn-sm" id="en-deck-shuffle">🔀 Shuffle</button>
+        </div>
+        <div class="game-stats">
+          <span class="gstat" id="en-deck-counter">1 / 140</span>
+        </div>
+      </div>
+
+      <div class="mural-stage">
+        <button type="button" class="mural-nav-btn" id="en-deck-prev" aria-label="Previous card">‹</button>
+
+        <div class="flip-flashcard-scene en-phonics-card-scene" id="en-deck-card" tabindex="0" role="button" aria-label="Tap card to flip for self-check">
+          <div class="flip-flashcard-inner">
+            <!-- SIDE A: PURE DECODING (Sound Buttons, Magic-e Arc, Heart Words) -->
+            <div class="flip-flashcard-face flip-flashcard-front" id="en-deck-front"></div>
+            <!-- SIDE B: SELF-CHECK (Illustration, Elkonin Boxes, Decodable Sentence) -->
+            <div class="flip-flashcard-face flip-flashcard-back" id="en-deck-back"></div>
+          </div>
+        </div>
+
+        <button type="button" class="mural-nav-btn" id="en-deck-next" aria-label="Next card">›</button>
       </div>
     </div>
   </section>
 
-  <!-- Selector de los 4 Juegos -->
-  <nav class="mindy-mode-tabs" role="tablist" aria-label="{% if _lang == 'en' %}Interactive games{% else %}Juegos interactivos{% endif %}">
+{% else %}
+  <!-- =================================================================== -->
+  <!-- SPANISH MONTESSORI LAB (27 LETRAS A–Z + CARTAS CON GIRO 3D)         -->
+  <!-- =================================================================== -->
+  <nav class="mindy-mode-tabs" role="tablist" aria-label="Juegos del abecedario">
     <button type="button" role="tab" class="mindy-tab is-active" id="tab-manos" data-mode="manos" aria-selected="true" aria-controls="panel-manos">
       <span class="mt-ico" aria-hidden="true">🖐️</span>
-      <span class="mt-txt"><strong>{% if _lang == "en" %}Syllabic Hands{% else %}Manos Silábicas{% endif %}</strong><small>{% if _lang == "en" %}Tap &amp; flip 3D{% else %}Toca y gira en 3D{% endif %}</small></span>
+      <span class="mt-txt"><strong>Manos Silábicas</strong><small>Toca y gira en 3D</small></span>
     </button>
     <button type="button" role="tab" class="mindy-tab" id="tab-memoria" data-mode="memoria" aria-selected="false" aria-controls="panel-memoria">
       <span class="mt-ico" aria-hidden="true">🃏</span>
-      <span class="mt-txt"><strong>{% if _lang == "en" %}Memory Deck{% else %}Memotest Baraja{% endif %}</strong><small>{% if _lang == "en" %}Infinite Pattern{% else %}Patrón Infinito{% endif %}</small></span>
+      <span class="mt-txt"><strong>Memotest Baraja</strong><small>Patrón Infinito</small></span>
     </button>
     <button type="button" role="tab" class="mindy-tab" id="tab-dedos" data-mode="dedos" aria-selected="false" aria-controls="panel-dedos">
       <span class="mt-ico" aria-hidden="true">🎯</span>
-      <span class="mt-txt"><strong>{% if _lang == "en" %}Build the Row{% else %}Arma la Fila{% endif %}</strong><small>{% if _lang == "en" %}5 matching cards{% else %}5 cartas de la letra{% endif %}</small></span>
+      <span class="mt-txt"><strong>Arma la Fila</strong><small>5 cartas de la letra</small></span>
     </button>
     <button type="button" role="tab" class="mindy-tab" id="tab-murales" data-mode="murales" aria-selected="false" aria-controls="panel-murales">
       <span class="mt-ico" aria-hidden="true">🌍</span>
-      <span class="mt-txt"><strong>{% if _lang == "en" %}Learn English{% else %}Aprende Inglés{% endif %}</strong><small>{% if _lang == "en" %}147 ES ↔ EN cards{% else %}147 palabras ES ↔ EN{% endif %}</small></span>
+      <span class="mt-txt"><strong>Aprende Inglés</strong><small>147 cartas ES ↔ EN</small></span>
     </button>
   </nav>
 
-  <!-- PANEL 1: MANOS SILÁBICAS 3D (Solo mano 3D que gira desde la muñeca, cero ruido) -->
+  <!-- PANEL 1: MANOS SILÁBICAS 3D -->
   <section id="panel-manos" class="mindy-panel is-active" role="tabpanel" aria-labelledby="tab-manos">
-    <div class="mindy-az-bar" id="manos-az-bar" role="listbox" aria-label="{% if _lang == 'en' %}Select a letter{% else %}Elige una letra{% endif %}"></div>
+    <div class="mindy-az-bar" id="manos-az-bar" role="listbox" aria-label="Elige una letra"></div>
 
     <div class="mindy-stage-card manos-clean-stage">
       <div class="manos-stage-head">
         <div class="manos-letter-display" id="manos-letter-display"></div>
       </div>
 
-      <!-- Única vista: Mano 3D transparente que gira desde la muñeca al tocar -->
       <div class="manos-canvas-stage">
-        <button type="button" class="mural-nav-btn manos-arrow" id="manos-prev-letter" aria-label="{% if _lang == 'en' %}Previous letter{% else %}Letra anterior{% endif %}">‹</button>
+        <button type="button" class="mural-nav-btn manos-arrow" id="manos-prev-letter" aria-label="Letra anterior">‹</button>
 
         <div class="manos-fold-wrap" id="manos-fold-wrap">
-          <div class="fold-card-scene" id="fold-card-scene" tabindex="0" role="button" aria-label="{% if _lang == 'en' %}Tap hand to flip 3D and listen{% else %}Toca la mano para girar en 3D y escuchar{% endif %}">
+          <div class="fold-card-scene" id="fold-card-scene" tabindex="0" role="button" aria-label="Toca la mano para girar en 3D y escuchar">
             <div class="fold-card-inner">
               <div class="fold-face fold-front">
-                <img id="manos-front-img" src="/img/coleccion-mindy/hands/h-a-syllables.webp?v=7" alt="Mano Silábica A" width="680" height="680">
+                <img id="manos-front-img" src="/img/coleccion-mindy/hands/h-a-syllables.webp?v=9" alt="Mano Silábica A" width="680" height="680">
               </div>
               <div class="fold-face fold-back">
-                <img id="manos-back-img" src="/img/coleccion-mindy/hands/h-a-photos.webp?v=7" alt="Mano Fotos A" width="680" height="680">
+                <img id="manos-back-img" src="/img/coleccion-mindy/hands/h-a-photos.webp?v=9" alt="Mano Fotos A" width="680" height="680">
               </div>
             </div>
           </div>
         </div>
 
-        <button type="button" class="mural-nav-btn manos-arrow" id="manos-next-letter" aria-label="{% if _lang == 'en' %}Next letter{% else %}Siguiente letra{% endif %}">›</button>
+        <button type="button" class="mural-nav-btn manos-arrow" id="manos-next-letter" aria-label="Siguiente letra">›</button>
       </div>
 
-      <!-- Fichas reales de la letra (Imprenta + Carta, fotos completas sin cortes) -->
+      <!-- 5 Cartas interactivas de doble cara (Cara A: lectura -> Toca para girar 3D -> Cara B: foto + voz) -->
       <div class="manos-words-grid" id="manos-words-grid"></div>
     </div>
   </section>
 
-  <!-- PANEL 2: MEMOTEST BARAJA (Solo Repartir + 6 | 12 | 16, azar sin repeticiones) -->
+  <!-- PANEL 2: MEMOTEST BARAJA -->
   <section id="panel-memoria" class="mindy-panel" role="tabpanel" aria-labelledby="tab-memoria" hidden>
     <div class="mindy-stage-card">
       <div class="game-bar">
         <div class="game-bar-controls">
-          <button type="button" class="btn-solid btn-sm" id="mem-restart">🔀 {% if _lang == "en" %}New deal{% else %}Repartir de nuevo{% endif %}</button>
-          <div class="mc-seg" id="mem-size-seg" role="radiogroup" aria-label="{% if _lang == 'en' %}Number of cards{% else %}Cantidad de cartas{% endif %}">
+          <button type="button" class="btn-solid btn-sm" id="mem-restart">🔀 Repartir de nuevo</button>
+          <div class="mc-seg" id="mem-size-seg" role="radiogroup" aria-label="Cantidad de cartas">
             <button type="button" class="mc-btn" data-mem-pairs="3">6</button>
             <button type="button" class="mc-btn is-active" data-mem-pairs="6">12</button>
             <button type="button" class="mc-btn" data-mem-pairs="8">16</button>
@@ -102,45 +260,46 @@
         </div>
         <div class="game-stats">
           <span class="gstat" id="mem-pairs-stat">0 / 6</span>
-          <span class="gstat" id="mem-moves-stat">0 {% if _lang == "en" %}turns{% else %}intentos{% endif %}</span>
+          <span class="gstat" id="mem-moves-stat">0 intentos</span>
         </div>
       </div>
 
       <div class="mem-grid" id="mem-grid"></div>
+      <div class="game-win-banner" id="mem-win" hidden></div>
     </div>
   </section>
 
-  <!-- PANEL 3: ARMA LA FILA (Botones A-Z Montessori, sin mascota ni menús desplegables) -->
+  <!-- PANEL 3: ARMA LA FILA -->
   <section id="panel-dedos" class="mindy-panel" role="tabpanel" aria-labelledby="tab-dedos" hidden>
-    <div class="mindy-az-bar" id="dedos-az-bar" role="listbox" aria-label="{% if _lang == 'en' %}Select a letter{% else %}Elige una letra{% endif %}"></div>
+    <div class="mindy-az-bar" id="dedos-az-bar" role="listbox" aria-label="Elige una letra"></div>
 
     <div class="mindy-stage-card">
       <div class="game-bar">
         <div class="game-bar-controls">
-          <button type="button" class="btn-solid btn-sm" id="dedos-random-btn">🎲 {% if _lang == "en" %}Random letter{% else %}Otra letra al azar{% endif %}</button>
+          <button type="button" class="btn-solid btn-sm" id="dedos-random-btn">🎲 Otra letra al azar</button>
         </div>
         <div class="game-stats">
           <span class="gstat" id="dedos-progress-stat">0 / 5</span>
         </div>
       </div>
 
-      <div class="dedos-hand-tray" id="dedos-hand-tray">
-        <button type="button" class="dedos-palm" id="dedos-palm" aria-label="{% if _lang == 'en' %}Hear letter sound{% else %}Escuchar sonido de la letra{% endif %}"></button>
+      <div class="dedos-board">
+        <div class="dedos-palm" id="dedos-palm" role="button" tabindex="0" aria-label="Toca para escuchar el sonido de la letra"></div>
         <div class="dedos-slots" id="dedos-slots"></div>
       </div>
-
       <div class="dedos-pool" id="dedos-pool"></div>
+      <div class="game-win-banner" id="dedos-win" hidden></div>
     </div>
   </section>
 
-  <!-- PANEL 4: APRENDE INGLÉS (Teclado A-Z + foto limpia + Español imprenta/carta + Inglés) -->
+  <!-- PANEL 4: APRENDE INGLÉS (Carta grande con giro 3D: Frente Español -> Reverso Inglés) -->
   <section id="panel-murales" class="mindy-panel" role="tabpanel" aria-labelledby="tab-murales" hidden>
-    <div class="mindy-az-bar" id="mural-az-bar" role="listbox" aria-label="{% if _lang == 'en' %}Select a letter{% else %}Elige una letra{% endif %}"></div>
+    <div class="mindy-az-bar" id="mural-az-bar" role="listbox" aria-label="Filtrar por letra"></div>
 
     <div class="mindy-stage-card">
       <div class="game-bar">
         <div class="game-bar-controls">
-          <button type="button" class="btn-ghost btn-sm" id="mural-shuffle">🔀 {% if _lang == "en" %}Shuffle{% else %}Mezclar{% endif %}</button>
+          <button type="button" class="btn-ghost btn-sm" id="mural-shuffle">🔀 Mezclar</button>
         </div>
         <div class="game-stats">
           <span class="gstat" id="mural-counter">1 / 147</span>
@@ -148,41 +307,58 @@
       </div>
 
       <div class="mural-stage">
-        <button type="button" class="mural-nav-btn" id="mural-prev" aria-label="{% if _lang == 'en' %}Previous card{% else %}Anterior{% endif %}">‹</button>
+        <button type="button" class="mural-nav-btn" id="mural-prev" aria-label="Anterior">‹</button>
 
-        <article class="mural-poster-frame" id="mural-poster-frame">
-          <div class="mural-poster-photo">
-            <img id="mural-poster-img" src="/img/coleccion-mindy/photos/c001.webp?v=7" alt="Abanico" width="320" height="280">
+        <div class="flip-flashcard-scene es-en-card-scene" id="mural-flip-scene" tabindex="0" role="button" aria-label="Toca la carta para girar y ver en inglés">
+          <div class="flip-flashcard-inner">
+            <!-- CARA A: ESPAÑOL (Foto real + Imprenta + Carta Montessori) -->
+            <article class="flip-flashcard-face flip-flashcard-front mural-poster-frame" id="mural-poster-frame">
+              <div class="mural-poster-photo">
+                <img id="mural-poster-img" src="/img/coleccion-mindy/photos/c001.webp?v=9" alt="Abanico" width="320" height="280">
+              </div>
+              <div class="mural-poster-words" id="mural-poster-words-es"></div>
+              <div class="mural-poster-audio">
+                <button type="button" class="btn-ghost btn-sm" id="mural-speak-es">🔊 Español</button>
+                <span class="flip-hint-pill">↻ Toca para ver en inglés</span>
+              </div>
+            </article>
+            <!-- CARA B: INGLÉS (Foto real + Inglés en Imprenta + Carta Montessori + voz nativa) -->
+            <article class="flip-flashcard-face flip-flashcard-back mural-poster-frame" id="mural-poster-frame-back">
+              <div class="mural-poster-photo">
+                <img id="mural-poster-img-back" src="/img/coleccion-mindy/photos/c001.webp?v=9" alt="Hand fan" width="320" height="280">
+              </div>
+              <div class="mural-poster-words" id="mural-poster-words-en"></div>
+              <div class="mural-poster-audio">
+                <button type="button" class="btn-solid btn-sm" id="mural-speak-en">🔊 English</button>
+                <span class="flip-hint-pill">↺ Volver a español</span>
+              </div>
+            </article>
           </div>
-          <div class="mural-poster-words" id="mural-poster-words"></div>
-          <div class="mural-poster-audio">
-            <button type="button" class="btn-solid btn-sm" id="mural-speak-en">🔊 English</button>
-            <button type="button" class="btn-ghost btn-sm" id="mural-speak-es">🔊 Español</button>
-          </div>
-        </article>
+        </div>
 
-        <button type="button" class="mural-nav-btn" id="mural-next" aria-label="{% if _lang == 'en' %}Next card{% else %}Siguiente{% endif %}">›</button>
+        <button type="button" class="mural-nav-btn" id="mural-next" aria-label="Siguiente">›</button>
       </div>
     </div>
   </section>
+{% endif %}
 
   <!-- TARJETA FINAL ÚNICA DE CONVERSIÓN -->
   <section class="reader-footer-cta mindy-end-section">
     <div class="end-buy-card">
       <a href="{{ _buy_url }}" class="end-buy-pack" data-pg-origin="mindy-lab-end">
-        <img src="/img/coleccion-mindy/{{ _lang }}/pack-mockup.webp" alt="Colección Mindy 5 en 1" width="168" height="168" loading="lazy">
+        <img src="/img/coleccion-mindy/{{ _lang }}/pack-mockup.webp" alt="{% if _lang == 'en' %}Mindy Montessori Phonics Collection{% else %}Colección Mindy 5 en 1{% endif %}" width="168" height="168" loading="lazy">
       </a>
       <div class="end-buy-copy">
         <span class="end-buy-eyebrow">{% if _lang == "en" %}Take this method from screen to real tactile paper{% else %}Lleva este método de la pantalla al papel táctil real{% endif %}</span>
-        <h2>{% if _lang == "en" %}Mindy Collection — 5-in-1 Montessori Ecosystem{% else %}Colección Mindy — Ecosistema 5 en 1{% endif %}</h2>
+        <h2>{% if _lang == "en" %}Mindy Collection — Native English Phonics &amp; Montessori Kit{% else %}Colección Mindy — Ecosistema 5 en 1{% endif %}</h2>
         <p class="end-buy-format">{% if _lang == "en" %}Ages 3–7 · 100% Home-Printable "Zero-Error" PDF System{% else %}De 3 a 7 años · Sistema PDF Imprimible «Cero Errores» para casa{% endif %}</p>
         <p class="end-buy-publisher">{{ ui.app.by_author }} José Ramiro Burgos · {{ ui.app.publisher_prefix }}: <strong>Editorial Kalpagráfica</strong></p>
-        <p class="end-buy-desc">{% if _lang == "en" %}Download once and turn your home printer into a tactile Montessori workshop: 147 Giant Posters (A3 &amp; A4 Mosaic), 28 Fold-Over Syllabic Hands Keychain, 28 Double Book Spreads, 147 Vocabulary Flashcards with Infinite Pattern back, and the 25-page Didactic Architecture Manual.{% else %}Descarga una sola vez y convierte tu impresora en una fábrica Montessori de alta gama: 147 Murales Gigantes (A3 y Mosaico A4), 28 Manos dobles del Llavero Fold-Over, 28 Pliegos del Libro, 147 Fichas de la Baraja con Patrón Infinito y el Manual de 25 páginas.{% endif %}</p>
+        <p class="end-buy-desc">{% if _lang == "en" %}Download once and turn your home printer into a tactile Science of Reading workshop: 30 Foldable Phonics Hands across Pink, Blue &amp; Green Montessori Series, 140 Two-Sided Phonics Flashcards with Sound Buttons, Elkonin Boxes &amp; Heart Words, and the complete parent &amp; teacher craft guide.{% else %}Descarga una sola vez y convierte tu impresora en una fábrica Montessori de alta gama: 147 Murales Gigantes (A3 y Mosaico A4), 28 Manos dobles del Llavero Fold-Over, 28 Pliegos del Libro, 147 Fichas de la Baraja con Patrón Infinito y el Manual de 25 páginas.{% endif %}</p>
         <ul class="end-buy-pills">
-          <li>🖐️ {% if _lang == "en" %}28 Syllabic Hands{% else %}28 Manos Silábicas{% endif %}</li>
-          <li>🃏 {% if _lang == "en" %}147 Cards + Infinite Back{% else %}147 Fichas + Patrón Infinito{% endif %}</li>
-          <li>🖼️ {% if _lang == "en" %}147 A3 / A4 Posters{% else %}147 Murales A3 / Mosaico A4{% endif %}</li>
-          <li>📘 {% if _lang == "en" %}25-p. Craft Manual{% else %}Manual técnico 25 p.{% endif %}</li>
+          <li>🖐️ {% if _lang == "en" %}30 Phonics Hands{% else %}28 Manos Silábicas{% endif %}</li>
+          <li>🃏 {% if _lang == "en" %}140 2-Sided Cards{% else %}147 Fichas + Patrón Infinito{% endif %}</li>
+          <li>🎯 {% if _lang == "en" %}Sound Buttons &amp; Elkonin{% else %}147 Murales A3 / Mosaico A4{% endif %}</li>
+          <li>📘 {% if _lang == "en" %}Craft &amp; Reading Guide{% else %}Manual técnico 25 p.{% endif %}</li>
         </ul>
       </div>
       <div class="end-buy-actions">
@@ -193,7 +369,7 @@
           {{ ui.app.welcome_secondary_btn }}
         </a>
         <a href="{{ _sample_url }}" class="end-sample-link" download data-pg-lead>
-          ↓ {% if _lang == "en" %}Download free A4 print sample (Letter A){% else %}Descargar muestra imprimible A4 gratis (Letra A){% endif %}
+          ↓ {% if _lang == "en" %}Download free A4 print sample{% else %}Descargar muestra imprimible A4 gratis (Letra A){% endif %}
         </a>
       </div>
     </div>
@@ -208,5 +384,9 @@
   </section>
 </div>
 
-<script src="/js/mindy_lab.js?v=8" defer></script>
+{% if _lang == "en" %}
+<script src="/js/mindy_lab_en.js?v=9" defer></script>
+{% else %}
+<script src="/js/mindy_lab.js?v=9" defer></script>
+{% endif %}
 {% endblock %}
