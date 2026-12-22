@@ -1,4 +1,9 @@
-/* mindy_lab.js — Colección Mindy Interactive Montessori Lab (4 Games + Neural ES/EN Voices + Montessori Colorizer) */
+/* mindy_lab.js — Aprende Jugando: 4 Clean Montessori Games (Spanish 1-3 + Learn English 4)
+ * - Always renders Print (Andika) + Cursive (Playwrite ES) with Montessori blue vowels / red consonants
+ * - True Montessori audio: entry name ("Vocal A" / "Consonante B"), pure isolated phoneme on tapping big letter,
+ *   clean lowercase syllables ("ba, be, bi, bo, bu") on flipping 3D hand, and exact syllable on tapping each chip!
+ * - Cryptographic non-repeating random Memory deals persisted across visits in localStorage.
+ */
 (function () {
   "use strict";
 
@@ -7,69 +12,39 @@
 
   const PAGE_LANG = root.dataset.lang === "en" ? "en" : "es";
   const DECK_URL = root.dataset.deckUrl || "/data/mindy-deck.json";
+  const ASSET_V = "7";
   const VOWEL_RE = /[aeiouáéíóúüAEIOUÁÉÍÓÚÜ]/;
   const LETTER_RE = /[a-zA-ZñÑáéíóúüÁÉÍÓÚÜ]/;
-
-  const I18N = {
-    es: {
-      tapCardsTitle: (l) => `Fichas reales de la letra ${l} — toca cualquiera para escuchar`,
-      foldModeOn: "📖 Volver a vista Libro Abierto",
-      foldModeOff: "🔄 Modo Llavero Fold-Over 3D",
-      turns: "intentos",
-      memStart: "¡Voltea dos cartas con Patrón Infinito para encontrar los pares Montessori!",
-      memMatch: (w) => `¡Excelente! Encontraste el par de «${w}».`,
-      memWin: (m) => `🎉 ¡Lo lograste en ${m} intentos! Mindy celebra tu memoria visual.`,
-      memTry: "Observa bien las fotos y sus colores Montessori. ¡Sigue buscando!",
-      dedosPrompt: (l, syls) => `Encuentra las 5 cartas de la mano ${l}${l.toLowerCase()} (${syls}) y completa los 5 dedos.`,
-      dedosRight: (w, rem) => rem > 0 ? `¡Muy bien! «${w}» pertenece a esta mano. Faltan ${rem}.` : `🎉 ¡Completaste los 5 dedos! Excelente asociación fonológica.`,
-      dedosHint: (w, l) => `«${w}» trabaja la letra ${l}. Busca una carta de la mano actual.`,
-      allLetters: "Todas las letras (147)",
-      vowelsOnly: "Solo Vocales (Azules · 25)",
-      letterLabel: (l) => `Letra ${l}`,
-    },
-    en: {
-      tapCardsTitle: (l) => `Real cards for Spanish letter ${l} — tap any card to listen`,
-      foldModeOn: "📖 Back to Open Book View",
-      foldModeOff: "🔄 Fold-Over 3D Keychain Mode",
-      turns: "turns",
-      memStart: "Flip two Infinite Pattern cards to find matching Montessori pairs!",
-      memMatch: (w) => `Great match! You found "${w}".`,
-      memWin: (m) => `🎉 You finished in ${m} turns! Mindy celebrates your focus.`,
-      memTry: "Look closely at the real photos and Montessori colors. Keep going!",
-      dedosPrompt: (l, syls) => `Find the 5 real cards for Spanish hand ${l}${l.toLowerCase()} (${syls}) to fill all 5 fingers.`,
-      dedosRight: (w, rem) => rem > 0 ? `Spot on! "${w}" fits this hand. ${rem} left.` : `🎉 You completed all 5 fingers! Wonderful phonological matching.`,
-      dedosHint: (w, l) => `"${w}" belongs to letter ${l}. Try a card matching the current hand.`,
-      allLetters: "All letters (147)",
-      vowelsOnly: "Vowels only (Blue · 25)",
-      letterLabel: (l) => `Letter ${l}`,
-    },
-  };
-  const T = I18N[PAGE_LANG];
+  const RECENT_MEM_KEY = "pg_mindy_recent_mem_v1";
 
   const state = {
     deck: null,
-    voiceMode: PAGE_LANG, // 'es' | 'en' | 'both' | 'mute'
-    scriptMode: "both",   // 'both' | 'print' | 'cursive'
-    activeMode: "manos",  // 'manos' | 'memoria' | 'dedos' | 'murales'
+    activeMode: "manos",
     selectedLetter: "A",
-    foldMode: false,
+    flipDemoTimer: null,
     // Memory
+    memPairs: 6,
     memCards: [],
     memFlipped: [],
     memMatched: new Set(),
     memMoves: 0,
     memLocked: false,
-    // 5 Fingers
-    dedosLetter: "A",
+    // Arma la Fila
+    dedosLetter: "B",
     dedosTargets: [],
     dedosFound: [],
     dedosPool: [],
-    // Murales
+    // Aprende Inglés
+    muralLetter: "ALL",
     muralList: [],
     muralIdx: 0,
   };
 
   // --- Montessori Colorizer: Vowels = Blue (.m-v), Consonants = Red (.m-c) ---
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
   function colorizeWord(text) {
     let html = "";
     for (const ch of String(text)) {
@@ -84,29 +59,40 @@
     return html;
   }
 
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-
-  function renderScriptPair(word, extraClass) {
+  function renderBothScripts(word, extraClass) {
     const cls = extraClass ? ` ${extraClass}` : "";
     const colored = colorizeWord(word);
-    if (state.scriptMode === "print") {
-      return `<span class="m-word m-print${cls}">${colored}</span>`;
-    }
-    if (state.scriptMode === "cursive") {
-      return `<span class="m-word m-cursive${cls}">${colored}</span>`;
-    }
     return `<span class="m-word m-print${cls}">${colored}</span><span class="m-word m-cursive${cls}">${colored}</span>`;
   }
 
-  // --- Neural Studio Audio Engine (with Web Speech graceful fallback + soft chime) ---
+  function sylSlug(s) {
+    return String(s).toLowerCase().replace(/ñ/g, "enie");
+  }
+
+  // --- Cryptographic Fisher-Yates shuffle (truly random on every visit & deal) ---
+  function cryptoRandInt(max) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const buf = new Uint32Array(1);
+      window.crypto.getRandomValues(buf);
+      return buf[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = cryptoRandInt(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // --- Neural Studio Audio Player + Soft Marimba Feedback ---
   const audioEl = new Audio();
-  let audioQueue = [];
   let audioCtx = null;
 
   function playChime(type) {
-    if (state.voiceMode === "mute") return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -120,79 +106,30 @@
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq, now + i * 0.09);
         gain.gain.setValueAtTime(0.001, now + i * 0.09);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.09 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.075, now + i * 0.09 + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.24);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now + i * 0.09);
         osc.stop(now + i * 0.09 + 0.26);
       });
-    } catch (_) {
-      /* ignore audio context restrictions */
-    }
+    } catch (_) {}
   }
 
-  function speakFallback(text, langCode) {
-    if (!("speechSynthesis" in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = langCode === "en" ? "en-US" : "es-MX";
-      u.rate = 0.9;
-      window.speechSynthesis.speak(u);
-    } catch (_) {
-      /* ignore */
-    }
-  }
-
-  function playNextInQueue() {
-    if (!audioQueue.length) return;
-    const item = audioQueue.shift();
-    audioEl.src = item.src;
-    audioEl.onended = () => {
-      if (audioQueue.length) setTimeout(playNextInQueue, 180);
-    };
-    audioEl.onerror = () => {
-      speakFallback(item.text, item.lang);
-      if (audioQueue.length) setTimeout(playNextInQueue, 650);
-    };
-    audioEl.play().catch(() => {
-      speakFallback(item.text, item.lang);
-    });
-  }
-
-  function speakItem(esSrc, enSrc, esText, enText, forceLang) {
-    const mode = forceLang || state.voiceMode;
-    if (mode === "mute") return;
+  function playAudioFile(src, fallbackText, fallbackLang) {
     audioEl.pause();
-    audioQueue = [];
-    if (mode === "es") {
-      audioQueue.push({ src: esSrc, text: esText, lang: "es" });
-    } else if (mode === "en") {
-      audioQueue.push({ src: enSrc, text: enText, lang: "en" });
-    } else {
-      audioQueue.push({ src: esSrc, text: esText, lang: "es" });
-      audioQueue.push({ src: enSrc, text: enText, lang: "en" });
-    }
-    playNextInQueue();
-  }
-
-  function speakCard(card, forceLang) {
-    speakItem(card.audio_es, card.audio_en, card.word_es, card.word_en, forceLang);
-  }
-
-  function speakHand(hand, forceLang) {
-    speakItem(hand.audio_es, hand.audio_en, `Letra ${hand.letter}`, `Letter ${hand.letter}`, forceLang);
-  }
-
-  // --- Helpers ---
-  function shuffle(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
+    audioEl.src = `${src}?v=${ASSET_V}`;
+    audioEl.onerror = () => {
+      if (!("speechSynthesis" in window) || !fallbackText) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(fallbackText);
+        u.lang = fallbackLang === "en" ? "en-US" : "es-MX";
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    };
+    audioEl.play().catch(() => {});
   }
 
   function cardsForLetter(letter) {
@@ -203,98 +140,111 @@
     return state.deck.hands.find((h) => h.letter === letter) || state.deck.hands[0];
   }
 
-  function displayWordForCard(card) {
-    if (state.voiceMode === "en") return card.word_en;
-    return card.word_es;
-  }
-
-  // =========================================================================
-  // MODO 1: MANOS SILÁBICAS A-Z
-  // =========================================================================
-  function renderAzBar() {
-    const bar = document.getElementById("manos-az-bar");
-    bar.innerHTML = state.deck.hands
-      .map((h) => {
-        const active = h.letter === state.selectedLetter ? " is-active" : "";
-        const kind = h.is_vowel ? "is-vowel" : "is-cons";
-        return `<button type="button" class="az-key ${kind}${active}" data-letter="${h.letter}" role="option" aria-selected="${h.letter === state.selectedLetter}">${h.letter}</button>`;
-      })
-      .join("");
+  // Reusable Montessori A-Z letter bar builder (used in Manos, Arma la Fila, and Aprende Inglés)
+  function renderAzKeyboard(containerId, activeLetter, onSelect, includeAll) {
+    const bar = document.getElementById(containerId);
+    if (!bar) return;
+    const allBtn = includeAll
+      ? `<button type="button" class="az-key is-all${activeLetter === "ALL" ? " is-active" : ""}" data-letter="ALL" role="option" aria-selected="${activeLetter === "ALL"}">★</button>`
+      : "";
+    bar.innerHTML =
+      allBtn +
+      state.deck.hands
+        .map((h) => {
+          const active = h.letter === activeLetter ? " is-active" : "";
+          const kind = h.is_vowel ? "is-vowel" : "is-cons";
+          return `<button type="button" class="az-key ${kind}${active}" data-letter="${h.letter}" role="option" aria-selected="${h.letter === activeLetter}">${h.letter}</button>`;
+        })
+        .join("");
 
     bar.querySelectorAll(".az-key").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.selectedLetter = btn.dataset.letter;
-        renderManosStage(true);
-      });
+      btn.addEventListener("click", () => onSelect(btn.dataset.letter));
     });
   }
 
-  function renderManosStage(shouldSpeak) {
-    const hand = handForLetter(state.selectedLetter);
-    renderAzBar();
+  // =========================================================================
+  // JUEGO 1: MANOS SILÁBICAS 3D (Solo 3D, giro desde la muñeca + 3 voces exactas)
+  // =========================================================================
+  function triggerAutoDiscoverFlip() {
+    const scene = document.getElementById("fold-card-scene");
+    if (!scene) return;
+    clearTimeout(state.flipDemoTimer);
+    scene.classList.remove("is-flipped");
+    // Gentle 1-time discovery flip on entering a letter so children immediately see it rotates in 3D
+    state.flipDemoTimer = setTimeout(() => {
+      scene.classList.add("is-flipped");
+      state.flipDemoTimer = setTimeout(() => {
+        scene.classList.remove("is-flipped");
+      }, 820);
+    }, 260);
+  }
 
-    // Letter display header (print + cursive + interactive syllable chips)
+  function renderManosStage(playEntryAudio, runAutoFlip) {
+    const hand = handForLetter(state.selectedLetter);
+    renderAzKeyboard("manos-az-bar", state.selectedLetter, (l) => {
+      state.selectedLetter = l;
+      renderManosStage(true, true);
+    }, false);
+
+    // Big clickable letter (plays PURE ISOLATED PHONEME!) + clickable syllable chips in Print + Cursive
     const disp = document.getElementById("manos-letter-display");
     const pair = `${hand.letter}${hand.lower}`;
-    const list = cardsForLetter(hand.letter);
     const sylChips = hand.is_vowel
-      ? `<button type="button" class="syl-chip is-vowel" data-syl-idx="0">${colorizeWord(hand.letter)}</button>`
-      : hand.syllables.map((s, idx) => `<button type="button" class="syl-chip" data-syl-idx="${idx}" data-syl="${esc(s)}">${colorizeWord(s)}</button>`).join("");
+      ? `<button type="button" class="syl-chip is-vowel" data-syl="${esc(hand.letter)}">${renderBothScripts(hand.letter, "is-syl")}</button>`
+      : hand.syllables.map((s) => `<button type="button" class="syl-chip" data-syl="${esc(s)}">${renderBothScripts(s, "is-syl")}</button>`).join("");
 
     disp.innerHTML = `
-      <div class="manos-big-letters">${renderScriptPair(pair, "is-xl")}</div>
+      <button type="button" class="manos-big-letters-btn" id="manos-phoneme-btn" title="${PAGE_LANG === "en" ? "Tap to hear pure letter sound" : "Toca para escuchar cómo suena sola"}">
+        ${renderBothScripts(pair, "is-xl")}
+      </button>
       <div class="manos-syl-row">${sylChips}</div>
     `;
 
+    // Tapping big "Bb" plays ONLY the pure isolated Montessori phoneme sound!
+    const phonemeBtn = document.getElementById("manos-phoneme-btn");
+    if (phonemeBtn) {
+      phonemeBtn.addEventListener("click", () => {
+        phonemeBtn.classList.add("is-pulse");
+        setTimeout(() => phonemeBtn.classList.remove("is-pulse"), 400);
+        playAudioFile(hand.audio_phoneme_es || `/audio/coleccion-mindy/es/phoneme-${hand.slug}.mp3`, hand.lower, "es");
+      });
+    }
+
+    // Tapping any syllable chip ("Ba", "Be", "Bi", "Bo", "Bu") plays ONLY that syllable!
     disp.querySelectorAll(".syl-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        const syl = chip.dataset.syl;
-        const idx = parseInt(chip.dataset.sylIdx || "0", 10);
-        const match = (syl && list.find((c) => c.syllable.toLowerCase() === syl.toLowerCase())) || list[idx] || list[0];
-        if (!match) return;
-        speakCard(match);
-        const cardBtn = document.querySelector(`#manos-words-grid .manos-word-card[data-card-id="${match.id}"]`);
-        if (cardBtn) {
-          cardBtn.classList.add("is-pulse");
-          setTimeout(() => cardBtn.classList.remove("is-pulse"), 500);
-        }
+        const s = chip.dataset.syl;
+        chip.classList.add("is-pulse");
+        setTimeout(() => chip.classList.remove("is-pulse"), 400);
+        playAudioFile(`/audio/coleccion-mindy/es/syl-${sylSlug(s)}.mp3`, s.toLowerCase(), "es");
       });
     });
 
-    // Transparent RGBA Cutout Spread & Fold images (cache-busted v6)
-    const spreadImg = document.getElementById("manos-spread-img");
+    // Update transparent RGBA 3D Hand faces
     const frontImg = document.getElementById("manos-front-img");
     const backImg = document.getElementById("manos-back-img");
-    spreadImg.src = `${hand.spread_img}?v=6`;
-    spreadImg.alt = `Mano Silábica ${pair}`;
-    frontImg.src = `${hand.front_img}?v=6`;
-    frontImg.alt = `Anverso sílabas ${pair}`;
-    backImg.src = `${hand.back_img}?v=6`;
-    backImg.alt = `Reverso fotos ${pair}`;
+    frontImg.src = `${hand.front_img}?v=${ASSET_V}`;
+    frontImg.alt = `Mano Silábica ${pair}`;
+    backImg.src = `${hand.back_img}?v=${ASSET_V}`;
+    backImg.alt = `Mano Fotos ${pair}`;
 
-    // Reset flip state to front when changing letter
-    const scene = document.getElementById("fold-card-scene");
-    scene.classList.remove("is-flipped");
+    if (runAutoFlip) {
+      triggerAutoDiscoverFlip();
+    } else {
+      clearTimeout(state.flipDemoTimer);
+      document.getElementById("fold-card-scene").classList.remove("is-flipped");
+    }
 
-    // Vocabulary cards for this letter
-    const titleEl = document.getElementById("manos-words-title");
-    titleEl.textContent = T.tapCardsTitle(pair);
-
+    // Real vocabulary cards below (100% unclipped photos + Spanish Print & Cursive)
     const grid = document.getElementById("manos-words-grid");
+    const list = cardsForLetter(hand.letter);
     grid.innerHTML = list
-      .map((c) => {
-        const subEn = PAGE_LANG === "en" || state.voiceMode === "both" || state.voiceMode === "en"
-          ? `<span class="mw-en">${colorizeWord(c.word_en)}</span>`
-          : "";
-        return `
-          <button type="button" class="manos-word-card ${c.is_vowel ? "is-vowel" : "is-cons"}" data-card-id="${c.id}">
-            <span class="mw-syl">${colorizeWord(c.syllable)}</span>
-            <img src="${c.photo_img}" alt="${esc(c.word_es)}" width="280" height="240" loading="lazy">
-            <span class="mw-labels">${renderScriptPair(c.word_es)}${subEn}</span>
-            <span class="mw-audio-badge" aria-hidden="true">🔊</span>
-          </button>
-        `;
-      })
+      .map((c) => `
+        <button type="button" class="manos-word-card ${c.is_vowel ? "is-vowel" : "is-cons"}" data-card-id="${c.id}">
+          <img src="${c.photo_img}?v=${ASSET_V}" alt="${esc(c.word_es)}" width="320" height="280" loading="lazy">
+          <span class="mw-labels">${renderBothScripts(c.word_es)}</span>
+        </button>
+      `)
       .join("");
 
     grid.querySelectorAll(".manos-word-card").forEach((btn) => {
@@ -302,36 +252,49 @@
         const card = state.deck.cards.find((x) => x.id === btn.dataset.cardId);
         if (!card) return;
         btn.classList.add("is-pulse");
-        setTimeout(() => btn.classList.remove("is-pulse"), 450);
-        speakCard(card);
+        setTimeout(() => btn.classList.remove("is-pulse"), 420);
+        playAudioFile(card.audio_es, card.word_es, "es");
       });
     });
 
-    if (shouldSpeak) speakHand(hand);
+    // On entering a letter, announce "Vocal A" or "Consonante B"
+    if (playEntryAudio) {
+      playAudioFile(hand.audio_name_es || `/audio/coleccion-mindy/es/name-${hand.slug}.mp3`, hand.letter, "es");
+    }
   }
 
   // =========================================================================
-  // MODO 2: MEMOTEST CON BARAJA REAL + PATRÓN INFINITO
+  // JUEGO 2: MEMOTEST BARAJA (6 | 12 | 16, azar real sin repetir entre visitas)
   // =========================================================================
+  function getRecentMemIds() {
+    try {
+      const raw = localStorage.getItem(RECENT_MEM_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveRecentMemIds(newIds) {
+    try {
+      const merged = [...newIds, ...getRecentMemIds().filter((id) => !newIds.includes(id))].slice(0, 48);
+      localStorage.setItem(RECENT_MEM_KEY, JSON.stringify(merged));
+    } catch (_) {}
+  }
+
   function startMemoryGame() {
-    const pairs = parseInt(document.getElementById("mem-size").value, 10) || 6;
-    const variant = document.getElementById("mem-variant").value;
-    const filter = document.getElementById("mem-filter").value;
+    const pairs = state.memPairs;
+    const recent = new Set(getRecentMemIds());
+    const freshPool = shuffle(state.deck.cards.filter((c) => !recent.has(c.id)));
+    const fallbackPool = shuffle(state.deck.cards.filter((c) => recent.has(c.id)));
+    const chosen = [...freshPool, ...fallbackPool].slice(0, pairs);
+    saveRecentMemIds(chosen.map((c) => c.id));
 
-    let pool = state.deck.cards;
-    if (filter === "vowels") pool = pool.filter((c) => c.is_vowel);
-    else if (filter === "consonants") pool = pool.filter((c) => !c.is_vowel);
-
-    const chosen = shuffle(pool).slice(0, pairs);
     const deck = [];
     chosen.forEach((c) => {
-      deck.push({ uid: `${c.id}-a`, pairId: c.id, card: c, faceType: "card" });
-      deck.push({
-        uid: `${c.id}-b`,
-        pairId: c.id,
-        card: c,
-        faceType: variant === "photo-word" ? "word" : "card",
-      });
+      deck.push({ uid: `${c.id}-a`, pairId: c.id, card: c });
+      deck.push({ uid: `${c.id}-b`, pairId: c.id, card: c });
     });
 
     state.memCards = shuffle(deck);
@@ -339,8 +302,6 @@
     state.memMatched = new Set();
     state.memMoves = 0;
     state.memLocked = false;
-
-    document.getElementById("mem-coach-text").textContent = T.memStart;
     renderMemoryBoard(pairs);
   }
 
@@ -348,31 +309,28 @@
     const grid = document.getElementById("mem-grid");
     grid.className = `mem-grid is-pairs-${totalPairs}`;
     document.getElementById("mem-pairs-stat").textContent = `${state.memMatched.size} / ${totalPairs}`;
-    document.getElementById("mem-moves-stat").textContent = `${state.memMoves} ${T.turns}`;
+    document.getElementById("mem-moves-stat").textContent = `${state.memMoves} ${PAGE_LANG === "en" ? "turns" : "intentos"}`;
 
     grid.innerHTML = state.memCards
       .map((item, idx) => {
         const isMatched = state.memMatched.has(item.pairId);
         const isFlipped = isMatched || state.memFlipped.includes(idx);
-        const frontHtml =
-          item.faceType === "word"
-            ? `<div class="mem-word-face ${item.card.is_vowel ? "is-vowel" : "is-cons"}">
-                 <span class="mwf-letter">${colorizeWord(item.card.letter + item.card.letter.toLowerCase())}</span>
-                 <div class="mwf-word">${renderScriptPair(PAGE_LANG === "en" && state.voiceMode === "en" ? item.card.word_en : item.card.word_es)}</div>
-                 ${PAGE_LANG === "en" ? `<small class="mwf-sub">${esc(item.card.word_en)}</small>` : ""}
-               </div>`
-            : `<img src="${item.card.card_img}" alt="${esc(item.card.word_es)}" width="320" height="522" loading="lazy">`;
-
+        const c = item.card;
         return `
           <button type="button"
                   class="mem-card${isFlipped ? " is-flipped" : ""}${isMatched ? " is-matched" : ""}"
                   data-idx="${idx}"
-                  aria-label="${isFlipped ? esc(item.card.word_es) : "Carta Mindy"}">
+                  aria-label="${isFlipped ? esc(c.word_es) : "Carta Mindy"}">
             <span class="mem-card-inner">
               <span class="mem-face mem-back">
-                <img src="${state.deck.back_img}" alt="Patrón Infinito Mindy" width="320" height="522">
+                <img src="${state.deck.back_img}" alt="Patrón Infinito" width="320" height="522">
               </span>
-              <span class="mem-face mem-front">${frontHtml}</span>
+              <span class="mem-face mem-front">
+                <span class="mem-clean-front ${c.is_vowel ? "is-vowel" : "is-cons"}">
+                  <img src="${c.photo_img}?v=${ASSET_V}" alt="${esc(c.word_es)}" width="320" height="280" loading="lazy">
+                  <span class="mcf-words">${renderBothScripts(c.word_es)}</span>
+                </span>
+              </span>
             </span>
           </button>
         `;
@@ -390,16 +348,15 @@
     if (!item || state.memMatched.has(item.pairId) || state.memFlipped.includes(idx)) return;
 
     state.memFlipped.push(idx);
-    speakCard(item.card);
+    playAudioFile(item.card.audio_es, item.card.word_es, "es");
 
-    // Update flipped class immediately without full DOM rebuild so CSS 3D flip animates cleanly
     const btn = document.querySelector(`#mem-grid .mem-card[data-idx="${idx}"]`);
     if (btn) btn.classList.add("is-flipped");
 
     if (state.memFlipped.length === 2) {
       state.memLocked = true;
       state.memMoves += 1;
-      document.getElementById("mem-moves-stat").textContent = `${state.memMoves} ${T.turns}`;
+      document.getElementById("mem-moves-stat").textContent = `${state.memMoves} ${PAGE_LANG === "en" ? "turns" : "intentos"}`;
 
       const [i1, i2] = state.memFlipped;
       const c1 = state.memCards[i1];
@@ -413,18 +370,11 @@
             const el = document.querySelector(`#mem-grid .mem-card[data-idx="${k}"]`);
             if (el) el.classList.add("is-matched");
           });
-          if (state.memMatched.size === totalPairs) {
-            playChime("win");
-            document.getElementById("mem-coach-text").textContent = T.memWin(state.memMoves);
-          } else {
-            playChime("match");
-            document.getElementById("mem-coach-text").textContent = T.memMatch(displayWordForCard(c1.card));
-          }
+          playChime(state.memMatched.size === totalPairs ? "win" : "match");
           state.memFlipped = [];
           state.memLocked = false;
-        }, 420);
+        }, 400);
       } else {
-        document.getElementById("mem-coach-text").textContent = T.memTry;
         setTimeout(() => {
           [i1, i2].forEach((k) => {
             const el = document.querySelector(`#mem-grid .mem-card[data-idx="${k}"]`);
@@ -432,38 +382,33 @@
           });
           state.memFlipped = [];
           state.memLocked = false;
-        }, 1050);
+        }, 1020);
       }
     }
   }
 
   // =========================================================================
-  // MODO 3: COMPLETA LOS 5 DEDOS DE MINDY (ASOCIACIÓN FONOLÓGICA)
+  // JUEGO 3: ARMA LA FILA (Botones A-Z, sin mascota ni textos confusos)
   // =========================================================================
-  function populateDedosSelect() {
-    const sel = document.getElementById("dedos-letter-select");
-    sel.innerHTML = state.deck.hands
-      .map((h) => `<option value="${h.letter}">${h.letter}${h.lower} (${h.is_vowel ? h.letter : h.syllables.join(" · ")})</option>`)
-      .join("");
-    sel.value = state.dedosLetter;
-  }
-
   function startDedosGame(letter, shouldSpeak) {
     state.dedosLetter = letter || state.dedosLetter;
-    document.getElementById("dedos-letter-select").value = state.dedosLetter;
-
     const hand = handForLetter(state.dedosLetter);
+
+    renderAzKeyboard("dedos-az-bar", state.dedosLetter, (l) => {
+      startDedosGame(l, true);
+    }, false);
+
     const matches = shuffle(cardsForLetter(hand.letter)).slice(0, 5);
     const distractors = shuffle(state.deck.cards.filter((c) => c.letter !== hand.letter)).slice(0, 4);
 
     state.dedosTargets = matches;
     state.dedosFound = [];
     state.dedosPool = shuffle([...matches, ...distractors]);
-
-    const sylLabel = hand.is_vowel ? hand.letter : hand.syllables.join(", ");
-    document.getElementById("dedos-coach-text").textContent = T.dedosPrompt(hand.letter, sylLabel);
     renderDedosBoard();
-    if (shouldSpeak) speakHand(hand);
+
+    if (shouldSpeak) {
+      playAudioFile(hand.audio_name_es || `/audio/coleccion-mindy/es/name-${hand.slug}.mp3`, hand.letter, "es");
+    }
   }
 
   function renderDedosBoard() {
@@ -472,10 +417,10 @@
 
     const palm = document.getElementById("dedos-palm");
     palm.className = `dedos-palm ${hand.is_vowel ? "is-vowel" : "is-cons"}`;
-    palm.innerHTML = `
-      <div class="dp-letters">${renderScriptPair(hand.letter + hand.lower, "is-lg")}</div>
-      <div class="dp-syls">${hand.is_vowel ? "" : hand.syllables.map((s) => `<span>${colorizeWord(s)}</span>`).join("")}</div>
-    `;
+    palm.innerHTML = `<div class="dp-letters">${renderBothScripts(hand.letter + hand.lower, "is-lg")}</div>`;
+    palm.onclick = () => {
+      playAudioFile(hand.audio_phoneme_es || `/audio/coleccion-mindy/es/phoneme-${hand.slug}.mp3`, hand.lower, "es");
+    };
 
     const slots = document.getElementById("dedos-slots");
     slots.innerHTML = state.dedosTargets
@@ -484,8 +429,8 @@
         if (foundCard) {
           return `
             <div class="dedo-slot is-filled">
-              <img src="${foundCard.photo_img}" alt="${esc(foundCard.word_es)}" width="120" height="102">
-              <span class="dedo-slot-word">${renderScriptPair(foundCard.word_es)}</span>
+              <img src="${foundCard.photo_img}?v=${ASSET_V}" alt="${esc(foundCard.word_es)}" width="160" height="140">
+              <span class="dedo-slot-word">${renderBothScripts(foundCard.word_es)}</span>
             </div>
           `;
         }
@@ -503,9 +448,8 @@
                   class="dedos-card ${c.is_vowel ? "is-vowel" : "is-cons"}${done ? " is-picked" : ""}"
                   data-cid="${c.id}"
                   ${done ? "disabled" : ""}>
-            <img src="${c.photo_img}" alt="${esc(c.word_es)}" width="200" height="170" loading="lazy">
-            <span class="dc-word">${renderScriptPair(c.word_es)}</span>
-            ${PAGE_LANG === "en" ? `<small class="dc-en">${esc(c.word_en)}</small>` : ""}
+            <img src="${c.photo_img}?v=${ASSET_V}" alt="${esc(c.word_es)}" width="240" height="210" loading="lazy">
+            <span class="dc-word">${renderBothScripts(c.word_es)}</span>
           </button>
         `;
       })
@@ -515,74 +459,60 @@
       btn.addEventListener("click", () => {
         const card = state.deck.cards.find((x) => x.id === btn.dataset.cid);
         if (!card) return;
-        speakCard(card);
+        playAudioFile(card.audio_es, card.word_es, "es");
 
         if (card.letter === state.dedosLetter) {
           state.dedosFound.push(card);
           const rem = state.dedosTargets.length - state.dedosFound.length;
           playChime(rem === 0 ? "win" : "match");
-          document.getElementById("dedos-coach-text").textContent = T.dedosRight(card.word_es, rem);
           renderDedosBoard();
         } else {
-          // Montessori self-correction: gentle nudge, no harsh red buzzer
           btn.classList.add("is-nudge");
-          setTimeout(() => btn.classList.remove("is-nudge"), 550);
-          document.getElementById("dedos-coach-text").textContent = T.dedosHint(card.word_es, card.letter);
+          setTimeout(() => btn.classList.remove("is-nudge"), 480);
         }
       });
     });
   }
 
   // =========================================================================
-  // MODO 4: MURALES MONTESSORI A-Z (FLASHCARDS LIMPIAS)
+  // JUEGO 4: APRENDE INGLÉS (Teclado A-Z + foto limpia + ES imprenta/carta + EN)
   // =========================================================================
-  function populateMuralFilter() {
-    const sel = document.getElementById("mural-letter-filter");
-    const opts = [
-      `<option value="all">${T.allLetters}</option>`,
-      `<option value="vowels">${T.vowelsOnly}</option>`,
-      ...state.deck.hands.map((h) => `<option value="${h.letter}">${T.letterLabel(h.letter + h.lower)}</option>`),
-    ];
-    sel.innerHTML = opts.join("");
-  }
+  function applyMuralLetter(letterVal, shouldSpeak) {
+    state.muralLetter = letterVal;
+    renderAzKeyboard("mural-az-bar", state.muralLetter, (l) => {
+      applyMuralLetter(l, true);
+    }, true);
 
-  function applyMuralFilter(filterVal) {
-    if (filterVal === "all") state.muralList = state.deck.cards.slice();
-    else if (filterVal === "vowels") state.muralList = state.deck.cards.filter((c) => c.is_vowel);
-    else state.muralList = cardsForLetter(filterVal);
+    state.muralList = letterVal === "ALL" ? state.deck.cards.slice() : cardsForLetter(letterVal);
     state.muralIdx = 0;
-    renderMuralPoster(false);
+    renderMuralCard(shouldSpeak);
   }
 
-  function renderMuralPoster(shouldSpeak) {
+  function renderMuralCard(shouldSpeak) {
     if (!state.muralList.length) return;
     const card = state.muralList[state.muralIdx];
-    const pair = card.letter + card.letter.toLowerCase();
 
     document.getElementById("mural-counter").textContent = `${state.muralIdx + 1} / ${state.muralList.length}`;
     const frame = document.getElementById("mural-poster-frame");
     frame.className = `mural-poster-frame ${card.is_vowel ? "is-vowel" : "is-cons"}`;
 
-    document.getElementById("mural-poster-top").innerHTML = `
-      <span class="mural-letter-print">${colorizeWord(pair)}</span>
-      <span class="mural-letter-cursive">${colorizeWord(pair)}</span>
-    `;
-
     const img = document.getElementById("mural-poster-img");
-    img.src = card.photo_img;
+    img.src = `${card.photo_img}?v=${ASSET_V}`;
     img.alt = `${card.word_es} — ${card.word_en}`;
 
     const wordsEl = document.getElementById("mural-poster-words");
     wordsEl.innerHTML = `
-      <div class="mural-word-es">${renderScriptPair(card.word_es, "is-poster")}</div>
-      <div class="mural-word-en">${colorizeWord(card.word_en)}</div>
+      <div class="mural-word-es">${renderBothScripts(card.word_es, "is-poster")}</div>
+      <div class="mural-word-en">${esc(card.word_en)}</div>
     `;
 
-    if (shouldSpeak) speakCard(card);
+    if (shouldSpeak) {
+      playAudioFile(card.audio_en, card.word_en, "en");
+    }
   }
 
   // =========================================================================
-  // TABS, GLOBAL CONTROLS & INITIALIZATION
+  // TABS & EVENTS
   // =========================================================================
   function switchMode(mode) {
     if (!["manos", "memoria", "dedos", "murales"].includes(mode)) return;
@@ -599,125 +529,76 @@
     });
   }
 
-  function refreshAllScriptViews() {
-    renderManosStage(false);
-    renderDedosBoard();
-    renderMuralPoster(false);
-    const totalPairs = parseInt(document.getElementById("mem-size").value, 10) || 6;
-    renderMemoryBoard(totalPairs);
-  }
-
   function bindEvents() {
-    // Mode tabs
     document.querySelectorAll(".mindy-tab").forEach((tab) => {
       tab.addEventListener("click", () => switchMode(tab.dataset.mode));
     });
 
-    // Voice mode selector
-    document.querySelectorAll("#mindy-voice-seg .mc-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.voiceMode = btn.dataset.voiceMode;
-        document.querySelectorAll("#mindy-voice-seg .mc-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-        renderManosStage(false);
-      });
-    });
-
-    // Script mode selector (Both / Print / Cursive)
-    document.querySelectorAll("#mindy-script-seg .mc-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.scriptMode = btn.dataset.scriptMode;
-        document.querySelectorAll("#mindy-script-seg .mc-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-        refreshAllScriptViews();
-      });
-    });
-
-    // Manos controls
-    document.getElementById("manos-speak-btn").addEventListener("click", () => {
-      speakHand(handForLetter(state.selectedLetter));
-    });
-    const setHandViewMode = (isFold) => {
-      state.foldMode = isFold;
-      document.getElementById("manos-spread-wrap").hidden = isFold;
-      document.getElementById("manos-fold-wrap").hidden = !isFold;
-      const bSpread = document.getElementById("manos-mode-spread");
-      const bFold = document.getElementById("manos-mode-fold");
-      if (bSpread) bSpread.classList.toggle("is-active", !isFold);
-      if (bFold) bFold.classList.toggle("is-active", isFold);
+    // Manos 3D: tapping the hand flips from the wrist and plays clean syllables ("ba, be, bi, bo, bu" or vowel)
+    const flipHandAction = () => {
+      clearTimeout(state.flipDemoTimer);
+      document.getElementById("fold-card-scene").classList.toggle("is-flipped");
+      const hand = handForLetter(state.selectedLetter);
+      playAudioFile(hand.audio_syls_es || `/audio/coleccion-mindy/es/syls-${hand.slug}.mp3`, hand.syllables.join(", "), "es");
     };
-    const bSpread = document.getElementById("manos-mode-spread");
-    const bFold = document.getElementById("manos-mode-fold");
-    if (bSpread) bSpread.addEventListener("click", () => setHandViewMode(false));
-    if (bFold) bFold.addEventListener("click", () => setHandViewMode(true));
+    const scene = document.getElementById("fold-card-scene");
+    scene.addEventListener("click", flipHandAction);
+    scene.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flipHandAction();
+      }
+    });
 
     const stepLetter = (delta) => {
       const idx = state.deck.hands.findIndex((h) => h.letter === state.selectedLetter);
       const nextIdx = (idx + delta + state.deck.hands.length) % state.deck.hands.length;
       state.selectedLetter = state.deck.hands[nextIdx].letter;
-      renderManosStage(true);
+      renderManosStage(true, true);
     };
-    const prevL = document.getElementById("manos-prev-letter");
-    const nextL = document.getElementById("manos-next-letter");
-    if (prevL) prevL.addEventListener("click", () => stepLetter(-1));
-    if (nextL) nextL.addEventListener("click", () => stepLetter(1));
-    const flipAction = () => {
-      document.getElementById("fold-card-scene").classList.toggle("is-flipped");
-      playChime("tap");
-    };
-    document.getElementById("fold-flip-btn").addEventListener("click", flipAction);
-    document.getElementById("fold-card-scene").addEventListener("click", flipAction);
-    document.getElementById("fold-card-scene").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        flipAction();
-      }
-    });
+    document.getElementById("manos-prev-letter").addEventListener("click", () => stepLetter(-1));
+    document.getElementById("manos-next-letter").addEventListener("click", () => stepLetter(1));
 
-    // Memory controls
-    ["mem-size", "mem-variant", "mem-filter"].forEach((id) => {
-      document.getElementById(id).addEventListener("change", startMemoryGame);
+    // Memotest: 6 | 12 | 16 + New Deal
+    document.querySelectorAll("#mem-size-seg .mc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.memPairs = parseInt(btn.dataset.memPairs, 10) || 6;
+        document.querySelectorAll("#mem-size-seg .mc-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        startMemoryGame();
+      });
     });
     document.getElementById("mem-restart").addEventListener("click", startMemoryGame);
 
-    // 5 Fingers controls
-    document.getElementById("dedos-letter-select").addEventListener("change", (e) => {
-      startDedosGame(e.target.value, true);
-    });
+    // Arma la Fila: Random letter
     document.getElementById("dedos-random-btn").addEventListener("click", () => {
       const others = state.deck.hands.filter((h) => h.letter !== state.dedosLetter);
-      const pick = others[Math.floor(Math.random() * others.length)];
+      const pick = others[cryptoRandInt(others.length)];
       startDedosGame(pick.letter, true);
     });
-    document.getElementById("dedos-speak-target").addEventListener("click", () => {
-      speakHand(handForLetter(state.dedosLetter));
-    });
 
-    // Murales controls
-    document.getElementById("mural-letter-filter").addEventListener("change", (e) => {
-      applyMuralFilter(e.target.value);
-    });
+    // Aprende Inglés: Shuffle, Prev/Next, Audio
     document.getElementById("mural-shuffle").addEventListener("click", () => {
       state.muralList = shuffle(state.muralList);
       state.muralIdx = 0;
-      renderMuralPoster(true);
+      renderMuralCard(true);
     });
     document.getElementById("mural-prev").addEventListener("click", () => {
       state.muralIdx = (state.muralIdx - 1 + state.muralList.length) % state.muralList.length;
-      renderMuralPoster(true);
+      renderMuralCard(true);
     });
     document.getElementById("mural-next").addEventListener("click", () => {
       state.muralIdx = (state.muralIdx + 1) % state.muralList.length;
-      renderMuralPoster(true);
-    });
-    document.getElementById("mural-speak-es").addEventListener("click", () => {
-      const card = state.muralList[state.muralIdx];
-      if (card) speakCard(card, "es");
+      renderMuralCard(true);
     });
     document.getElementById("mural-speak-en").addEventListener("click", () => {
       const card = state.muralList[state.muralIdx];
-      if (card) speakCard(card, "en");
+      if (card) playAudioFile(card.audio_en, card.word_en, "en");
+    });
+    document.getElementById("mural-speak-es").addEventListener("click", () => {
+      const card = state.muralList[state.muralIdx];
+      if (card) playAudioFile(card.audio_es, card.word_es, "es");
     });
 
-    // Hash routing (#manos, #memoria, #dedos, #murales)
     const applyHash = () => {
       const h = (window.location.hash || "").replace("#", "").trim().toLowerCase();
       if (["manos", "memoria", "dedos", "murales"].includes(h)) switchMode(h);
@@ -726,7 +607,11 @@
     applyHash();
   }
 
-  // Boot
+  const initialHash = (window.location.hash || "").replace("#", "").trim().toLowerCase();
+  if (["manos", "memoria", "dedos", "murales"].includes(initialHash)) {
+    switchMode(initialHash);
+  }
+
   fetch(DECK_URL)
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -734,12 +619,10 @@
     })
     .then((deck) => {
       state.deck = deck;
-      renderManosStage(false);
+      renderManosStage(false, true);
       startMemoryGame();
-      populateDedosSelect();
       startDedosGame("B", false);
-      populateMuralFilter();
-      applyMuralFilter("all");
+      applyMuralLetter("ALL", false);
       bindEvents();
     })
     .catch((err) => {

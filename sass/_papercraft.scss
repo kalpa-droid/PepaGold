@@ -31,22 +31,23 @@ body.app-body.has-popup-3d {
 body.app-body .popup-book-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 8.2;
-  min-height: 290px;
-  max-height: 520px;
-  border-radius: 26px;
-  background: radial-gradient(ellipse at 50% 42%, rgba(255, 250, 240, 0.96) 0%, rgba(236, 226, 208, 0.85) 100%);
-  border: 1px solid var(--app-border);
-  box-shadow: 0 18px 46px rgba(17, 30, 41, 0.08);
-  overflow: hidden;
+  aspect-ratio: 16 / 9.2;
+  min-height: 310px;
+  max-height: 550px;
+  border-radius: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 html[data-lamp="night"] body.app-body .popup-book-viewport {
-  background: radial-gradient(ellipse at 50% 42%, rgba(32, 42, 58, 0.96) 0%, rgba(16, 22, 33, 0.98) 100%);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 body.app-body .popup-book-canvas {
@@ -99,14 +100,14 @@ body.app-body .popup-side-arrow {
 }
 
 body.app-body .popup-reading-sheet {
-  margin: clamp(-122px, -11.5vw, -78px) auto 0;
+  margin: clamp(-98px, -9vw, -60px) auto 0;
   position: relative;
   z-index: 5;
   max-width: 820px;
   background: var(--app-surface);
   border: 1px solid var(--app-border);
   border-radius: 22px;
-  padding: 1.25rem 1.85rem 1.05rem;
+  padding: 1.2rem 1.8rem 1rem;
   box-shadow: 0 14px 36px rgba(17, 30, 41, 0.11);
 }
 

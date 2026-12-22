@@ -238,7 +238,7 @@ ALPHABET_ORDER = [
     ("Ñ", "ñ", "enie", ["Ña", "Ñe", "Ñi", "Ño", "Ñu"], "enie"),
     ("O", "o", "o", ["O", "O", "O", "O", "O"], "o"),
     ("P", "p", "p", ["Pa", "Pe", "Pi", "Po", "Pu"], "p"),
-    ("Q", "q", "q", ["Qua", "Que", "Qui", "Quo", "Qu"], "q"),
+    ("Q", "q", "q", ["Qua", "Que", "Qui"], "q"),
     ("R", "r", "r", ["Ra", "Re", "Ri", "Ro", "Ru"], "r"),
     ("S", "s", "s", ["Sa", "Se", "Si", "So", "Su"], "s"),
     ("T", "t", "t", ["Ta", "Te", "Ti", "To", "Tu"], "t"),
@@ -297,6 +297,90 @@ def paste_card_with_shadow(
     canvas.alpha_composite(c, pos)
 
 
+def extract_clean_photo_from_a3(poster_path: Path) -> Image.Image:
+    """Extracts 100% unclipped real-object photo from a 3508x4961 A3 poster on pure white."""
+    import numpy as np
+
+    im = Image.open(poster_path).convert("RGB")
+    # Downscale 4x first for fast, accurate mask detection (~877x1240)
+    w0, h0 = im.size
+    small = im.resize((w0 // 4, h0 // 4), Image.Resampling.LANCZOS)
+    arr = np.array(small)
+    sh, sw, _ = arr.shape
+
+    # Inside the outer decorative frame border (~4.5% inset) and above bottom word band (~65.5%)
+    x_min, x_max = int(sw * 0.055), int(sw * 0.945)
+    y_min, y_max = int(sh * 0.045), int(sh * 0.658)
+    region = arr[y_min:y_max, x_min:x_max].copy()
+    rh, rw, _ = region.shape
+
+    # Remove pure saturated red (#FF0000) or pure saturated blue (#0000FF) top header letters
+    # ONLY in the top 22% header zone (so red/blue parts of objects in the center stay 100% intact!)
+    top_h = int(rh * 0.34)
+    top_slice = region[:top_h, :, :]
+    r = top_slice[:, :, 0].astype(np.int16)
+    g = top_slice[:, :, 1].astype(np.int16)
+    b = top_slice[:, :, 2].astype(np.int16)
+    pure_red = (r > 180) & (g < 55) & (b < 55)
+    pure_blue = (b > 180) & (r < 55) & (g < 55)
+    letter_ink = pure_red | pure_blue
+
+    # Dilate letter_ink by 3px in top zone to wipe anti-aliased red/blue letter fringes
+    dil = letter_ink.copy()
+    for dy in (-3, -2, -1, 0, 1, 2, 3):
+        for dx in (-3, -2, -1, 0, 1, 2, 3):
+            ys = slice(max(0, dy), top_h + min(0, dy))
+            xs = slice(max(0, dx), rw + min(0, dx))
+            yd = slice(max(0, -dy), top_h + min(0, -dy))
+            xd = slice(max(0, -dx), rw + min(0, -dx))
+            dil[yd, xd] |= letter_ink[ys, xs]
+
+    # Mask out top-left & top-right letter ink (keep center band safe if object is pure red/blue)
+    top_slice[dil] = [255, 255, 255]
+    region[:top_h, :, :] = top_slice
+
+    # Also wipe cursive descender tips (j, g, p, q, y) in outer left/right columns down to 46%
+    desc_h = int(rh * 0.46)
+    for col_slice in (slice(0, int(rw * 0.34)), slice(int(rw * 0.58), rw)):
+        sub = region[top_h:desc_h, col_slice, :]
+        sr = sub[:, :, 0].astype(np.int16)
+        sg = sub[:, :, 1].astype(np.int16)
+        sb = sub[:, :, 2].astype(np.int16)
+        sub_ink = ((sr > 180) & (sg < 55) & (sb < 55)) | ((sb > 180) & (sr < 55) & (sg < 55))
+        if sub_ink.any():
+            sh2, sw2 = sub_ink.shape
+            sdil = sub_ink.copy()
+            for dy in (-3, -2, -1, 0, 1, 2, 3):
+                for dx in (-3, -2, -1, 0, 1, 2, 3):
+                    ys2 = slice(max(0, dy), sh2 + min(0, dy))
+                    xs2 = slice(max(0, dx), sw2 + min(0, dx))
+                    yd2 = slice(max(0, -dy), sh2 + min(0, -dy))
+                    xd2 = slice(max(0, -dx), sw2 + min(0, -dx))
+                    sdil[yd2, xd2] |= sub_ink[ys2, xs2]
+            sub[sdil] = [255, 255, 255]
+            region[top_h:desc_h, col_slice, :] = sub
+
+    # Tight non-white bounding box of the isolated object photograph
+    nonwhite = region.min(axis=2) < 244
+    ys = np.where(nonwhite.any(axis=1))[0]
+    xs = np.where(nonwhite.any(axis=0))[0]
+    if len(ys) > 10 and len(xs) > 10:
+        pad = 6
+        cy0 = max(0, int(ys[0]) - pad)
+        cy1 = min(rh, int(ys[-1]) + pad + 1)
+        cx0 = max(0, int(xs[0]) - pad)
+        cx1 = min(rw, int(xs[-1]) + pad + 1)
+        obj_crop = Image.fromarray(region[cy0:cy1, cx0:cx1])
+    else:
+        obj_crop = Image.fromarray(region)
+
+    # Fit cleanly into 320x280 pure-white canvas with generous padding so nothing ever clips!
+    obj_crop.thumbnail((292, 254), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGB", (320, 280), (255, 255, 255))
+    canvas.paste(obj_crop, ((320 - obj_crop.width) // 2, (280 - obj_crop.height) // 2))
+    return canvas
+
+
 def build_cards_and_photos() -> list[dict]:
     assert len(CARDS_CATALOG) == 147
     cards_out: list[dict] = []
@@ -337,18 +421,20 @@ def build_cards_and_photos() -> list[dict]:
                 card_file = IMG_ROOT / "cards" / f"{card_id}.webp"
                 card_resized.save(card_file, "WEBP", quality=82, method=5)
 
-                # Extract pure central object photograph (white bg) from the card:
-                # Top header letters end cleanly by y=27.8%; word text starts at y=62.5%
-                py0 = int(clean.height * 0.278)
-                py1 = int(clean.height * 0.625)
-                px0 = int(clean.width * 0.085)
-                px1 = int(clean.width * 0.915)
-                photo = clean.crop((px0, py0, px1, py1))
-                # Pad/fit into clean 280x240 white card
-                photo.thumbnail((260, 224), Image.Resampling.LANCZOS)
-                photo_bg = Image.new("RGB", (280, 240), (255, 255, 255))
-                photo_bg.paste(photo, ((280 - photo.width) // 2, (240 - photo.height) // 2))
-                photo_bg.save(IMG_ROOT / "photos" / f"{card_id}.webp", "WEBP", quality=84, method=5)
+                # Extract 100% unclipped isolated real-object photo from the 3508x4961 A3 poster!
+                poster_path = DIR_MURAL_A3 / f"2- Colección Mindy - MURALES GIGANTES A3_page_{idx + 1}.png"
+                if poster_path.exists():
+                    photo_bg = extract_clean_photo_from_a3(poster_path)
+                else:
+                    py0 = int(clean.height * 0.278)
+                    py1 = int(clean.height * 0.625)
+                    px0 = int(clean.width * 0.085)
+                    px1 = int(clean.width * 0.915)
+                    photo = clean.crop((px0, py0, px1, py1))
+                    photo.thumbnail((292, 254), Image.Resampling.LANCZOS)
+                    photo_bg = Image.new("RGB", (320, 280), (255, 255, 255))
+                    photo_bg.paste(photo, ((320 - photo.width) // 2, (280 - photo.height) // 2))
+                photo_bg.save(IMG_ROOT / "photos" / f"{card_id}.webp", "WEBP", quality=85, method=5)
 
                 cards_out.append({
                     "id": card_id,

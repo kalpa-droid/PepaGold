@@ -23,7 +23,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-a-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-a-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-a.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-a.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-a.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-a.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-a.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-a.mp3"
     },
     {
       "letter": "B",
@@ -41,7 +44,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-b-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-b-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-b.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-b.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-b.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-b.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-b.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-b.mp3"
     },
     {
       "letter": "C",
@@ -59,7 +65,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-c-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-c-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-c.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-c.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-c.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-c.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-c.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-c.mp3"
     },
     {
       "letter": "D",
@@ -77,7 +86,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-d-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-d-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-d.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-d.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-d.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-d.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-d.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-d.mp3"
     },
     {
       "letter": "E",
@@ -95,7 +107,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-e-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-e-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-e.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-e.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-e.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-e.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-e.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-e.mp3"
     },
     {
       "letter": "F",
@@ -113,7 +128,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-f-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-f-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-f.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-f.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-f.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-f.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-f.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-f.mp3"
     },
     {
       "letter": "G",
@@ -131,7 +149,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-g-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-g-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-g.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-g.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-g.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-g.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-g.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-g.mp3"
     },
     {
       "letter": "H",
@@ -149,7 +170,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-h-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-h-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-h.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-h.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-h.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-h.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-h.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-h.mp3"
     },
     {
       "letter": "I",
@@ -167,7 +191,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-i-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-i-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-i.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-i.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-i.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-i.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-i.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-i.mp3"
     },
     {
       "letter": "J",
@@ -185,7 +212,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-j-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-j-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-j.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-j.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-j.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-j.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-j.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-j.mp3"
     },
     {
       "letter": "K",
@@ -203,7 +233,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-k-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-k-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-k.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-k.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-k.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-k.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-k.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-k.mp3"
     },
     {
       "letter": "L",
@@ -221,7 +254,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-l-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-l-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-l.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-l.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-l.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-l.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-l.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-l.mp3"
     },
     {
       "letter": "M",
@@ -239,7 +275,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-m-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-m-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-m.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-m.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-m.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-m.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-m.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-m.mp3"
     },
     {
       "letter": "N",
@@ -257,7 +296,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-n-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-n-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-n.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-n.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-n.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-n.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-n.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-n.mp3"
     },
     {
       "letter": "Ñ",
@@ -275,7 +317,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-enie-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-enie-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-enie.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-enie.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-enie.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-enie.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-enie.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-enie.mp3"
     },
     {
       "letter": "O",
@@ -293,7 +338,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-o-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-o-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-o.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-o.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-o.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-o.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-o.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-o.mp3"
     },
     {
       "letter": "P",
@@ -311,7 +359,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-p-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-p-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-p.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-p.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-p.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-p.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-p.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-p.mp3"
     },
     {
       "letter": "Q",
@@ -321,15 +372,16 @@
       "syllables": [
         "Qua",
         "Que",
-        "Qui",
-        "Quo",
-        "Qu"
+        "Qui"
       ],
       "spread_img": "/img/coleccion-mindy/hands/h-q-spread.webp",
       "front_img": "/img/coleccion-mindy/hands/h-q-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-q-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-q.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-q.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-q.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-q.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-q.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-q.mp3"
     },
     {
       "letter": "R",
@@ -347,7 +399,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-r-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-r-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-r.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-r.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-r.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-r.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-r.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-r.mp3"
     },
     {
       "letter": "S",
@@ -365,7 +420,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-s-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-s-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-s.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-s.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-s.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-s.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-s.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-s.mp3"
     },
     {
       "letter": "T",
@@ -383,7 +441,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-t-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-t-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-t.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-t.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-t.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-t.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-t.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-t.mp3"
     },
     {
       "letter": "U",
@@ -401,7 +462,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-u-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-u-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-u.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-u.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-u.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-u.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-u.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-u.mp3"
     },
     {
       "letter": "V",
@@ -419,7 +483,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-v-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-v-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-v.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-v.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-v.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-v.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-v.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-v.mp3"
     },
     {
       "letter": "W",
@@ -437,7 +504,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-w-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-w-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-w.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-w.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-w.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-w.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-w.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-w.mp3"
     },
     {
       "letter": "X",
@@ -455,7 +525,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-x-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-x-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-x.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-x.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-x.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-x.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-x.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-x.mp3"
     },
     {
       "letter": "Y",
@@ -473,7 +546,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-y-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-y-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-y.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-y.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-y.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-y.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-y.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-y.mp3"
     },
     {
       "letter": "Z",
@@ -491,7 +567,10 @@
       "front_img": "/img/coleccion-mindy/hands/h-z-syllables.webp",
       "back_img": "/img/coleccion-mindy/hands/h-z-photos.webp",
       "audio_es": "/audio/coleccion-mindy/es/letter-z.mp3",
-      "audio_en": "/audio/coleccion-mindy/en/letter-z.mp3"
+      "audio_en": "/audio/coleccion-mindy/en/letter-z.mp3",
+      "audio_name_es": "/audio/coleccion-mindy/es/name-z.mp3",
+      "audio_phoneme_es": "/audio/coleccion-mindy/es/phoneme-z.mp3",
+      "audio_syls_es": "/audio/coleccion-mindy/es/syls-z.mp3"
     }
   ],
   "cards": [
