@@ -212,10 +212,17 @@
       }, { threshold: 0.45 });
       sceneCards.forEach(function (card) { io.observe(card); });
     }
-    if (prevSceneBtn) prevSceneBtn.addEventListener("click", function () { scrollToScene(currentSceneIdx - 1); });
-    if (nextSceneBtn) nextSceneBtn.addEventListener("click", function () { scrollToScene(currentSceneIdx + 1); });
+    if (prevSceneBtn) prevSceneBtn.addEventListener("click", function () {
+      if (window.PepaGoldPopUpBook) { window.PepaGoldPopUpBook.prev(); return; }
+      scrollToScene(currentSceneIdx - 1);
+    });
+    if (nextSceneBtn) nextSceneBtn.addEventListener("click", function () {
+      if (window.PepaGoldPopUpBook) { window.PepaGoldPopUpBook.next(); return; }
+      scrollToScene(currentSceneIdx + 1);
+    });
 
     document.addEventListener("keydown", function (e) {
+      if (window.PepaGoldPopUpBook) return;
       var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
       if (tag === "input" || tag === "textarea" || tag === "select") return;
       if (drawer && drawer.classList.contains("is-open")) return;

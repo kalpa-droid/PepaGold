@@ -1,4 +1,4 @@
-{# story_body.html — Shared full-screen Story Reader + Audio Player + Family Guide + Unified Collection Card #}
+{# story_body.html — Shared full-screen 3D Pop-Up Story Reader + Audio Player + Family Guide + Unified Collection Card #}
 {% set _s = story_page %}
 {% set _e = _s.extra %}
 {% set _lang = lang | default(value="es") %}
@@ -51,6 +51,30 @@
       {% endfor %}
       <a href="#family-guide" class="scene-pill scene-pill-guide" data-scene-link="guide">✦</a>
     </nav>
+  </section>
+
+  <!-- Libro Pop-Up 3D Nativo (Three.js + xikhar/papercraft — 5 hojas por cuento, 0 videos, 0 GIFs) -->
+  <section class="popup-book-stage" id="popup-book-stage" aria-label="{{ _s.title }}">
+    <div class="popup-book-viewport">
+      <button type="button" class="popup-side-arrow is-prev" id="popup-side-prev" disabled aria-label="{% if _lang == 'en' %}Previous page{% else %}Hoja anterior{% endif %}">‹</button>
+      <div class="popup-book-canvas" id="popup-book-canvas" role="img" aria-label="{{ _e.scenes[0].alt | default(value=_s.title) }}"></div>
+      <button type="button" class="popup-side-arrow is-next" id="popup-side-next" aria-label="{% if _lang == 'en' %}Next page{% else %}Siguiente hoja{% endif %}">›</button>
+    </div>
+
+    <div class="popup-reading-sheet">
+      <p class="scene-prose has-dropcap popup-scene-prose" id="popup-scene-prose">{{ _e.scenes[0].text }}</p>
+      <div class="popup-page-bar">
+        <button type="button" class="btn-ghost popup-nav-btn" id="popup-prev-page" disabled>
+          ← {% if _lang == "en" %}Previous page{% else %}Hoja anterior{% endif %}
+        </button>
+        <span class="popup-page-counter" id="popup-page-counter" aria-live="polite">
+          {% if _lang == "en" %}Page 1 of {{ _e.scenes | length }}{% else %}Hoja 1 de {{ _e.scenes | length }}{% endif %}
+        </span>
+        <button type="button" class="btn-solid popup-nav-btn" id="popup-next-page">
+          {% if _lang == "en" %}Next page →{% else %}Siguiente hoja →{% endif %}
+        </button>
+      </div>
+    </div>
   </section>
 
   <div class="reader-scenes" id="reader-scenes">
@@ -192,3 +216,4 @@
     </div>
   </div>
 </div>
+<script type="module" src="/js/papercraft/popup_book_3d.js?v=5"></script>
