@@ -13,8 +13,8 @@
   const root = document.getElementById("mindy-lab");
   if (!root || root.dataset.lang !== "en") return;
 
-  const DECK_URL = root.dataset.deckUrl || "/data/mindy-phonics-en.json?v=9";
-  const ASSET_V = "9";
+  const DECK_URL = root.dataset.deckUrl || "/data/mindy-phonics-en.json?v=10";
+  const ASSET_V = "10";
   const RECENT_MEM_KEY = "pg_mindy_recent_mem_en_v1";
 
   // Fixed single warm hand tone (zero skin-tone selector clutter)
@@ -163,69 +163,20 @@
   }
 
   // =========================================================================
-  // SVG HAND GEOMETRY (Single Warm Skin Tone, Front = Decoding, Back = Self-Check)
+  // REAL SIDEWAYS HAND OVERLAY (en-hand-front.webp & en-hand-back.webp, 960x860)
+  // Fingers point sideways (RIGHT on Front, LEFT on Back) — identical to Spanish!
   // =========================================================================
-  const FINGERS = [
-    { bx: 134, by: 308, tx: 54, ty: 218, hw: 23, ang: -41.6, wordAngA: 48.4, wordAngB: -48.4 },
-    { bx: 166, by: 228, tx: 116, ty: 86, hw: 21, ang: -19.4, wordAngA: 70.6, wordAngB: -70.6 },
-    { bx: 232, by: 210, tx: 228, ty: 56, hw: 22, ang: -1.5, wordAngA: -91.5, wordAngB: -88.5 },
-    { bx: 294, by: 222, tx: 334, ty: 82, hw: 21, ang: 15.9, wordAngA: -74.1, wordAngB: 74.1 },
-    { bx: 338, by: 266, tx: 418, ty: 160, hw: 19, ang: 37.0, wordAngA: -53.0, wordAngB: 53.0 },
+  const SIDE_FINGERS = [
+    { wx: 318, wy: 214, tx: 408, ty: 108, ang: -43 }, // Thumb
+    { wx: 576, wy: 276, tx: 722, ty: 196, ang: -27 }, // Index
+    { wx: 656, wy: 420, tx: 838, ty: 406, ang: -4 },  // Middle
+    { wx: 626, wy: 584, tx: 786, ty: 636, ang: 18 },  // Ring
+    { wx: 510, wy: 722, tx: 626, ty: 800, ang: 34 },  // Pinky
   ];
-
-  function buildOpenHandPath(pad = 0) {
-    function fingerPts(f) {
-      const dx = f.tx - f.bx;
-      const dy = f.ty - f.by;
-      const len = Math.hypot(dx, dy);
-      const ux = dx / len;
-      const uy = dy / len;
-      const nx = -uy;
-      const ny = ux;
-      const w = f.hw + pad;
-      const tx = f.tx + ux * pad;
-      const ty = f.ty + uy * pad;
-      const blx = f.bx - nx * w;
-      const bly = f.by - ny * w;
-      const tlx = tx - nx * w;
-      const tly = ty - ny * w;
-      const trx = tx + nx * w;
-      const try_ = ty + ny * w;
-      const brx = f.bx + nx * w;
-      const bry = f.by + ny * w;
-      const cap = w * 1.18;
-      return {
-        blx, bly, tlx, tly, trx, try_, brx, bry,
-        c1x: tlx + ux * cap, c1y: tly + uy * cap,
-        c2x: trx + ux * cap, c2y: try_ + uy * cap,
-      };
-    }
-
-    const pts = FINGERS.map(fingerPts);
-    const wl = 164 - pad;
-    const wr = 316 + pad;
-    const segs = [
-      `M ${wl.toFixed(1)},430`,
-      `C ${(156 - pad).toFixed(1)},392 ${(142 - pad).toFixed(1)},362 ${pts[0].blx.toFixed(1)},${pts[0].bly.toFixed(1)}`,
-    ];
-    pts.forEach((p, idx) => {
-      segs.push(`L ${p.tlx.toFixed(1)},${p.tly.toFixed(1)}`);
-      segs.push(`C ${p.c1x.toFixed(1)},${p.c1y.toFixed(1)} ${p.c2x.toFixed(1)},${p.c2y.toFixed(1)} ${p.trx.toFixed(1)},${p.try_.toFixed(1)}`);
-      segs.push(`L ${p.brx.toFixed(1)},${p.bry.toFixed(1)}`);
-      if (idx < pts.length - 1) {
-        const next = pts[idx + 1];
-        const mx = (p.brx + next.blx) / 2;
-        const my = (p.bry + next.bly) / 2 + (idx === 0 ? 12 : 8);
-        segs.push(`Q ${mx.toFixed(1)},${my.toFixed(1)} ${next.blx.toFixed(1)},${next.bly.toFixed(1)}`);
-      }
-    });
-    segs.push(`C ${(342 + pad).toFixed(1)},346 ${(326 + pad).toFixed(1)},390 ${wr.toFixed(1)},430 Z`);
-    return segs.join(" ");
-  }
 
   function renderWordSVG(tokens, x, y, rotDeg, showButtons) {
     const totalChars = tokens.reduce((acc, t) => acc + t[0].length, 0);
-    const fontSize = totalChars >= 6 ? 17 : 20;
+    const fontSize = totalChars >= 6 ? 27 : 31;
     const charW = fontSize * 0.6;
     const totalW = totalChars * charW;
     let cursor = -totalW / 2;
@@ -236,13 +187,13 @@
       const w = txt.length * charW;
       const cx = cursor + w / 2;
       const color = MONTESSORI_EN[type] || "#1A1C1E";
-      letters.push(`<text x="${cx.toFixed(1)}" y="5" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${fontSize}" fill="${color}">${esc(txt)}</text>`);
+      letters.push(`<text x="${cx.toFixed(1)}" y="7" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${fontSize}" fill="${color}">${esc(txt)}</text>`);
       if (showButtons && btn !== "none") {
         if (btn === "dot") {
-          btns.push(`<circle cx="${cx.toFixed(1)}" cy="13.5" r="2.7" fill="${color}" />`);
+          btns.push(`<circle cx="${cx.toFixed(1)}" cy="20" r="4.2" fill="${color}" />`);
         } else if (btn === "dash") {
-          const dw = Math.max(12, w * 0.82);
-          btns.push(`<line x1="${(cx - dw / 2).toFixed(1)}" y1="13.5" x2="${(cx + dw / 2).toFixed(1)}" y2="13.5" stroke="${color}" stroke-width="3.2" stroke-linecap="round" />`);
+          const dw = Math.max(18, w * 0.82);
+          btns.push(`<line x1="${(cx - dw / 2).toFixed(1)}" y1="20" x2="${(cx + dw / 2).toFixed(1)}" y2="20" stroke="${color}" stroke-width="5" stroke-linecap="round" />`);
         }
       }
       cursor += w;
@@ -250,7 +201,7 @@
 
     return `
       <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${rotDeg.toFixed(1)})">
-        <rect x="${(-totalW / 2 - 6).toFixed(1)}" y="${(-fontSize + 3).toFixed(1)}" width="${(totalW + 12).toFixed(1)}" height="${(fontSize + (showButtons ? 15 : 8)).toFixed(1)}" rx="6" fill="rgba(255,255,255,0.74)" />
+        <rect x="${(-totalW / 2 - 12).toFixed(1)}" y="${(-fontSize + 4).toFixed(1)}" width="${(totalW + 24).toFixed(1)}" height="${(fontSize + (showButtons ? 24 : 12)).toFixed(1)}" rx="10" fill="rgba(255,255,255,0.82)" />
         ${letters.join("")}
         ${btns.join("")}
       </g>`;
@@ -258,94 +209,68 @@
 
   function renderPalmSVG(hand, x, y, includeSent) {
     const fullTxt = hand.palmTok.map((t) => t[0]).join("");
-    const fontSize = fullTxt.length >= 5 ? 42 : fullTxt.length >= 4 ? 48 : 56;
+    const fontSize = fullTxt.length >= 5 ? 78 : fullTxt.length >= 4 ? 92 : 108;
     const tspans = hand.palmTok
       .map(([txt, type]) => `<tspan fill="${MONTESSORI_EN[type] || "#1A1C1E"}">${esc(txt)}</tspan>`)
       .join("");
     return `
       <g transform="translate(${x}, ${y})">
-        <text x="0" y="6" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${fontSize}">${tspans}</text>
-        <text x="0" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#4B5563">${esc(hand.ipa)}</text>
-        ${includeSent ? `<text x="0" y="54" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="11.5" fill="#1F2937">${esc(hand.sent)}</text>` : ""}
+        <rect x="-135" y="-76" width="270" height="${includeSent ? 168 : 126}" rx="24" fill="rgba(255,255,255,0.72)" />
+        <text x="0" y="14" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${fontSize}">${tspans}</text>
+        <text x="0" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#4B5563">${esc(hand.ipa)}</text>
+        ${includeSent ? `<text x="0" y="78" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="17" fill="#1F2937">${esc(hand.sent)}</text>` : ""}
       </g>`;
   }
 
   function buildHandFrontSVG(hand) {
     const borderColor = SERIES_COLORS[hand.series] || "#E91E63";
-    const handPath = buildOpenHandPath(0);
-    const cutPath = buildOpenHandPath(11);
-    const uid = `f-${hand.id}`;
     const fingersSvg = hand.fingers
       .map((fg, i) => {
-        const g = FINGERS[i];
-        const wx = g.bx + (g.tx - g.bx) * 0.4;
-        const wy = g.by + (g.ty - g.by) * 0.4;
-        const px = g.bx + (g.tx - g.bx) * 0.94;
-        const py = g.by + (g.ty - g.by) * 0.94;
+        const g = SIDE_FINGERS[i];
         const tabColor = MONTESSORI_EN[fg.tabT] || "#D32F2F";
-        const tabFs = fg.tab.length >= 4 ? 14 : fg.tab.length === 3 ? 17 : 21;
+        const tabFs = fg.tab.length >= 4 ? 24 : fg.tab.length === 3 ? 28 : 34;
         return `
           <g class="en-finger-hit" data-word-audio="${esc(fg.audio)}" data-word="${esc(fg.w)}">
-            ${renderWordSVG(fg.tok, wx, wy, g.wordAngA, true)}
-            <g transform="translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${g.ang.toFixed(1)})">
-              <rect x="-23" y="-24" width="46" height="44" rx="11" fill="#FFFFFF" stroke="${borderColor}" stroke-width="2.2" />
-              <text x="0" y="6" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${tabFs}" fill="${tabColor}">${esc(fg.tab)}</text>
+            ${renderWordSVG(fg.tok, g.wx, g.wy, g.ang, true)}
+            <g transform="translate(${g.tx}, ${g.ty}) rotate(${g.ang})">
+              <rect x="-42" y="-38" width="84" height="76" rx="18" fill="#FFFFFF" stroke="${borderColor}" stroke-width="4" />
+              <text x="0" y="11" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${tabFs}" fill="${tabColor}">${esc(fg.tab)}</text>
             </g>
           </g>`;
       })
       .join("");
 
     return `
-      <svg class="en-hand-svg" viewBox="0 0 480 445" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phonics Hand ${esc(hand.palm)} front">
-        <defs>
-          <linearGradient id="skin-${uid}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${WARM_SKIN.fill}" />
-            <stop offset="100%" stop-color="${WARM_SKIN.fill2}" />
-          </linearGradient>
-        </defs>
-        <path d="${cutPath}" fill="none" stroke="${borderColor}" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.82" />
-        <path d="${handPath}" fill="url(#skin-${uid})" stroke="${WARM_SKIN.stroke}" stroke-width="1.5" />
-        ${renderPalmSVG(hand, 238, 336, false)}
+      <svg class="en-hand-svg" viewBox="0 0 960 860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phonics Hand ${esc(hand.palm)} front">
+        <image href="/img/coleccion-mindy/hands/en-hand-front.webp?v=${ASSET_V}" x="0" y="0" width="960" height="860" preserveAspectRatio="xMidYMid meet" />
+        ${renderPalmSVG(hand, 272, 480, false)}
         ${fingersSvg}
       </svg>`;
   }
 
   function buildHandBackSVG(hand) {
     const borderColor = SERIES_COLORS[hand.series] || "#E91E63";
-    const handPath = buildOpenHandPath(0);
-    const cutPath = buildOpenHandPath(11);
-    const uid = `b-${hand.id}`;
     const fingersSvg = hand.fingers
       .map((fg, i) => {
-        const g = FINGERS[i];
-        const wx = 480 - (g.bx + (g.tx - g.bx) * 0.4);
-        const wy = g.by + (g.ty - g.by) * 0.4;
-        const px = 480 - (g.bx + (g.tx - g.bx) * 0.94);
-        const py = g.by + (g.ty - g.by) * 0.94;
+        const g = SIDE_FINGERS[i];
+        const bx = 960 - g.wx;
+        const btx = 960 - g.tx;
+        const bang = -g.ang;
         return `
           <g class="en-finger-hit" data-word-audio="${esc(fg.audio)}" data-word="${esc(fg.w)}">
-            ${renderWordSVG(fg.tok, wx, wy, g.wordAngB, false)}
-            <g transform="translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${(-g.ang).toFixed(1)})">
-              <rect x="-25" y="-25" width="50" height="48" rx="11" fill="#FFFFFF" stroke="${borderColor}" stroke-width="2.2" />
-              <text x="0" y="10" text-anchor="middle" font-size="27">${fg.icon}</text>
+            ${renderWordSVG(fg.tok, bx, g.wy, bang, false)}
+            <g transform="translate(${btx}, ${g.ty}) rotate(${bang})">
+              <rect x="-46" y="-44" width="92" height="88" rx="18" fill="#FFFFFF" stroke="${borderColor}" stroke-width="4" />
+              <text x="0" y="16" text-anchor="middle" font-size="48">${fg.icon}</text>
             </g>
           </g>`;
       })
       .join("");
 
     return `
-      <svg class="en-hand-svg" viewBox="0 0 480 445" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phonics Hand ${esc(hand.palm)} back">
-        <defs>
-          <linearGradient id="skin-${uid}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${WARM_SKIN.fill}" />
-            <stop offset="100%" stop-color="${WARM_SKIN.fill2}" />
-          </linearGradient>
-        </defs>
-        <g transform="translate(480,0) scale(-1,1)">
-          <path d="${cutPath}" fill="none" stroke="${borderColor}" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.82" />
-          <path d="${handPath}" fill="url(#skin-${uid})" stroke="${WARM_SKIN.stroke}" stroke-width="1.5" />
-        </g>
-        ${renderPalmSVG(hand, 242, 336, true)}
+      <svg class="en-hand-svg" viewBox="0 0 960 860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phonics Hand ${esc(hand.palm)} back">
+        <image href="/img/coleccion-mindy/hands/en-hand-back.webp?v=${ASSET_V}" x="0" y="0" width="960" height="860" preserveAspectRatio="xMidYMid meet" />
+        ${renderPalmSVG(hand, 688, 480, true)}
         ${fingersSvg}
       </svg>`;
   }
@@ -656,21 +581,31 @@
   function renderFamilyBoard(hand) {
     document.getElementById("en-fam-progress").textContent = `${state.famFound.length} / 5`;
 
-    const slotsEl = document.getElementById("en-fam-slots");
-    slotsEl.innerHTML =
-      `<button type="button" class="dedos-target-badge is-series-${hand.series}" id="en-fam-target-btn" title="Tap to hear sound">
-        ${renderTokensBothScripts(hand.palmTok)}
-      </button>` +
-      Array.from({ length: 5 }, (_, i) => {
-        const f = state.famFound[i];
-        return f
-          ? `<div class="dedos-slot is-filled">${renderVisualArt(f, "is-slot")}<span>${esc(f.w)}</span></div>`
-          : `<div class="dedos-slot">${i + 1}</div>`;
-      }).join("");
+    // Target pattern centered on the top bar next to "Random family"
+    const targetWrap = document.getElementById("en-fam-target-wrap");
+    if (targetWrap) {
+      targetWrap.innerHTML = `
+        <button type="button" class="fam-center-badge is-series-${hand.series}" id="en-fam-target-btn" title="Tap to hear sound">
+          ${renderTokensBothScripts(hand.palmTok, "is-lg")}
+        </button>`;
+      document.getElementById("en-fam-target-btn").addEventListener("click", () => {
+        playAudio(hand.audio_rime, hand.palm.replace("-", ""));
+      });
+    }
 
-    document.getElementById("en-fam-target-btn").addEventListener("click", () => {
-      playAudio(hand.audio_rime, hand.palm.replace("-", ""));
-    });
+    // 5 horizontal styled card slots (1..5)
+    const slotsEl = document.getElementById("en-fam-slots");
+    slotsEl.innerHTML = Array.from({ length: 5 }, (_, i) => {
+      const f = state.famFound[i];
+      if (f) {
+        return `
+          <div class="dedo-slot is-filled">
+            ${renderVisualArt(f, "is-slot")}
+            <span class="dedo-slot-word">${renderTokensBothScripts(f.tok)}</span>
+          </div>`;
+      }
+      return `<div class="dedo-slot is-empty"><span class="dedo-num">${i + 1}</span></div>`;
+    }).join("");
 
     const foundIds = new Set(state.famFound.map((x) => x.fid));
     const poolEl = document.getElementById("en-fam-pool");

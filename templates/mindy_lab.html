@@ -7,13 +7,13 @@
   {% set _catalog_url = "/en/catalogo/" %}
   {% set _about_url = "/en/sobre-el-autor/" %}
   {% set _sample_url = "/samples/muestra-coleccion-mindy-en.pdf" %}
-  {% set _deck_url = "/data/mindy-phonics-en.json?v=9" %}
+  {% set _deck_url = "/data/mindy-phonics-en.json?v=10" %}
 {% else %}
   {% set _buy_url = "/montessori/coleccion-mindy/" %}
   {% set _catalog_url = "/catalogo/" %}
   {% set _about_url = "/sobre-el-autor/" %}
   {% set _sample_url = "/samples/muestra-coleccion-mindy-es.pdf" %}
-  {% set _deck_url = "/data/mindy-deck.json?v=9" %}
+  {% set _deck_url = "/data/mindy-deck.json?v=10" %}
 {% endif %}
 
 <aside class="reader-ribbon" aria-label="{% if _lang == 'en' %}About the printable edition{% else %}Sobre la edición imprimible{% endif %}">
@@ -135,16 +135,17 @@
     <div class="mindy-az-bar en-pattern-bar" id="en-fam-patterns" role="listbox" aria-label="Select word family"></div>
 
     <div class="mindy-stage-card">
-      <div class="game-bar">
+      <div class="game-bar game-bar-with-center">
         <div class="game-bar-controls">
           <button type="button" class="btn-solid btn-sm" id="en-fam-random">🎲 Random family</button>
         </div>
+        <div class="game-bar-center" id="en-fam-target-wrap"></div>
         <div class="game-stats">
           <span class="gstat" id="en-fam-progress">0 / 5</span>
         </div>
       </div>
 
-      <div class="dedos-target-row" id="en-fam-slots"></div>
+      <div class="dedos-slots en-fam-slots-row" id="en-fam-slots"></div>
       <div class="dedos-pool" id="en-fam-pool"></div>
       <div class="game-win-banner" id="en-fam-win" hidden></div>
     </div>
@@ -274,19 +275,19 @@
     <div class="mindy-az-bar" id="dedos-az-bar" role="listbox" aria-label="Elige una letra"></div>
 
     <div class="mindy-stage-card">
-      <div class="game-bar">
+      <div class="game-bar game-bar-with-center">
         <div class="game-bar-controls">
           <button type="button" class="btn-solid btn-sm" id="dedos-random-btn">🎲 Otra letra al azar</button>
+        </div>
+        <div class="game-bar-center">
+          <div class="dedos-palm" id="dedos-palm" role="button" tabindex="0" aria-label="Toca para escuchar el sonido de la letra"></div>
         </div>
         <div class="game-stats">
           <span class="gstat" id="dedos-progress-stat">0 / 5</span>
         </div>
       </div>
 
-      <div class="dedos-board">
-        <div class="dedos-palm" id="dedos-palm" role="button" tabindex="0" aria-label="Toca para escuchar el sonido de la letra"></div>
-        <div class="dedos-slots" id="dedos-slots"></div>
-      </div>
+      <div class="dedos-slots en-fam-slots-row" id="dedos-slots"></div>
       <div class="dedos-pool" id="dedos-pool"></div>
       <div class="game-win-banner" id="dedos-win" hidden></div>
     </div>
@@ -385,8 +386,8 @@
 </div>
 
 {% if _lang == "en" %}
-<script src="/js/mindy_lab_en.js?v=9" defer></script>
+<script src="/js/mindy_lab_en.js?v=10" defer></script>
 {% else %}
-<script src="/js/mindy_lab.js?v=9" defer></script>
+<script src="/js/mindy_lab.js?v=10" defer></script>
 {% endif %}
 {% endblock %}
