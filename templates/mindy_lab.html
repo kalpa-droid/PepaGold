@@ -85,37 +85,47 @@
   <section id="panel-manos" class="mindy-panel is-active" role="tabpanel" aria-labelledby="tab-manos">
     <div class="mindy-az-bar" id="manos-az-bar" role="listbox" aria-label="{% if _lang == 'en' %}Select a letter{% else %}Elige una letra{% endif %}"></div>
 
-    <div class="mindy-stage-card">
+    <div class="mindy-stage-card manos-clean-stage">
       <div class="manos-stage-head">
         <div class="manos-letter-display" id="manos-letter-display"></div>
         <div class="manos-stage-actions">
-          <button type="button" class="btn-solid btn-sm" id="manos-speak-btn">🔊 {% if _lang == "en" %}Hear letter &amp; syllables{% else %}Escuchar letra y sílabas{% endif %}</button>
-          <button type="button" class="btn-ghost btn-sm" id="manos-view-toggle">🔄 {% if _lang == "en" %}Fold-Over 3D Mode{% else %}Modo Llavero Fold-Over 3D{% endif %}</button>
+          <div class="mc-seg manos-view-seg" role="radiogroup" aria-label="{% if _lang == 'en' %}Hand view mode{% else %}Modo de vista{% endif %}">
+            <button type="button" class="mc-btn is-active" id="manos-mode-spread">👐 {% if _lang == "en" %}Two hands{% else %}Dos manos{% endif %}</button>
+            <button type="button" class="mc-btn" id="manos-mode-fold">🔄 {% if _lang == "en" %}Flip 3D{% else %}Girar 3D{% endif %}</button>
+          </div>
+          <button type="button" class="btn-solid btn-sm" id="manos-speak-btn">🔊 {% if _lang == "en" %}Listen{% else %}Escuchar{% endif %}</button>
         </div>
       </div>
 
-      <!-- Vista Libro Abierto (Pliego doble real) -->
-      <div class="manos-spread-wrap" id="manos-spread-wrap">
-        <img id="manos-spread-img" src="/img/coleccion-mindy/hands/h-a-spread.webp" alt="Mano Silábica A" width="1120" height="792">
-      </div>
+      <!-- Escenario limpio con manos recortadas transparentes (sin recuadro) + flechas A-Z -->
+      <div class="manos-canvas-stage">
+        <button type="button" class="mural-nav-btn manos-arrow" id="manos-prev-letter" aria-label="{% if _lang == 'en' %}Previous letter{% else %}Letra anterior{% endif %}">‹</button>
 
-      <!-- Vista Llavero Fold-Over 3D (Anverso Sílabas <-> Reverso Fotos) -->
-      <div class="manos-fold-wrap" id="manos-fold-wrap" hidden>
-        <div class="fold-card-scene" id="fold-card-scene" tabindex="0" role="button" aria-label="{% if _lang == 'en' %}Flip syllabic hand to validate with real photos{% else %}Girar mano silábica para validar con fotos reales{% endif %}">
-          <div class="fold-card-inner">
-            <div class="fold-face fold-front">
-              <span class="fold-badge">{% if _lang == "en" %}Front · Read Syllables (Print){% else %}Anverso · Lee las sílabas (Imprenta){% endif %}</span>
-              <img id="manos-front-img" src="/img/coleccion-mindy/hands/h-a-syllables.webp" alt="Cara sílabas" width="680" height="680">
-            </div>
-            <div class="fold-face fold-back">
-              <span class="fold-badge">{% if _lang == "en" %}Back · Validate with Real Photos (Cursive){% else %}Reverso · Valida con fotos reales (Cursiva){% endif %}</span>
-              <img id="manos-back-img" src="/img/coleccion-mindy/hands/h-a-photos.webp" alt="Cara fotos" width="680" height="680">
+        <!-- Vista Dos Manos (recorte transparente RGBA flotante) -->
+        <div class="manos-spread-wrap" id="manos-spread-wrap">
+          <img id="manos-spread-img" src="/img/coleccion-mindy/hands/h-a-spread.webp?v=6" alt="Mano Silábica A" width="1160" height="608">
+        </div>
+
+        <!-- Vista Llavero Fold-Over 3D (mano transparente giratoria sin caja) -->
+        <div class="manos-fold-wrap" id="manos-fold-wrap" hidden>
+          <div class="fold-card-scene" id="fold-card-scene" tabindex="0" role="button" aria-label="{% if _lang == 'en' %}Flip syllabic hand to validate with real photos{% else %}Girar mano silábica para validar con fotos reales{% endif %}">
+            <div class="fold-card-inner">
+              <div class="fold-face fold-front">
+                <span class="fold-badge">{% if _lang == "en" %}Front · Syllables (Print){% else %}Anverso · Sílabas (Imprenta){% endif %}</span>
+                <img id="manos-front-img" src="/img/coleccion-mindy/hands/h-a-syllables.webp?v=6" alt="Cara sílabas" width="680" height="680">
+              </div>
+              <div class="fold-face fold-back">
+                <span class="fold-badge">{% if _lang == "en" %}Back · Real Photos (Cursive){% else %}Reverso · Fotos reales (Cursiva){% endif %}</span>
+                <img id="manos-back-img" src="/img/coleccion-mindy/hands/h-a-photos.webp?v=6" alt="Cara fotos" width="680" height="680">
+              </div>
             </div>
           </div>
+          <div class="fold-actions">
+            <button type="button" class="btn-ghost btn-sm" id="fold-flip-btn">✋ {% if _lang == "en" %}Tap hand to flip &amp; self-check{% else %}Toca la mano para girar y autocorregir{% endif %}</button>
+          </div>
         </div>
-        <div class="fold-actions">
-          <button type="button" class="btn-solid btn-sm" id="fold-flip-btn">✋ {% if _lang == "en" %}Flip hand to self-check{% else %}Girar mano para autocorregir{% endif %}</button>
-        </div>
+
+        <button type="button" class="mural-nav-btn manos-arrow" id="manos-next-letter" aria-label="{% if _lang == 'en' %}Next letter{% else %}Siguiente letra{% endif %}">›</button>
       </div>
 
       <!-- Tarjetas interactivas de los dedos / vocabulario de esta letra -->
@@ -280,5 +290,5 @@
   </section>
 </div>
 
-<script src="/js/mindy_lab.js?v=4" defer></script>
+<script src="/js/mindy_lab.js?v=6" defer></script>
 {% endblock %}

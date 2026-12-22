@@ -233,27 +233,43 @@
     const hand = handForLetter(state.selectedLetter);
     renderAzBar();
 
-    // Letter display header (print + cursive + syllables)
+    // Letter display header (print + cursive + interactive syllable chips)
     const disp = document.getElementById("manos-letter-display");
     const pair = `${hand.letter}${hand.lower}`;
+    const list = cardsForLetter(hand.letter);
     const sylChips = hand.is_vowel
-      ? `<span class="syl-chip is-vowel">${colorizeWord(hand.letter)}</span>`
-      : hand.syllables.map((s) => `<span class="syl-chip">${colorizeWord(s)}</span>`).join("");
+      ? `<button type="button" class="syl-chip is-vowel" data-syl-idx="0">${colorizeWord(hand.letter)}</button>`
+      : hand.syllables.map((s, idx) => `<button type="button" class="syl-chip" data-syl-idx="${idx}" data-syl="${esc(s)}">${colorizeWord(s)}</button>`).join("");
 
     disp.innerHTML = `
       <div class="manos-big-letters">${renderScriptPair(pair, "is-xl")}</div>
       <div class="manos-syl-row">${sylChips}</div>
     `;
 
-    // Spread & Fold images
+    disp.querySelectorAll(".syl-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const syl = chip.dataset.syl;
+        const idx = parseInt(chip.dataset.sylIdx || "0", 10);
+        const match = (syl && list.find((c) => c.syllable.toLowerCase() === syl.toLowerCase())) || list[idx] || list[0];
+        if (!match) return;
+        speakCard(match);
+        const cardBtn = document.querySelector(`#manos-words-grid .manos-word-card[data-card-id="${match.id}"]`);
+        if (cardBtn) {
+          cardBtn.classList.add("is-pulse");
+          setTimeout(() => cardBtn.classList.remove("is-pulse"), 500);
+        }
+      });
+    });
+
+    // Transparent RGBA Cutout Spread & Fold images (cache-busted v6)
     const spreadImg = document.getElementById("manos-spread-img");
     const frontImg = document.getElementById("manos-front-img");
     const backImg = document.getElementById("manos-back-img");
-    spreadImg.src = hand.spread_img;
+    spreadImg.src = `${hand.spread_img}?v=6`;
     spreadImg.alt = `Mano Silábica ${pair}`;
-    frontImg.src = hand.front_img;
+    frontImg.src = `${hand.front_img}?v=6`;
     frontImg.alt = `Anverso sílabas ${pair}`;
-    backImg.src = hand.back_img;
+    backImg.src = `${hand.back_img}?v=6`;
     backImg.alt = `Reverso fotos ${pair}`;
 
     // Reset flip state to front when changing letter
@@ -265,7 +281,6 @@
     titleEl.textContent = T.tapCardsTitle(pair);
 
     const grid = document.getElementById("manos-words-grid");
-    const list = cardsForLetter(hand.letter);
     grid.innerHTML = list
       .map((c) => {
         const subEn = PAGE_LANG === "en" || state.voiceMode === "both" || state.voiceMode === "en"
@@ -620,12 +635,30 @@
     document.getElementById("manos-speak-btn").addEventListener("click", () => {
       speakHand(handForLetter(state.selectedLetter));
     });
-    document.getElementById("manos-view-toggle").addEventListener("click", () => {
-      state.foldMode = !state.foldMode;
-      document.getElementById("manos-spread-wrap").hidden = state.foldMode;
-      document.getElementById("manos-fold-wrap").hidden = !state.foldMode;
-      document.getElementById("manos-view-toggle").textContent = state.foldMode ? T.foldModeOn : T.foldModeOff;
-    });
+    const setHandViewMode = (isFold) => {
+      state.foldMode = isFold;
+      document.getElementById("manos-spread-wrap").hidden = isFold;
+      document.getElementById("manos-fold-wrap").hidden = !isFold;
+      const bSpread = document.getElementById("manos-mode-spread");
+      const bFold = document.getElementById("manos-mode-fold");
+      if (bSpread) bSpread.classList.toggle("is-active", !isFold);
+      if (bFold) bFold.classList.toggle("is-active", isFold);
+    };
+    const bSpread = document.getElementById("manos-mode-spread");
+    const bFold = document.getElementById("manos-mode-fold");
+    if (bSpread) bSpread.addEventListener("click", () => setHandViewMode(false));
+    if (bFold) bFold.addEventListener("click", () => setHandViewMode(true));
+
+    const stepLetter = (delta) => {
+      const idx = state.deck.hands.findIndex((h) => h.letter === state.selectedLetter);
+      const nextIdx = (idx + delta + state.deck.hands.length) % state.deck.hands.length;
+      state.selectedLetter = state.deck.hands[nextIdx].letter;
+      renderManosStage(true);
+    };
+    const prevL = document.getElementById("manos-prev-letter");
+    const nextL = document.getElementById("manos-next-letter");
+    if (prevL) prevL.addEventListener("click", () => stepLetter(-1));
+    if (nextL) nextL.addEventListener("click", () => stepLetter(1));
     const flipAction = () => {
       document.getElementById("fold-card-scene").classList.toggle("is-flipped");
       playChime("tap");

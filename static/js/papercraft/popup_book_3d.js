@@ -405,7 +405,7 @@ class PopUpBookEngine {
 
     // Long macro lens framed squarely on the open standing pop-up book
     this.camera = new THREE.PerspectiveCamera(28, w / h, 0.5, 90);
-    this.camTarget = new THREE.Vector3(0, 1.72, -0.25);
+    this.camTarget = new THREE.Vector3(0, 1.48, -0.35);
     this.camYaw = new Spring({ value: 0, hz: 2.2, zeta: 0.88 });
     this.camPitch = new Spring({ value: 0, hz: 2.2, zeta: 0.88 });
     this._updateCameraPosition();
@@ -953,8 +953,8 @@ class PopUpBookEngine {
   }
 
   _updateCameraPosition() {
-    const dist = 14.9;
-    const basePitch = (26 * Math.PI) / 180;
+    const dist = 13.8;
+    const basePitch = (22 * Math.PI) / 180;
     const pitch = basePitch + this.camPitch.x;
     const yaw = this.camYaw.x;
     const horiz = dist * Math.cos(pitch);

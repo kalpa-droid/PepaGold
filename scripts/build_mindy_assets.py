@@ -374,32 +374,55 @@ def build_cards_and_photos() -> list[dict]:
 
 
 def build_hands() -> list[dict]:
-    # Cover spread
-    cover = Image.open(DIR_LIBRO / "5- Colección Mindy - LIBRO MANOS SILÁBICAS_page_1.png").convert("RGB")
-    cover.thumbnail((1120, 792), Image.Resampling.LANCZOS)
-    cover.save(IMG_ROOT / "hands" / "h00-cover.webp", "WEBP", quality=84, method=5)
+    def load_hand_src(page_num: int) -> Image.Image:
+        webp_src = DIR_LIBRO / f"5- Colección Mindy - LIBRO MANOS SILÁBICAS_page_{page_num}.webp"
+        if webp_src.exists():
+            return Image.open(webp_src).convert("RGBA")
+        png_src = DIR_LIBRO / f"5- Colección Mindy - LIBRO MANOS SILÁBICAS_page_{page_num}.png"
+        return Image.open(png_src).convert("RGBA")
+
+    # Cover spread (transparent RGBA WebP)
+    cover = load_hand_src(1)
+    cover.thumbnail((1160, 640), Image.Resampling.LANCZOS)
+    cover.save(IMG_ROOT / "hands" / "h00-cover.webp", "WEBP", quality=86, method=6)
 
     hands_out: list[dict] = []
     for i, (upper, lower, slug, syllables, audio_slug) in enumerate(ALPHABET_ORDER):
         page_num = i + 2  # pages 2..28
-        src = DIR_LIBRO / f"5- Colección Mindy - LIBRO MANOS SILÁBICAS_page_{page_num}.png"
-        im = Image.open(src).convert("RGB")
+        im = load_hand_src(page_num)
         w, h = im.size
+        mid = w // 2
 
-        # Full double spread
-        spread = im.copy()
-        spread.thumbnail((1120, 792), Image.Resampling.LANCZOS)
-        spread.save(IMG_ROOT / "hands" / f"h-{slug}-spread.webp", "WEBP", quality=82, method=5)
+        # Clean full double-hand spread (remove tiny 12px center dotted cut guide if present, preserve RGBA alpha)
+        spread_clean = im.copy()
+        px = spread_clean.load()
+        for x in range(max(0, mid - 6), min(w, mid + 6)):
+            for y in range(h):
+                r, g, b, a = px[x, y]
+                # Only clear isolated dotted guide pixels near top/bottom outside the wrist band
+                if y < int(h * 0.34) or y > int(h * 0.78):
+                    px[x, y] = (0, 0, 0, 0)
+        bbox = spread_clean.getbbox()
+        if bbox:
+            spread_clean = spread_clean.crop(bbox)
+        spread_clean.thumbnail((1160, 620), Image.Resampling.LANCZOS)
+        spread_clean.save(IMG_ROOT / "hands" / f"h-{slug}-spread.webp", "WEBP", quality=86, method=5)
 
         # Left half = Cursiva + real fingertip photos (Back of Fold-Over validation)
-        left = im.crop((40, 290, w // 2 - 4, h - 290))
+        left = im.crop((0, 0, mid - 6, h))
+        lb = left.getbbox()
+        if lb:
+            left = left.crop(lb)
         left.thumbnail((680, 680), Image.Resampling.LANCZOS)
-        left.save(IMG_ROOT / "hands" / f"h-{slug}-photos.webp", "WEBP", quality=82, method=5)
+        left.save(IMG_ROOT / "hands" / f"h-{slug}-photos.webp", "WEBP", quality=86, method=5)
 
         # Right half = Imprenta + Syllables (Front of Fold-Over reading side)
-        right = im.crop((w // 2 + 4, 290, w - 40, h - 290))
+        right = im.crop((mid + 6, 0, w, h))
+        rb = right.getbbox()
+        if rb:
+            right = right.crop(rb)
         right.thumbnail((680, 680), Image.Resampling.LANCZOS)
-        right.save(IMG_ROOT / "hands" / f"h-{slug}-syllables.webp", "WEBP", quality=82, method=5)
+        right.save(IMG_ROOT / "hands" / f"h-{slug}-syllables.webp", "WEBP", quality=86, method=5)
 
         hands_out.append({
             "letter": upper,
@@ -414,7 +437,7 @@ def build_hands() -> list[dict]:
             "audio_en": f"/audio/coleccion-mindy/en/letter-{audio_slug}.mp3",
         })
 
-    print(f"Built {len(hands_out)} Manos Silábicas sets (spread + front + back)")
+    print(f"Built {len(hands_out)} transparent RGBA Manos Silábicas sets (spread + front + back)")
     return hands_out
 
 
