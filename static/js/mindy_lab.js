@@ -12,7 +12,7 @@
 
   const PAGE_LANG = root.dataset.lang === "en" ? "en" : "es";
   const DECK_URL = root.dataset.deckUrl || "/data/mindy-deck.json";
-  const ASSET_V = "7";
+  const ASSET_V = "8";
   const VOWEL_RE = /[aeiouáéíóúüAEIOUÁÉÍÓÚÜ]/;
   const LETTER_RE = /[a-zA-ZñÑáéíóúüÁÉÍÓÚÜ]/;
   const RECENT_MEM_KEY = "pg_mindy_recent_mem_v1";
