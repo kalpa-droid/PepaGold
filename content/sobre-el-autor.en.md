@@ -25,7 +25,7 @@ An independent publishing house founded by author **José Ramiro Burgos**, curre
 
 * **[The Gift of Life](/en/infantil/el-regalo-de-la-vida/)** *(Ages 4–9)* — 7 everyday stories starring Clara, Leo, Grandma, and Pebble the tortoise, 35 coloring pages, 7 talk guides, 7 five-minute games, and a 10-track audiobook (`$21.00 USD`).
 * **[The Seven Stars of Christmas](/en/infantil/las-siete-estrellas-de-navidad/)** *(Ages 4–9)* — Special holiday edition with 7 Christmas stories, 35 coloring pages, guides, games, Guardian Diploma, and a 10-track audiobook (`$21.00 USD`).
-* **[Mindy Collection — Native English & Bilingual Montessori Phonics](/en/montessori/coleccion-mindy/)** *(Ages 3–7)* — 6-PDF printable Phonics system (30 Fold-Over Phonics Hands across Pink/Blue/Green Series, 31-page Giant A3 Mosaics with 140 Phonics Cards + 10 DIY, 147-Card Real-Photo Deck, 147-Card Bilingual EN/ES Photo Deck, 160-Word Digraphs Deck + 3 Wildcards & 25-p. English Craft Manual) paired with our free [Voiced Interactive Phonics Lab](/en/montessori/coleccion-mindy/practicar/) (`$21.00 USD`).
+* **[Mindy Collection — Native English & Bilingual Montessori Phonics](/en/montessori/coleccion-mindy/)** *(Ages 3–7)* — 8-PDF printable Science of Reading system (30 Fold-Over Phonics Hands, 31-p. Giant A3 Mosaics, US Sound Wall & Elkonin Kit with 32 Heart Words, Companion Pack with 4 Decodable Mini-Books, Games & Movable Alphabet Tiles, 147 Real-Photo Cards, 147 Bilingual EN/ES Cards, 160 Digraph Cards & 25-p. English Manual) paired with our free [Voiced Interactive Phonics Lab](/en/montessori/coleccion-mindy/practicar/) (`$21.00 USD`).
 
 ## Educators, libraries & classroom licenses
 

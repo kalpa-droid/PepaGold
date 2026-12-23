@@ -86,7 +86,7 @@
           <div class="ck-digital-pill">📄 {{ ui.app.digital_format_badge }}</div>
           <small class="ck-buy-note">🌎 {{ ui.app.hotmart_world_note }}</small>
           {% if _has_interactive %}
-            <p class="ck-micro-trust">📥 {% if _lang == "en" %}Instant digital delivery via email · 5 English &amp; Bilingual PDF Kits + 25-p. English Manual · 7-day refund guarantee{% else %}Descarga digital inmediata por correo · 6 módulos PDF 300 DPI (incluye Baraja Bilingüe) + Manual 25 págs. · Garantía de 7 días{% endif %}</p>
+            <p class="ck-micro-trust">📥 {% if _lang == "en" %}Instant digital delivery via email · 8 Printable 300-DPI PDF Kits (includes US Sound Wall, Mini-Books &amp; English Manual) · 7-day refund guarantee{% else %}Descarga digital inmediata por correo · 8 PDFs imprimibles 300 DPI (incluye Murales por Letra, Baraja Bilingüe y Manual) · Garantía de 7 días{% endif %}</p>
           {% else %}
             <p class="ck-micro-trust">📥 {{ ui.app.secure_checkout_note }}</p>
             <p class="ck-micro-trust ck-screenfree-trust">🎧 {{ ui.app.screen_free_note }}</p>
@@ -110,7 +110,7 @@
     <div class="ck-container">
       <div class="ck-head">
         <span class="ck-eyebrow">{{ ui.app.preview_eyebrow }}</span>
-        <h2>{% if _has_interactive %}{% if _lang == "en" %}Explore the 6 real printable PDFs inside{% else %}Mira por dentro los entregables reales listos para imprimir{% endif %}{% else %}{{ ui.app.preview_title }}{% endif %}</h2>
+        <h2>{% if _has_interactive %}{% if _lang == "en" %}Explore the real printable Phonics &amp; Bilingual PDFs inside{% else %}Mira por dentro los 8 PDFs reales listos para imprimir{% endif %}{% else %}{{ ui.app.preview_title }}{% endif %}</h2>
         <p class="ck-section-sub">{{ ui.app.preview_sub }}</p>
       </div>
 
@@ -435,7 +435,7 @@
   <div class="ck-sticky-inner">
     <div class="ck-sticky-meta">
       <strong>{{ section.title }}</strong>
-      <span>${{ _price_usd }} USD · {% if _has_interactive %}{% if _lang == "en" %}Instant download · 6 Printable PDF Kits{% else %}Descarga inmediata · Ecosistema PDF Completo{% endif %}{% else %}{{ ui.app.sticky_sub }}{% endif %}</span>
+      <span>${{ _price_usd }} USD · {% if _has_interactive %}{% if _lang == "en" %}Instant download · 8 Printable PDF Kits{% else %}Descarga inmediata · 8 PDFs Completos{% endif %}{% else %}{{ ui.app.sticky_sub }}{% endif %}</span>
     </div>
     <a href="{{ _e.cta_hotmart_url }}?sck={{ _e.book_id }}-{{ _lang }}-sticky"
        data-pg-checkout

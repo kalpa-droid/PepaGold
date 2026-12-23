@@ -22,9 +22,14 @@
             <div class="ms-campbell-chart">
               {% for bar in section.extra.campbell_bars %}
                 {% if bar.group == _group %}
-                  <div class="ms-campbell-bar ms-campbell-bar--{{ bar.tone }}" style="width: {{ bar.pct }}%">
-                    <span class="ms-campbell-label">{{ bar.label }}</span>
-                    <span class="ms-campbell-value">{{ bar.value }}</span>
+                  <div class="ms-bar-row">
+                    <div class="ms-bar-row-head">
+                      <span class="ms-campbell-label">{{ bar.label }}</span>
+                      <span class="ms-campbell-value">{{ bar.value }}</span>
+                    </div>
+                    <div class="ms-bar-track">
+                      <div class="ms-campbell-bar ms-campbell-bar--{{ bar.tone }}" style="width: {{ bar.pct }}%"></div>
+                    </div>
                   </div>
                 {% endif %}
               {% endfor %}

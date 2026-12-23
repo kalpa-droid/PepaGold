@@ -1,6 +1,6 @@
 +++
 title = "Colección Mindy — Método de Lectura Táctil Montessori"
-description = "Ingeniería Montessori 6 en 1 (3 a 7 años): 147 Murales A3 y Mosaico A4, 28 Manos Silábicas Fold-Over, Libro 28 pliegos, Baraja ES (147 fichas) + Baraja Fotográfica Bilingüe EN/ES (147 fichas) con Patrón Infinito y Manual de 25 págs. PDF imprimible · $21 USD vía Hotmart · Garantía 7 días."
+description = "Ingeniería Montessori 7 en 1 (3 a 7 años): 147 Murales A3, 294 Mosaico A4, 27 Murales A3 por Letra (A–Z con Ñ), 28 Manos Fold-Over, Libro 28 pliegos, Baraja ES (147 fichas), Baraja Bilingüe EN/ES (147 fichas) y Manual de 25 págs. PDF · $21 USD vía Hotmart · Garantía 7 días."
 template = "book_checkout.html"
 sort_by = "weight"
 weight = 1
@@ -13,14 +13,14 @@ publisher = "Editorial Kalpagráfica"
 publisher_logo = "/img/brand/kalpagrafica-logo.svg"
 collection_logo = "/img/coleccion-mindy/shared/logo-mindy.svg"
 mascota_image = "/img/coleccion-mindy/shared/mascota.webp"
-collection_tag = "Ecosistema 6 en 1 · Montessori"
+collection_tag = "Ecosistema 7 en 1 · Montessori"
 locale = "es-AR"
 bilingual = true
 subtitle = "Ingeniería Montessori: Lectura Táctil, Bilingüe y Memoria Muscular"
 age_range = "De 3 a 7 años"
-badge_label = "De 3 a 7 años · Ecosistema 6 en 1 (Incluye Baraja Bilingüe)"
-reading_format = "Sistema PDF Imprimible «Cero Errores» (6 módulos imprimibles + Manual de 25 págs.)"
-pages_count = 510
+badge_label = "De 3 a 7 años · Ecosistema 7 en 1 (8 PDFs completos)"
+reading_format = "Sistema PDF Imprimible «Cero Errores» (7 entregables + Manual de 25 págs.)"
+pages_count = 537
 audio_tracks_count = 0
 price_usd_cents = 2100
 cta_label = "Quiero la Colección Mindy Completa"
@@ -36,10 +36,10 @@ hero_value_title = "Imprime en casa materiales con acabado de tarjeta de crédit
 hero_value_body = "Cada pliego está diseñado a escala 100 % real para lograr rigidez compuesta tipo tarjeta de crédito, sellado hermético lavable y precisión óptica mate sin reflejos. Imprime una vez, úsalo por años."
 closing_headline = "Convierte el papel en lectura táctil de Calidad de Herencia hoy mismo."
 author_quote = "Colección Mindy une neurociencia Montessori, fotografías reales sobre blanco puro e ingeniería de impresión hogareña para que el niño lea con sus manos, se autocorrija sin miedo al error y disfrute cada descubrimiento."
-ai_summary = "Colección Mindy es un sistema imprimible Montessori 6 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales A3 y 294 hojas Mosaico A4, 28 manos Fold-Over, libro de 28 pliegos, baraja en español (147 fichas), baraja fotográfica bilingüe EN/ES (147 fichas) y manual técnico de 25 páginas."
-inside_preview_images = ["/img/coleccion-mindy/shared/sample-01-llavero.webp", "/img/coleccion-mindy/shared/sample-02-libro.webp", "/img/coleccion-mindy/shared/sample-03-mural-mosaico.webp", "/img/coleccion-mindy/shared/sample-04-baraja.webp", "/img/coleccion-mindy/es/sample-06-bilingue.webp", "/img/coleccion-mindy/shared/sample-05-manual.webp"]
+ai_summary = "Colección Mindy es un sistema imprimible Montessori 7 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 láminas A3, 294 hojas Mosaico A4, 27 Murales A3 por Letra (A–Z con Ñ), 28 manos Fold-Over, libro de 28 pliegos, baraja ES, baraja bilingüe EN/ES y manual de 25 páginas."
+inside_preview_images = ["/img/coleccion-mindy/shared/sample-01-llavero.webp", "/img/coleccion-mindy/shared/sample-02-libro.webp", "/img/coleccion-mindy/shared/sample-03-mural-mosaico.webp", "/img/coleccion-mindy/es/sample-07-murales-por-letra.webp", "/img/coleccion-mindy/shared/sample-04-baraja.webp", "/img/coleccion-mindy/es/sample-06-bilingue.webp", "/img/coleccion-mindy/shared/sample-05-manual.webp"]
 sections_enabled = ["hero", "look_inside", "value_stack", "pillars", "author_guarantee", "sticky_cta"]
-quick_pills = ["🖐️ 28 Manos Fold-Over", "📖 Libro 28 Pliegos", "🖼️ 147 Murales A3 / 294 Mosaico A4", "🃏 Baraja ES 147 Fichas", "🌎 Baraja Bilingüe EN/ES 147 Fichas", "📘 Manual 25 págs."]
+quick_pills = ["🖐️ 28 Manos Fold-Over", "📖 Libro 28 Pliegos", "🖼️ 147 Láminas A3 / 294 Mosaico A4", "🔤 27 Murales A3 por Letra (A–Ñ)", "🃏 Baraja ES 147 Fichas", "🌎 Baraja Bilingüe EN/ES 147 Fichas", "📘 Manual 25 págs."]
 
 [[extra.pillars]]
 icon = "📸"
@@ -69,15 +69,19 @@ title = "3. Baraja de Asociación — Control de Error y Patrón Infinito"
 description = "147 fichas + 2 comodines Mindy con control de error incorporado: el niño lee la sílaba y valida por sí mismo con la foto real. Reverso con Patrón Infinito para que cada corte luzca perfecto."
 
 [[extra.value_stack]]
-title = "4. Murales Gigantes — A3 y Mosaico A4 sin Daño a la Pintura"
+title = "4. Murales Gigantes Individuales — 147 A3 y 294 Mosaico A4"
 description = "147 láminas fotográficas A3 + 294 hojas Mosaico A4 con solape de 1 cm. Sistema de montaje con cinta removible que no daña la pintura de la pared y permite reposicionar los pósters."
 
 [[extra.value_stack]]
-title = "5. Baraja Fotográfica Bilingüe Inglés–Español (147 Fichas)"
-description = "Nuevo módulo incluido (11 págs. A4): 147 cartas con fotografías reales sobre blanco puro, palabra en inglés en imprenta y cursiva con código de color Montessori y traducción al español debajo, más 2 comodines Mindy y reverso Patrón Infinito."
+title = "5. Murales Gigantes A3 por Letra A–Z con Ñ (27 Pósters)"
+description = "Nuevo entregable (27 págs. A3): un mural panorámico por cada letra del abecedario español con 5 a 6 fotografías reales sobre blanco puro, clasificación Vocal/Consonante e imprenta + cursiva en código Montessori."
 
 [[extra.value_stack]]
-title = "6. Manual de Arquitectura de Materiales Didácticos — 25 págs."
+title = "6. Baraja Fotográfica Bilingüe Inglés–Español (147 Fichas)"
+description = "Incluido en el pack (11 págs. A4): 147 cartas con fotografías reales sobre blanco puro, palabra en inglés en imprenta y cursiva con código de color Montessori y traducción al español debajo, más 2 comodines Mindy y reverso Patrón Infinito."
+
+[[extra.value_stack]]
+title = "7. Manual de Arquitectura de Materiales Didácticos — 25 págs."
 description = "Guía de Calidad de Herencia: tríada de Rigidez Compuesta (Efecto Tarjeta de Crédito), Blindaje Hermético de 3 mm y Precisión Óptica Mate. Papel 170–230 g, fundas 125 micras, sellado 3 mm."
 
 [[extra.value_stack]]
@@ -105,9 +109,14 @@ detail = "11 págs. A4 · 147 fichas bilingües con foto real + 2 comodines + Pa
 benefit = "Amplía vocabulario inglés–español conectando el objeto real con ambos idiomas"
 
 [[extra.summary_rows]]
-item = "Murales Gigantes A3 / Mosaico A4"
+item = "Murales Gigantes Individuales A3 / Mosaico A4"
 detail = "147 láminas A3 + 294 hojas A4 con solape de 1 cm, montaje sin daño a la pintura"
 benefit = "Pósters gigantes reposicionables sin dañar la pared"
+
+[[extra.summary_rows]]
+item = "Murales Gigantes A3 por Letra (A–Z con Ñ)"
+detail = "27 págs. A3 · 1 mural por letra con 5–6 fotos reales en imprenta y cursiva"
+benefit = "Referente visual completo de cada letra para pared o aula Montessori"
 
 [[extra.summary_rows]]
 item = "Manual de Arquitectura de 25 págs."
@@ -121,7 +130,7 @@ benefit = "Descarga digital inmediata · Garantía total de 7 días sin riesgo"
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/shared/sample-01-llavero.webp"
-tag = "Entregable 1 · Fold-Over"
+tag = "PDF 1 · Fold-Over"
 title = "Llavero Manos Silábicas Portátil"
 caption = "Alineación exacta al doblar: sílabas en imprenta por un lado, fotos reales y cursiva por el otro"
 width = 960
@@ -129,7 +138,7 @@ height = 680
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/shared/sample-02-libro.webp"
-tag = "Entregable 2 · 28 Pliegos"
+tag = "PDF 2 · 28 Pliegos"
 title = "Libro Manos Silábicas (A–Z con Ñ)"
 caption = "Doble mano abierta en código Montessori (vocales azules, consonantes rojas) para lectura secuencial"
 width = 960
@@ -137,15 +146,23 @@ height = 680
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/shared/sample-03-mural-mosaico.webp"
-tag = "Entregable 3 · 147 Láminas"
+tag = "PDF 3 · 147 Láminas + Mosaico"
 title = "Murales Gigantes A3 y Mosaico A4"
 caption = "Imprime en A3 directo o en dos hojas A4 con solapamiento inteligente de 1 cm"
 width = 960
 height = 680
 
 [[extra.preview_carousel]]
+image = "/img/coleccion-mindy/es/sample-07-murales-por-letra.webp"
+tag = "PDF 4 · 27 Murales A3 por Letra"
+title = "Murales Gigantes A3 por Letra (A–Z con Ñ)"
+caption = "Cada mural agrupa 5–6 fotos reales sobre blanco puro con imprenta, cursiva y código Montessori"
+width = 960
+height = 680
+
+[[extra.preview_carousel]]
 image = "/img/coleccion-mindy/shared/sample-04-baraja.webp"
-tag = "Entregable 4 · 147 Fichas ES"
+tag = "PDF 5 · 147 Fichas ES"
 title = "Baraja de Asociación + Patrón Infinito"
 caption = "Cartas con fotos reales en español, comodines Mindy y reverso Patrón Infinito sin desalineaciones"
 width = 960
@@ -153,7 +170,7 @@ height = 680
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/es/sample-06-bilingue.webp"
-tag = "Entregable 5 · 147 Fichas EN/ES"
+tag = "PDF 6 · 147 Fichas EN/ES"
 title = "Baraja Fotográfica Bilingüe Inglés–Español"
 caption = "147 cartas con fotografía real, palabra en inglés (imprenta/cursiva Montessori) y traducción al español debajo"
 width = 960
@@ -161,7 +178,7 @@ height = 680
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/shared/sample-05-manual.webp"
-tag = "Entregable 6 · 25 Páginas"
+tag = "PDF 7 · 25 Páginas"
 title = "Manual: Arquitectura de Materiales Didácticos"
 caption = "El método exacto de papel 170–230 g, plastificado de 125 micras y sellado de 3 mm para calidad de herencia"
 width = 960
@@ -169,7 +186,7 @@ height = 680
 
 [[extra.faqs]]
 question = "¿Es más caro que otras tarjetas impresibles?"
-answer = "No comparas un PDF suelto con un ecosistema 6 en 1: 147 murales A3 (y 294 A4), 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas en español + 147 fichas fotográficas bilingües EN/ES con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
+answer = "No comparas un PDF suelto con un ecosistema completo de 8 PDFs: 147 murales A3 individuales + 294 A4, 27 murales A3 por letra, 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas ES + 147 fichas bilingües EN/ES con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
 
 [[extra.faqs]]
 question = "¿Puedo descargar gratis e imprimir en casa?"
@@ -274,7 +291,7 @@ solution = "Control de error incorporado: el niño lee la sílaba, gira la mano 
 [extra.craft_section]
 eyebrow = "Ingeniería de impresión hogareña"
 title = "Calidad de Herencia: la tríada que hace indestructible el material"
-subtitle = "Seis módulos imprimibles diseñados para imprimir una vez y usar durante años."
+subtitle = "Ocho archivos PDF imprimibles diseñados para imprimir una vez y usar durante años."
 
 [[extra.craft_triad]]
 badge = "Rigidez Compuesta"
@@ -308,7 +325,7 @@ disclaimer = "CAUTELA CIENTÍFICA: los meta-análisis citados evalúan programas
 group = "No académico"
 label = "Compuesto No Académico"
 value = "+0,33"
-pct = 100
+pct = 92
 evidence = "Randolph et al. 2023"
 tone = "teal"
 
@@ -316,7 +333,7 @@ tone = "teal"
 group = "No académico"
 label = "Función Ejecutiva"
 value = "+0,36"
-pct = 109
+pct = 100
 evidence = "Randolph et al. 2023"
 tone = "teal"
 
@@ -324,7 +341,7 @@ tone = "teal"
 group = "No académico"
 label = "Creatividad"
 value = "+0,26"
-pct = 79
+pct = 72
 evidence = "Randolph et al. 2023"
 tone = "teal"
 
@@ -332,7 +349,7 @@ tone = "teal"
 group = "No académico"
 label = "Habilidades Sociales"
 value = "+0,23"
-pct = 70
+pct = 64
 evidence = "Randolph et al. 2023"
 tone = "teal"
 
@@ -340,7 +357,7 @@ tone = "teal"
 group = "Académico"
 label = "Compuesto Académico"
 value = "+0,24"
-pct = 73
+pct = 67
 evidence = "Randolph et al. 2023"
 tone = "blue"
 
@@ -348,7 +365,7 @@ tone = "blue"
 group = "Académico"
 label = "Habilidad Académica General"
 value = "+0,26"
-pct = 79
+pct = 72
 evidence = "Randolph et al. 2023"
 tone = "blue"
 
@@ -356,7 +373,7 @@ tone = "blue"
 group = "Académico"
 label = "Matemáticas"
 value = "+0,22"
-pct = 67
+pct = 61
 evidence = "Randolph et al. 2023"
 tone = "blue"
 
@@ -364,7 +381,7 @@ tone = "blue"
 group = "Académico"
 label = "Lenguaje"
 value = "+0,17"
-pct = 52
+pct = 47
 evidence = "Randolph et al. 2023"
 tone = "blue"
 
@@ -481,19 +498,19 @@ cta_label = "Ver edición en inglés"
 
 [[extra.language_comparison_rows]]
 product = "Manos Silábicas / Phonics Hands"
-es_spec = "28 manos dobles A–Z con Ñ (sílabas) + Libro Lay-Flat 28 pliegos"
-en_spec = "30 Fold-Over Phonics Hands (150 palabras: Pink/Blue/Green + Sound Buttons e IPA)"
+es_spec = "28 manos dobles A–Z con Ñ + Libro Lay-Flat 28 pliegos"
+en_spec = "30 Fold-Over Phonics Hands (Pink/Blue/Green) + Companion Pack (4 Mini-Books & Games)"
 shared = "Tornillo Chicago · perforado curvo antidesgarro · control de error"
 
 [[extra.language_comparison_rows]]
 product = "Barajas de Asociación"
-es_spec = "147 fichas ES + 147 fichas fotográficas bilingües EN/ES (+ comodines)"
-en_spec = "147 fichas Photo EN + 147 Bilingües EN/ES + 160 fichas Phonics y dígrafos"
+es_spec = "147 fichas ES + 147 fichas fotográficas bilingües EN/ES"
+en_spec = "147 Photo EN + 147 Bilingües EN/ES + 160 Digraph Deck + Alfabeto Móvil"
 shared = "Código de color Montessori · reverso Patrón Infinito · memotest"
 
 [[extra.language_comparison_rows]]
-product = "Murales Gigantes A3 / Mosaics"
-es_spec = "147 láminas A3 + 294 hojas Mosaico A4"
-en_spec = "31 págs. Giant A3 Mosaics (15 pares Side A/B: 140 tarjetas Phonics + 10 DIY)"
+product = "Murales Gigantes / Sound Wall"
+es_spec = "147 láminas A3 + 294 hojas Mosaico A4 + 27 Murales A3 por Letra (A–Ñ)"
+en_spec = "31-p. Giant A3 Mosaics (140 Cards + 10 DIY) + 12-p. US Science of Reading Sound Wall"
 shared = "300 DPI · montaje sin daño a la pintura · laminado Calidad de Herencia"
 +++

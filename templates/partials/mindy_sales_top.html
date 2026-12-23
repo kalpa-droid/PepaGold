@@ -15,9 +15,14 @@
         <h3 class="ms-jama-title">{{ section.extra.pain_section.words_panel_title }}</h3>
         <div class="ms-jama-chart ms-jama-chart--horizontal">
           {% for bar in section.extra.jama_words_bars %}
-            <div class="ms-jama-bar ms-jama-bar--{{ bar.tone }}" style="width: {{ bar.pct }}%">
-              <span class="ms-jama-label">{{ bar.label }}</span>
-              <span class="ms-jama-value">{{ bar.display }}</span>
+            <div class="ms-bar-row">
+              <div class="ms-bar-row-head">
+                <span class="ms-jama-label">{{ bar.label }}</span>
+                <span class="ms-jama-value">{{ bar.display }}</span>
+              </div>
+              <div class="ms-bar-track">
+                <div class="ms-jama-bar ms-jama-bar--{{ bar.tone }}" style="width: {{ bar.pct }}%"></div>
+              </div>
             </div>
           {% endfor %}
         </div>
@@ -30,9 +35,12 @@
         <h3 class="ms-jama-title">{{ section.extra.pain_section.screen_panel_title }}</h3>
         <div class="ms-jama-chart ms-jama-chart--vertical">
           {% for bar in section.extra.jama_screen_bars %}
-            <div class="ms-jama-bar ms-jama-bar--{{ bar.tone }}" style="height: {{ bar.pct }}%">
-              <span class="ms-jama-label">{{ bar.label }}</span>
+            <div class="ms-jama-col">
               <span class="ms-jama-value">{{ bar.value }}</span>
+              <div class="ms-jama-col-stage">
+                <div class="ms-jama-bar ms-jama-bar--{{ bar.tone }}" style="height: {{ bar.pct }}%"></div>
+              </div>
+              <span class="ms-jama-label">{{ bar.label }}</span>
             </div>
           {% endfor %}
         </div>

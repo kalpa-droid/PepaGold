@@ -7,7 +7,7 @@
       "audio_tracks_count": 0,
       "author": "José Ramiro Burgos",
       "book_id": "coleccion-mindy",
-      "collection_tag": "Ecosistema 6 en 1 · Montessori",
+      "collection_tag": "Ecosistema 7 en 1 · Montessori",
       "cover_image": "/img/coleccion-mindy/shared/cover.webp",
       "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
       "cta_mp_ars_url": "",
@@ -27,11 +27,11 @@
             "name": "José Ramiro Burgos"
           },
           "bookFormat": "https://schema.org/EBook",
-          "description": "Colección Mindy es un sistema imprimible Montessori 6 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales A3 y 294 hojas Mosaico A4, 28 manos Fold-Over, libro de 28 pliegos, baraja en español (147 fichas), baraja fotográfica bilingüe EN/ES (147 fichas) y manual técnico de 25 páginas.",
+          "description": "Colección Mindy es un sistema imprimible Montessori 7 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 láminas A3, 294 hojas Mosaico A4, 27 Murales A3 por Letra (A–Z con Ñ), 28 manos Fold-Over, libro de 28 pliegos, baraja ES, baraja bilingüe EN/ES y manual de 25 páginas.",
           "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
           "inLanguage": "es-AR",
           "name": "Colección Mindy — Método de Lectura Táctil Montessori",
-          "numberOfPages": 510,
+          "numberOfPages": 537,
           "publisher": {
             "@type": "Organization",
             "name": "Editorial Kalpagráfica"
@@ -45,7 +45,7 @@
             "@type": "Brand",
             "name": "Editorial Kalpagráfica"
           },
-          "description": "Colección Mindy es un sistema imprimible Montessori 6 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales A3 y 294 hojas Mosaico A4, 28 manos Fold-Over, libro de 28 pliegos, baraja en español (147 fichas), baraja fotográfica bilingüe EN/ES (147 fichas) y manual técnico de 25 páginas.",
+          "description": "Colección Mindy es un sistema imprimible Montessori 7 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 láminas A3, 294 hojas Mosaico A4, 27 Murales A3 por Letra (A–Z con Ñ), 28 manos Fold-Over, libro de 28 pliegos, baraja ES, baraja bilingüe EN/ES y manual de 25 páginas.",
           "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
           "name": "Colección Mindy — Método de Lectura Táctil Montessori",
           "offers": [
@@ -95,7 +95,7 @@
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No comparas un PDF suelto con un ecosistema 6 en 1: 147 murales A3 (y 294 A4), 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas en español + 147 fichas fotográficas bilingües EN/ES con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
+                "text": "No comparas un PDF suelto con un ecosistema completo de 8 PDFs: 147 murales A3 individuales + 294 A4, 27 murales A3 por letra, 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas ES + 147 fichas bilingües EN/ES con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
               },
               "name": "¿Es más caro que otras tarjetas impresibles?"
             },
@@ -144,14 +144,14 @@
       ],
       "lang": "es",
       "locale": "es-AR",
-      "pages_count": 510,
+      "pages_count": 537,
       "price_ars": "0",
       "price_ars_formatted": "0",
       "price_usd": "21.00",
       "price_usd_formatted": "21.00",
       "publisher": "Editorial Kalpagráfica",
       "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
-      "reading_format": "Sistema PDF Imprimible «Cero Errores» (6 módulos imprimibles + Manual de 25 págs.)",
+      "reading_format": "Sistema PDF Imprimible «Cero Errores» (7 entregables + Manual de 25 págs.)",
       "sample_download_url": "/samples/muestra-coleccion-mindy-es.pdf",
       "slug": "coleccion-mindy",
       "stories": [],
@@ -680,7 +680,7 @@
         "audio_tracks_count": 0,
         "author": "José Ramiro Burgos",
         "book_id": "coleccion-mindy",
-        "collection_tag": "Complete 6-in-1 System · English Montessori Phonics",
+        "collection_tag": "Complete 8-PDF System · English Montessori Phonics",
         "cover_image": "/img/coleccion-mindy/shared/cover.webp",
         "cta_hotmart_url": "https://pay.hotmart.com/H109155946I",
         "cta_mp_ars_url": "",
@@ -700,11 +700,11 @@
               "name": "José Ramiro Burgos"
             },
             "bookFormat": "https://schema.org/EBook",
-            "description": "Mindy Collection (English Phonics Edition) is a 6-PDF printable Montessori system (ages 3–7) by Editorial Kalpagráfica on PepaGold Ebooks. Includes 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), a 147-Card Real-Photo Deck, a 147-Card Bilingual EN/ES Deck, a 160-Word Digraphs Deck + 3 Wildcards, and 25-p. English Manual.",
+            "description": "Mindy Collection (English Phonics Edition) is an 8-PDF printable Montessori kit (ages 3–7) by Editorial Kalpagráfica on PepaGold Ebooks: 30 Phonics Hands, 31-page A3 Mosaics, US Science of Reading Sound Wall, Companion Games & 4 Mini-Books Pack, 147 Real-Photo Cards, 147 Bilingual EN/ES Cards, 160 Digraph Cards, and 25-p. English Manual.",
             "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
             "inLanguage": "en-US",
             "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
-            "numberOfPages": 120,
+            "numberOfPages": 144,
             "publisher": {
               "@type": "Organization",
               "name": "Editorial Kalpagráfica"
@@ -718,7 +718,7 @@
               "@type": "Brand",
               "name": "Editorial Kalpagráfica"
             },
-            "description": "Mindy Collection (English Phonics Edition) is a 6-PDF printable Montessori system (ages 3–7) by Editorial Kalpagráfica on PepaGold Ebooks. Includes 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), a 147-Card Real-Photo Deck, a 147-Card Bilingual EN/ES Deck, a 160-Word Digraphs Deck + 3 Wildcards, and 25-p. English Manual.",
+            "description": "Mindy Collection (English Phonics Edition) is an 8-PDF printable Montessori kit (ages 3–7) by Editorial Kalpagráfica on PepaGold Ebooks: 30 Phonics Hands, 31-page A3 Mosaics, US Science of Reading Sound Wall, Companion Games & 4 Mini-Books Pack, 147 Real-Photo Cards, 147 Bilingual EN/ES Cards, 160 Digraph Cards, and 25-p. English Manual.",
             "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
             "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
             "offers": [
@@ -768,7 +768,7 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "You are not comparing a loose PDF with a complete 6-PDF Montessori Phonics ecosystem: 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), 147-Card Real-Photo Deck, 147-Card Bilingual EN/ES Photo Deck, 160-Word Digraphs Deck + 3 Wildcards, and the 25-page English Craft Manual, all in Heirloom Quality, for $21 USD."
+                  "text": "You are not comparing a loose PDF with an 8-PDF Montessori Phonics & Science of Reading ecosystem: 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), 12-page US Sound Wall & Elkonin Kit (32 Heart Words), 12-page Decodable Mini-Books, Games & Movable Alphabet Pack, 147-Card Real-Photo Deck, 147-Card Bilingual EN/ES Deck, 160-Word Digraphs Deck + 3 Wildcards, and the 25-page English Manual—all for $21 USD."
                 },
                 "name": "Is it more expensive than other printable cards?"
               },
@@ -817,14 +817,14 @@
         ],
         "lang": "en",
         "locale": "en-US",
-        "pages_count": 120,
+        "pages_count": 144,
         "price_ars": "0",
         "price_ars_formatted": "0",
         "price_usd": "21.00",
         "price_usd_formatted": "21.00",
         "publisher": "Editorial Kalpagráfica",
         "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
-        "reading_format": "Zero-Error Home-Printable PDF Ecosystem (5 Phonics Kits + 25-p. English Manual)",
+        "reading_format": "Zero-Error Home-Printable PDF Ecosystem (7 Phonics & Bilingual Kits + 25-p. English Manual)",
         "sample_download_url": "/samples/muestra-coleccion-mindy-en.pdf",
         "slug": "coleccion-mindy",
         "stories": [],
@@ -1352,7 +1352,7 @@
         "audio_tracks_count": 0,
         "author": "José Ramiro Burgos",
         "book_id": "coleccion-mindy",
-        "collection_tag": "Ecosistema 6 en 1 · Montessori",
+        "collection_tag": "Ecosistema 7 en 1 · Montessori",
         "cover_image": "/img/coleccion-mindy/shared/cover.webp",
         "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
         "cta_mp_ars_url": "",
@@ -1372,11 +1372,11 @@
               "name": "José Ramiro Burgos"
             },
             "bookFormat": "https://schema.org/EBook",
-            "description": "Colección Mindy es un sistema imprimible Montessori 6 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales A3 y 294 hojas Mosaico A4, 28 manos Fold-Over, libro de 28 pliegos, baraja en español (147 fichas), baraja fotográfica bilingüe EN/ES (147 fichas) y manual técnico de 25 páginas.",
+            "description": "Colección Mindy es un sistema imprimible Montessori 7 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 láminas A3, 294 hojas Mosaico A4, 27 Murales A3 por Letra (A–Z con Ñ), 28 manos Fold-Over, libro de 28 pliegos, baraja ES, baraja bilingüe EN/ES y manual de 25 páginas.",
             "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
             "inLanguage": "es-AR",
             "name": "Colección Mindy — Método de Lectura Táctil Montessori",
-            "numberOfPages": 510,
+            "numberOfPages": 537,
             "publisher": {
               "@type": "Organization",
               "name": "Editorial Kalpagráfica"
@@ -1390,7 +1390,7 @@
               "@type": "Brand",
               "name": "Editorial Kalpagráfica"
             },
-            "description": "Colección Mindy es un sistema imprimible Montessori 6 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales A3 y 294 hojas Mosaico A4, 28 manos Fold-Over, libro de 28 pliegos, baraja en español (147 fichas), baraja fotográfica bilingüe EN/ES (147 fichas) y manual técnico de 25 páginas.",
+            "description": "Colección Mindy es un sistema imprimible Montessori 7 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 láminas A3, 294 hojas Mosaico A4, 27 Murales A3 por Letra (A–Z con Ñ), 28 manos Fold-Over, libro de 28 pliegos, baraja ES, baraja bilingüe EN/ES y manual de 25 páginas.",
             "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
             "name": "Colección Mindy — Método de Lectura Táctil Montessori",
             "offers": [
@@ -1440,7 +1440,7 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No comparas un PDF suelto con un ecosistema 6 en 1: 147 murales A3 (y 294 A4), 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas en español + 147 fichas fotográficas bilingües EN/ES con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
+                  "text": "No comparas un PDF suelto con un ecosistema completo de 8 PDFs: 147 murales A3 individuales + 294 A4, 27 murales A3 por letra, 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas ES + 147 fichas bilingües EN/ES con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
                 },
                 "name": "¿Es más caro que otras tarjetas impresibles?"
               },
@@ -1489,14 +1489,14 @@
         ],
         "lang": "es",
         "locale": "es-AR",
-        "pages_count": 510,
+        "pages_count": 537,
         "price_ars": "0",
         "price_ars_formatted": "0",
         "price_usd": "21.00",
         "price_usd_formatted": "21.00",
         "publisher": "Editorial Kalpagráfica",
         "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
-        "reading_format": "Sistema PDF Imprimible «Cero Errores» (6 módulos imprimibles + Manual de 25 págs.)",
+        "reading_format": "Sistema PDF Imprimible «Cero Errores» (7 entregables + Manual de 25 págs.)",
         "sample_download_url": "/samples/muestra-coleccion-mindy-es.pdf",
         "slug": "coleccion-mindy",
         "stories": [],
@@ -2545,7 +2545,7 @@
             "audio_tracks_count": 0,
             "author": "José Ramiro Burgos",
             "book_id": "coleccion-mindy",
-            "collection_tag": "Complete 6-in-1 System · English Montessori Phonics",
+            "collection_tag": "Complete 8-PDF System · English Montessori Phonics",
             "cover_image": "/img/coleccion-mindy/shared/cover.webp",
             "cta_hotmart_url": "https://pay.hotmart.com/H109155946I",
             "cta_mp_ars_url": "",
@@ -2565,11 +2565,11 @@
                   "name": "José Ramiro Burgos"
                 },
                 "bookFormat": "https://schema.org/EBook",
-                "description": "Mindy Collection (English Phonics Edition) is a 6-PDF printable Montessori system (ages 3–7) by Editorial Kalpagráfica on PepaGold Ebooks. Includes 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), a 147-Card Real-Photo Deck, a 147-Card Bilingual EN/ES Deck, a 160-Word Digraphs Deck + 3 Wildcards, and 25-p. English Manual.",
+                "description": "Mindy Collection (English Phonics Edition) is an 8-PDF printable Montessori kit (ages 3–7) by Editorial Kalpagráfica on PepaGold Ebooks: 30 Phonics Hands, 31-page A3 Mosaics, US Science of Reading Sound Wall, Companion Games & 4 Mini-Books Pack, 147 Real-Photo Cards, 147 Bilingual EN/ES Cards, 160 Digraph Cards, and 25-p. English Manual.",
                 "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
                 "inLanguage": "en-US",
                 "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
-                "numberOfPages": 120,
+                "numberOfPages": 144,
                 "publisher": {
                   "@type": "Organization",
                   "name": "Editorial Kalpagráfica"
@@ -2583,7 +2583,7 @@
                   "@type": "Brand",
                   "name": "Editorial Kalpagráfica"
                 },
-                "description": "Mindy Collection (English Phonics Edition) is a 6-PDF printable Montessori system (ages 3–7) by Editorial Kalpagráfica on PepaGold Ebooks. Includes 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), a 147-Card Real-Photo Deck, a 147-Card Bilingual EN/ES Deck, a 160-Word Digraphs Deck + 3 Wildcards, and 25-p. English Manual.",
+                "description": "Mindy Collection (English Phonics Edition) is an 8-PDF printable Montessori kit (ages 3–7) by Editorial Kalpagráfica on PepaGold Ebooks: 30 Phonics Hands, 31-page A3 Mosaics, US Science of Reading Sound Wall, Companion Games & 4 Mini-Books Pack, 147 Real-Photo Cards, 147 Bilingual EN/ES Cards, 160 Digraph Cards, and 25-p. English Manual.",
                 "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
                 "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
                 "offers": [
@@ -2633,7 +2633,7 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "You are not comparing a loose PDF with a complete 6-PDF Montessori Phonics ecosystem: 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), 147-Card Real-Photo Deck, 147-Card Bilingual EN/ES Photo Deck, 160-Word Digraphs Deck + 3 Wildcards, and the 25-page English Craft Manual, all in Heirloom Quality, for $21 USD."
+                      "text": "You are not comparing a loose PDF with an 8-PDF Montessori Phonics & Science of Reading ecosystem: 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), 12-page US Sound Wall & Elkonin Kit (32 Heart Words), 12-page Decodable Mini-Books, Games & Movable Alphabet Pack, 147-Card Real-Photo Deck, 147-Card Bilingual EN/ES Deck, 160-Word Digraphs Deck + 3 Wildcards, and the 25-page English Manual—all for $21 USD."
                     },
                     "name": "Is it more expensive than other printable cards?"
                   },
@@ -2682,14 +2682,14 @@
             ],
             "lang": "en",
             "locale": "en-US",
-            "pages_count": 120,
+            "pages_count": 144,
             "price_ars": "0",
             "price_ars_formatted": "0",
             "price_usd": "21.00",
             "price_usd_formatted": "21.00",
             "publisher": "Editorial Kalpagráfica",
             "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
-            "reading_format": "Zero-Error Home-Printable PDF Ecosystem (5 Phonics Kits + 25-p. English Manual)",
+            "reading_format": "Zero-Error Home-Printable PDF Ecosystem (7 Phonics & Bilingual Kits + 25-p. English Manual)",
             "sample_download_url": "/samples/muestra-coleccion-mindy-en.pdf",
             "slug": "coleccion-mindy",
             "stories": [],
@@ -3229,7 +3229,7 @@
             "audio_tracks_count": 0,
             "author": "José Ramiro Burgos",
             "book_id": "coleccion-mindy",
-            "collection_tag": "Ecosistema 6 en 1 · Montessori",
+            "collection_tag": "Ecosistema 7 en 1 · Montessori",
             "cover_image": "/img/coleccion-mindy/shared/cover.webp",
             "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
             "cta_mp_ars_url": "",
@@ -3249,11 +3249,11 @@
                   "name": "José Ramiro Burgos"
                 },
                 "bookFormat": "https://schema.org/EBook",
-                "description": "Colección Mindy es un sistema imprimible Montessori 6 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales A3 y 294 hojas Mosaico A4, 28 manos Fold-Over, libro de 28 pliegos, baraja en español (147 fichas), baraja fotográfica bilingüe EN/ES (147 fichas) y manual técnico de 25 páginas.",
+                "description": "Colección Mindy es un sistema imprimible Montessori 7 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 láminas A3, 294 hojas Mosaico A4, 27 Murales A3 por Letra (A–Z con Ñ), 28 manos Fold-Over, libro de 28 pliegos, baraja ES, baraja bilingüe EN/ES y manual de 25 páginas.",
                 "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
                 "inLanguage": "es-AR",
                 "name": "Colección Mindy — Método de Lectura Táctil Montessori",
-                "numberOfPages": 510,
+                "numberOfPages": 537,
                 "publisher": {
                   "@type": "Organization",
                   "name": "Editorial Kalpagráfica"
@@ -3267,7 +3267,7 @@
                   "@type": "Brand",
                   "name": "Editorial Kalpagráfica"
                 },
-                "description": "Colección Mindy es un sistema imprimible Montessori 6 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales A3 y 294 hojas Mosaico A4, 28 manos Fold-Over, libro de 28 pliegos, baraja en español (147 fichas), baraja fotográfica bilingüe EN/ES (147 fichas) y manual técnico de 25 páginas.",
+                "description": "Colección Mindy es un sistema imprimible Montessori 7 en 1 (3 a 7 años) de Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 láminas A3, 294 hojas Mosaico A4, 27 Murales A3 por Letra (A–Z con Ñ), 28 manos Fold-Over, libro de 28 pliegos, baraja ES, baraja bilingüe EN/ES y manual de 25 páginas.",
                 "image": "https://pepagold.blog/img/coleccion-mindy/es/pack-mockup.webp",
                 "name": "Colección Mindy — Método de Lectura Táctil Montessori",
                 "offers": [
@@ -3317,7 +3317,7 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "No comparas un PDF suelto con un ecosistema 6 en 1: 147 murales A3 (y 294 A4), 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas en español + 147 fichas fotográficas bilingües EN/ES con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
+                      "text": "No comparas un PDF suelto con un ecosistema completo de 8 PDFs: 147 murales A3 individuales + 294 A4, 27 murales A3 por letra, 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas ES + 147 fichas bilingües EN/ES con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
                     },
                     "name": "¿Es más caro que otras tarjetas impresibles?"
                   },
@@ -3366,14 +3366,14 @@
             ],
             "lang": "es",
             "locale": "es-AR",
-            "pages_count": 510,
+            "pages_count": 537,
             "price_ars": "0",
             "price_ars_formatted": "0",
             "price_usd": "21.00",
             "price_usd_formatted": "21.00",
             "publisher": "Editorial Kalpagráfica",
             "publisher_logo": "/img/brand/kalpagrafica-logo.svg",
-            "reading_format": "Sistema PDF Imprimible «Cero Errores» (6 módulos imprimibles + Manual de 25 págs.)",
+            "reading_format": "Sistema PDF Imprimible «Cero Errores» (7 entregables + Manual de 25 págs.)",
             "sample_download_url": "/samples/muestra-coleccion-mindy-es.pdf",
             "slug": "coleccion-mindy",
             "stories": [],
