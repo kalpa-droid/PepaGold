@@ -1,6 +1,6 @@
 +++
-title = "Laboratorio Interactivo Mindy — Abecedario y Juegos Montessori"
-description = "Practica gratis las 27 Manos Silábicas A–Z, juega al Memotest con la Baraja Real (Patrón Infinito), completa los 5 dedos y explora los 147 murales Montessori con voz natural en español e inglés."
+title = "Aprende Jugando — Abecedario Montessori, Sílabas y Juegos Gratis para Aprender a Leer"
+description = "Juegos gratis para niños de 3 a 7 años para aprender a leer: 27 Manos Silábicas 3D con fonemas y sílabas puras, Memotest con Baraja Real, Arma la Fila y 147 tarjetas para aprender inglés con voz natural."
 template = "mindy_lab.html"
 weight = 1
 [extra]

@@ -148,6 +148,14 @@ fn manifest_total_placeholder() -> usize {
 // Enriquecimiento de public/sitemap.xml con xhtml:link hreflang (Search Console)
 // ---------------------------------------------------------------------------
 
+fn xml_escape(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&apos;")
+}
+
 fn enrich_multilingual_sitemap(project_root: &Path, public_dir: &Path) -> Result<(), String> {
     let sitemap_path = public_dir.join("sitemap.xml");
     let catalog_path = project_root.join("data/_generated_catalog.json");
@@ -172,8 +180,13 @@ fn enrich_multilingual_sitemap(project_root: &Path, public_dir: &Path) -> Result
         .unwrap_or("https://pepagold.blog")
         .trim_end_matches('/');
 
+    let lastmod = "2026-12-22";
+
     // Mapa determinista: full_url -> (es_full_url, en_full_url)
     let mut pairs: std::collections::BTreeMap<String, (String, String)> =
+        std::collections::BTreeMap::new();
+    // Mapa de imágenes SEO para Google Images: full_url -> (image_full_url, image_title)
+    let mut images: std::collections::BTreeMap<String, (String, String)> =
         std::collections::BTreeMap::new();
 
     let mut register_pair = |es_rel: &str, en_rel: &str| {
@@ -188,6 +201,36 @@ fn enrich_multilingual_sitemap(project_root: &Path, public_dir: &Path) -> Result
     register_pair("/montessori/", "/en/montessori/");
     register_pair("/montessori/coleccion-mindy/practicar/", "/en/montessori/coleccion-mindy/practicar/");
     register_pair("/sobre-el-autor/", "/en/sobre-el-autor/");
+
+    // Imágenes principales para portada y laboratorio Montessori
+    images.insert(
+        format!("{base_url}/"),
+        (
+            format!("{base_url}/img/el-regalo-de-la-vida/es/pack-mockup.webp"),
+            "PepaGold Ebooks — Cuentos con valores, libros imprimibles para colorear y audiolibros".to_string(),
+        ),
+    );
+    images.insert(
+        format!("{base_url}/en/"),
+        (
+            format!("{base_url}/img/el-regalo-de-la-vida/en/pack-mockup.webp"),
+            "PepaGold Ebooks — Printable Children's Storybooks, Coloring Pages & Audiobooks".to_string(),
+        ),
+    );
+    images.insert(
+        format!("{base_url}/montessori/coleccion-mindy/practicar/"),
+        (
+            format!("{base_url}/img/coleccion-mindy/es/pack-mockup.webp"),
+            "Aprende Jugando — Abecedario Montessori, Manos Silábicas 3D y Juegos para Aprender a Leer".to_string(),
+        ),
+    );
+    images.insert(
+        format!("{base_url}/en/montessori/coleccion-mindy/practicar/"),
+        (
+            format!("{base_url}/img/coleccion-mindy/en/pack-mockup.webp"),
+            "Mindy Montessori Phonics Lab — 30 Foldable Phonics Hands & 140 Reading Flashcards".to_string(),
+        ),
+    );
 
     if let Some(tmap) = catalog.get("translation_map") {
         for group_key in ["books", "stories"] {
@@ -204,22 +247,82 @@ fn enrich_multilingual_sitemap(project_root: &Path, public_dir: &Path) -> Result
         }
     }
 
+    // Registrar portadas de libros y escenas de cuentos para Google Images
+    if let Some(by_lang) = catalog.get("books_by_lang").and_then(|v| v.as_object()) {
+        for (_lang, arr) in by_lang {
+            if let Some(books) = arr.as_array() {
+                for b in books {
+                    if let (Some(url), Some(title), Some(cover)) = (
+                        b.get("url").and_then(|v| v.as_str()),
+                        b.get("title").and_then(|v| v.as_str()),
+                        b.get("cover_image").and_then(|v| v.as_str()),
+                    ) {
+                        images.insert(
+                            format!("{base_url}{url}"),
+                            (format!("{base_url}{cover}"), title.to_string()),
+                        );
+                    }
+                    if let Some(stories) = b.get("stories").and_then(|v| v.as_array()) {
+                        for st in stories {
+                            if let (Some(url), Some(title), Some(cover)) = (
+                                st.get("url").and_then(|v| v.as_str()),
+                                st.get("title").and_then(|v| v.as_str()),
+                                st.get("cover_image").and_then(|v| v.as_str()),
+                            ) {
+                                images.insert(
+                                    format!("{base_url}{url}"),
+                                    (format!("{base_url}{cover}"), title.to_string()),
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     let mut enriched = raw_xml.replace(
         "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
-        "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">",
+        "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\" xmlns:image=\"http://www.google.com/schemas/sitemap-image/1.1\">",
     );
 
     for (loc_url, (es_url, en_url)) in &pairs {
+        let (priority, changefreq) = if loc_url == &format!("{base_url}/") || loc_url == &format!("{base_url}/en/") {
+            ("1.0", "weekly")
+        } else if loc_url.ends_with("/practicar/")
+            || loc_url.ends_with("/el-regalo-de-la-vida/")
+            || loc_url.ends_with("/las-siete-estrellas-de-navidad/")
+            || loc_url.ends_with("/coleccion-mindy/")
+        {
+            ("0.9", "weekly")
+        } else if loc_url.ends_with("/infantil/") || loc_url.ends_with("/montessori/") {
+            ("0.85", "weekly")
+        } else if loc_url.ends_with("/sobre-el-autor/") {
+            ("0.7", "monthly")
+        } else {
+            ("0.8", "monthly")
+        };
+
+        let img_block = if let Some((img_loc, img_title)) = images.get(loc_url) {
+            format!(
+                "\n        <image:image>\n            <image:loc>{}</image:loc>\n            <image:title>{}</image:title>\n        </image:image>",
+                xml_escape(img_loc),
+                xml_escape(img_title)
+            )
+        } else {
+            String::new()
+        };
+
         let needle = format!("<loc>{loc_url}</loc>");
         let replacement = format!(
-            "<loc>{loc_url}</loc>\n        <xhtml:link rel=\"alternate\" hreflang=\"es\" href=\"{es_url}\"/>\n        <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{en_url}\"/>\n        <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"{es_url}\"/>"
+            "<loc>{loc_url}</loc>\n        <lastmod>{lastmod}</lastmod>\n        <changefreq>{changefreq}</changefreq>\n        <priority>{priority}</priority>\n        <xhtml:link rel=\"alternate\" hreflang=\"es\" href=\"{es_url}\"/>\n        <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{en_url}\"/>\n        <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"{es_url}\"/>{img_block}"
         );
         enriched = enriched.replace(&needle, &replacement);
     }
 
     fs::write(&sitemap_path, enriched)
         .map_err(|e| format!("no se pudo escribir sitemap.xml enriquecido: {e}"))?;
-    println!("[site-guard] public/sitemap.xml enriquecido con xhtml:link hreflang (es/en/x-default)");
+    println!("[site-guard] public/sitemap.xml enriquecido con lastmod, priority, hreflang (es/en/x-default) e image:image");
     Ok(())
 }
 

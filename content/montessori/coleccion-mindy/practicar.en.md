@@ -1,6 +1,6 @@
 +++
-title = "Mindy Interactive Lab — Montessori Alphabet & Reading Games"
-description = "Practice all 27 Spanish Syllabic Hands A–Z, play Memory Match with the real Infinite Pattern deck, solve the 5-Fingers game, and explore 147 Montessori posters with natural Spanish & English voices."
+title = "Learn by Playing — Free Montessori Phonics Hands, 140 Flip Cards & Reading Games"
+description = "Free interactive Science of Reading games for ages 3–7: 30 Foldable 3D Phonics Hands (Pink, Blue & Green Montessori Series), 140 two-sided Flip & Read cards with Sound Buttons, Elkonin Boxes & Heart Words, Build the Family, and Spanish Memory."
 template = "mindy_lab.html"
 weight = 1
 [extra]
