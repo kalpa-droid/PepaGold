@@ -2,11 +2,11 @@
    - HTML, CSS, JS, and catalog.json: Network-First with offline cache fallback so deploys update immediately
    - Static media (images, fonts, icons, audio, PDFs): Cache-First after first load
 */
-const CACHE_NAME = "pepagold-v12";
+const CACHE_NAME = "pepagold-v13";
 const PRECACHE_URLS = [
   "/",
   "/en/",
-  "/main.css?v=12",
+  "/main.css?v=13",
   "/js/reader.js?v=12",
   "/js/pwa.js?v=12",
   "/js/commerce.js?v=7",
