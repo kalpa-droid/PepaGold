@@ -416,6 +416,7 @@ class PopUpBookEngine {
       this.camera.aspect = rw / rh;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(rw, rh, false);
+      this._updateCameraPosition();
     });
     this.resizeObs.observe(this.mountEl);
   }
@@ -797,12 +798,20 @@ class PopUpBookEngine {
     const img = await this._loadImage(data.image);
     const slices = {};
     for (const p of this.pieces) {
-      slices[p.id] = printPanelTexture(img, this.paperSheetCanvas, p.crop, {
+      const tex = printPanelTexture(img, this.paperSheetCanvas, p.crop, {
         foldLeft: p.foldLeft,
         foldRight: p.foldRight,
       });
+      // Pre-upload to GPU immediately so mid-turn swap has ZERO frame hitch on desktop PCs
+      if (this.renderer && typeof this.renderer.initTexture === "function") {
+        this.renderer.initTexture(tex);
+      }
+      slices[p.id] = tex;
     }
     const groundTex = printSpreadGroundTexture(this.paperSheetCanvas, idx + 1, this.totalPages);
+    if (this.renderer && typeof this.renderer.initTexture === "function") {
+      this.renderer.initTexture(groundTex);
+    }
     const bundle = { slices, groundTex };
     this.texCache.set(idx, bundle);
     return bundle;
@@ -877,31 +886,23 @@ class PopUpBookEngine {
     const bundlePromise = this._getSceneTextures(clamped);
 
     // Phase A: Fold current pop-up panels smoothly flat onto the open page
-    this._setPiecesOpen(0, REDUCED_MOTION);
+    this._setPiecesOpen(0, false);
     try {
       this.sfx.flap({ size: 0.65, up: false, pan: forward ? 0.15 : -0.15 });
     } catch (_) {}
 
-    await new Promise((r) => setTimeout(r, REDUCED_MOTION ? 40 : 320));
+    await new Promise((r) => setTimeout(r, 340));
     const nextBundle = await bundlePromise;
     if (this.disposed) return;
 
-    if (REDUCED_MOTION) {
-      this._applyTextureBundle(nextBundle);
-      this.currentIdx = clamped;
-      this.onPageChange(clamped);
-      this._setPiecesOpen(1, true);
-      this.isTurning = false;
-      return;
-    }
-
     // Phase B: Physical 3D curved cardstock leaf sweeps 180 deg across the spine
+    this.turningLeaf.setTurn(forward ? 0 : 1);
     this.turningLeaf.group.visible = true;
     try {
       this.sfx.flap({ size: 0.85, up: true, pan: forward ? 0.25 : -0.25 });
     } catch (_) {}
 
-    const turnDuration = 540;
+    const turnDuration = 660;
     const t0 = performance.now();
     let swapped = false;
 

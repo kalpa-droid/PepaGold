@@ -67,21 +67,58 @@
     });
   }
 
-  // 3. Fullscreen API
+  // 3. Fullscreen Zen Reader Mode (hides topbar & chrome; horizontal page + text only)
   var fsBtn = document.getElementById("fullscreen-toggle");
-  if (fsBtn) {
-    if (!document.documentElement.requestFullscreen) {
-      fsBtn.hidden = true;
-    } else {
-      fsBtn.addEventListener("click", function () {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(function () {});
-        } else {
-          document.exitFullscreen().catch(function () {});
-        }
-      });
+  var fsExitBtn = document.createElement("button");
+  fsExitBtn.type = "button";
+  fsExitBtn.className = "zen-fs-exit";
+  fsExitBtn.setAttribute("aria-label", document.body.getAttribute("data-lang") === "en" ? "Exit fullscreen" : "Salir de pantalla completa");
+  fsExitBtn.innerHTML = "✕";
+  fsExitBtn.hidden = true;
+  document.body.appendChild(fsExitBtn);
+
+  function setFullscreenState(active) {
+    document.body.classList.toggle("is-fullscreen", active);
+    fsExitBtn.hidden = !active;
+    if (fsBtn) fsBtn.setAttribute("aria-pressed", active ? "true" : "false");
+    // Let Three.js PopUpBookEngine recalculate aspect & camera immediately
+    window.setTimeout(function () {
+      window.dispatchEvent(new Event("resize"));
+    }, 60);
+  }
+
+  function enterZenFullscreen() {
+    setFullscreenState(true);
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(function () {});
     }
   }
+
+  function exitZenFullscreen() {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(function () {});
+    }
+    setFullscreenState(false);
+  }
+
+  if (fsBtn) {
+    fsBtn.addEventListener("click", function () {
+      if (document.body.classList.contains("is-fullscreen") || document.fullscreenElement) {
+        exitZenFullscreen();
+      } else {
+        enterZenFullscreen();
+      }
+    });
+  }
+  fsExitBtn.addEventListener("click", exitZenFullscreen);
+  document.addEventListener("fullscreenchange", function () {
+    setFullscreenState(!!document.fullscreenElement);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.body.classList.contains("is-fullscreen")) {
+      exitZenFullscreen();
+    }
+  });
 
   // 4. Story Audio Player + MediaSession API
   var audio = document.getElementById("story-audio");

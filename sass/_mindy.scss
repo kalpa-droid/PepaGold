@@ -1197,23 +1197,39 @@ body.app-body .mindy-end-section {
   margin-top: 2rem;
 }
 
-// Responsive polish for 390px mobile topbar with "Biblioteca" + Install PWA button
-@media (max-width: 460px) {
+// Responsive polish for mobile Portrait & Landscape topbar:
+// Install PWA button ALWAYS visible (compact icon pill) until installed, ZERO button overlap!
+@media (max-width: 960px) {
+  body.app-body .topbar-store-sep,
+  body.app-body .topbar-store-tag {
+    display: none !important;
+  }
+
+  body.app-body .topbar-install {
+    padding: 0 0.55rem !important;
+    min-width: 36px;
+    justify-content: center;
+    span { display: none !important; }
+  }
+}
+
+@media (max-width: 680px) {
   body.app-body .app-topbar {
-    gap: 0.25rem;
+    gap: 0.28rem;
     padding-inline: 0.5rem;
   }
   body.app-body .topbar-left,
   body.app-body .topbar-right {
-    gap: 0.22rem;
+    gap: 0.25rem;
   }
-  body.app-body .topbar-install {
-    display: none !important;
+  body.app-body .topbar-wordmark {
+    width: 68px;
+    height: auto;
   }
   body.app-body .topbar-library {
     padding: 0 0.58rem;
     font-size: 0.78rem;
-    gap: 0.28rem;
+    gap: 0.26rem;
     .caret { display: none; }
   }
   body.app-body .topbar-lang {
@@ -1224,6 +1240,12 @@ body.app-body .mindy-end-section {
     padding: 0 0.62rem;
     font-size: 0.76rem;
     svg { display: none; }
+  }
+}
+
+@media (max-width: 420px) {
+  body.app-body .topbar-wordmark {
+    display: none !important;
   }
 }
 
