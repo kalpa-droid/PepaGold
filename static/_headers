@@ -3,7 +3,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.facebook.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://connect.facebook.net https://www.facebook.com; frame-src https://www.facebook.com https://pay.hotmart.com; font-src 'self'; base-uri 'self'; form-action 'self';
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.facebook.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; media-src 'self'; connect-src 'self' https://connect.facebook.net https://www.facebook.com; frame-src https://www.facebook.com https://pay.hotmart.com; font-src 'self'; base-uri 'self'; form-action 'self';
   Service-Worker-Allowed: /
 
 /sw.js

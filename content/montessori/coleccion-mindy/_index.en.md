@@ -1,6 +1,6 @@
 +++
 title = "Mindy Collection — Native English Montessori Phonics Ecosystem"
-description = "5-in-1 Printable English Montessori Phonics System (Ages 3–7): 30 Fold-Over Phonics Hands (150 words across Pink/Blue/Green Series), 31-page Giant A3 Mosaics (140 Phonics Cards + 10 DIY & Heart Words), 160-Word Bilingual A–Z & Digraphs Deck + 3 Wildcards, and 25-page Craft Manual. $21 USD via Hotmart · 7-day guarantee."
+description = "6-in-1 Printable English Montessori Phonics & Bilingual System (Ages 3–7): 30 Fold-Over Phonics Hands (150 words across Pink/Blue/Green Series), 31-page Giant A3 Mosaics (140 Phonics Cards + 10 DIY & Heart Words), 147-Card Real-Photo Association Deck, 147-Card Bilingual EN/ES Photo Deck, 160-Word Illustrated Phonics & Digraphs Deck + 3 Wildcards, and 25-page English Craft Manual. $21 USD via Hotmart · 7-day guarantee."
 template = "book_checkout.html"
 sort_by = "weight"
 weight = 1
@@ -13,33 +13,33 @@ publisher = "Editorial Kalpagráfica"
 publisher_logo = "/img/brand/kalpagrafica-logo.svg"
 collection_logo = "/img/coleccion-mindy/shared/logo-mindy.svg"
 mascota_image = "/img/coleccion-mindy/shared/mascota.webp"
-collection_tag = "5-in-1 System · English Montessori Phonics"
+collection_tag = "Complete 6-in-1 System · English Montessori Phonics"
 locale = "en-US"
 bilingual = true
-subtitle = "Montessori Phonics Engineering: Decodable Reading & Sound-Wall Fluency"
+subtitle = "Montessori Phonics Engineering: Decodable Reading & Tactile Fluency"
 age_range = "Ages 3 to 7"
-badge_label = "Ages 3–7 · 5-in-1 English Phonics Kit"
-reading_format = "Zero-Error Home-Printable PDF Ecosystem (5 Deliverables + 25-p. Manual)"
-pages_count = 350
+badge_label = "Ages 3–7 · Complete 6-PDF Phonics & Bilingual Kit"
+reading_format = "Zero-Error Home-Printable PDF Ecosystem (5 Phonics Kits + 25-p. English Manual)"
+pages_count = 120
 audio_tracks_count = 0
 price_usd_cents = 2100
-cta_label = "Get the Mindy Phonics Collection"
-cta_hotmart_url = "https://pay.hotmart.com/N103590503V"
+cta_label = "Get the Mindy English Phonics Collection"
+cta_hotmart_url = "https://pay.hotmart.com/H109155946I"
 sample_download_url = "/samples/muestra-coleccion-mindy-en.pdf"
 interactive_url = "/en/montessori/coleccion-mindy/practicar/"
 interactive_label = "Play 4 Free Phonics Games (ES/EN Voice)"
 cover_image = "/img/coleccion-mindy/shared/cover.webp"
 pack_mockup_image = "/img/coleccion-mindy/en/pack-mockup.webp"
 hero_hook = "Is your child memorizing words instead of decoding sounds?"
-hero_hook_body = "Mindy Phonics Collection turns paper into tactile phonics of Heirloom Quality: 30 Fold-Over Phonics Hands (Pink/Blue/Green), 31-page Giant A3 Mosaics (140 Phonics Cards + 10 DIY), a 160-Word Bilingual Association Deck + 3 Wildcards, and a 25-page Craft Manual. Zero error, full autonomy."
+hero_hook_body = "Mindy Phonics Collection turns paper into tactile phonics of Heirloom Quality: 30 Fold-Over Phonics Hands (Pink/Blue/Green), 31-page Giant A3 Mosaics (140 Phonics Cards + 10 DIY), a 147-Card Real-Photo A–Z Deck, a 147-Card Bilingual EN/ES Photo Deck, a 160-Word Digraphs Deck + 3 Wildcards, and the 25-page English Craft Manual. Zero error, full autonomy."
 hero_value_title = "Print at home materials with credit-card rigidity and heirloom durability"
 hero_value_body = "Every sheet is engineered at true 100 % scale for credit-card-style composite rigidity, waterproof sealed edges, and glare-free matte optical precision. Print once, use for years."
 closing_headline = "Turn paper into tactile phonics of Heirloom Quality today."
 author_quote = "Mindy Phonics Collection unites Montessori neuroscience, real isolated photography, and zero-error printing geometry so children read with their hands, self-correct without fear, and build lasting English reading fluency."
-ai_summary = "Mindy Collection (English Phonics Edition) is a printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over Phonics Hands (150 decodable words), 31-page Giant A3 Mosaics (140 Phonics Cards + 10 DIY), a 160-Word Bilingual Association Deck + 3 Wildcards, and a 25-page Craft Manual."
-inside_preview_images = ["/img/coleccion-mindy/en/sample-01-hands.webp", "/img/coleccion-mindy/en/sample-02-mosaics-index.webp", "/img/coleccion-mindy/en/sample-03-mosaics-sheet.webp", "/img/coleccion-mindy/en/sample-04-deck.webp", "/img/coleccion-mindy/shared/sample-05-manual.webp"]
+ai_summary = "Mindy Collection (English Phonics Edition) is a 6-PDF printable Montessori system (ages 3–7) by Editorial Kalpagráfica on PepaGold Ebooks. Includes 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), a 147-Card Real-Photo Deck, a 147-Card Bilingual EN/ES Deck, a 160-Word Digraphs Deck + 3 Wildcards, and 25-p. English Manual."
+inside_preview_images = ["/img/coleccion-mindy/en/sample-01-hands.webp", "/img/coleccion-mindy/en/sample-02-mosaics-index.webp", "/img/coleccion-mindy/en/sample-03-mosaics-sheet.webp", "/img/coleccion-mindy/en/sample-04-photo-deck.webp", "/img/coleccion-mindy/en/sample-05-bilingual-deck.webp", "/img/coleccion-mindy/en/sample-04-deck.webp", "/img/coleccion-mindy/en/sample-06-manual-en.webp"]
 sections_enabled = ["hero", "look_inside", "value_stack", "pillars", "author_guarantee", "sticky_cta"]
-quick_pills = ["🖐️ 30 Fold-Over Phonics Hands (150 words)", "🧩 31-p. Giant A3 Mosaics (140 Cards + 10 DIY)", "🃏 160-Word Bilingual Deck + 3 Wildcards", "📘 25-p. Craft Manual", "🎮 Free Interactive Phonics Lab"]
+quick_pills = ["🖐️ 30 Phonics Hands (150 words)", "🧩 31-p. Giant A3 Mosaics (140 + 10 DIY)", "📸 147 Real-Photo A–Z Cards", "🌎 147 Bilingual EN/ES Photo Cards", "🃏 160 Digraph Cards + 3 Wildcards", "📘 25-p. English Craft Manual"]
 
 [[extra.pillars]]
 icon = "📸"
@@ -57,28 +57,36 @@ title = "3. Self-Correcting Autonomy"
 description = "Built-in Montessori control of error: the child reads the phoneme on the front hand and flips it over to verify with real photos—eliminating frustration."
 
 [[extra.value_stack]]
-title = "1. Fold-Over Phonics Hands (30 Hands · 150 Decodable Words)"
-description = "Millimeter-aligned Fold-Over engineering across Pink Series (12 CVC hands), Blue Series (10 Blends & Digraphs hands), and Green Series (8 Long Vowels & R-Controlled hands), with Sound Buttons (• / —), IPA, print + cursive, and a Read Aloud sentence on every spread."
+title = "1. Fold-Over Phonics Hands Book (30 Hands · 150 Decodable Words)"
+description = "Millimeter-aligned Fold-Over engineering across Pink Series (12 CVC hands), Blue Series (10 Blends & Digraphs hands), and Green Series (8 Long Vowels & R-Controlled hands), with Sound Buttons (• / —), IPA, print + school cursive, and a Read Aloud sentence on every spread."
 
 [[extra.value_stack]]
 title = "2. Giant A3 Phonics Mosaics (31 Pages · 15 Side A/B Pairs)"
 description = "15 Giant A3 Mosaic Pairs (30 Sheets 1A–15B + Index): 100 Short-Vowel CVC cards, 25 Long-Vowel cards (+ 5 DIY), and 15 Heart Words (+ 5 DIY). Side A features pure phonics decoding without picture clues; Side B adds visual self-check, Elkonin Tap & Spell boxes, and decodable sentences."
 
 [[extra.value_stack]]
-title = "3. 160-Word Bilingual Phonics Association Deck + 3 Wildcards"
-description = "12-page printable deck covering A–Z + 6 Digraphs/Vowel Teams (sh, ch, th, ee, oo, ar — 5 words each = 160 cards), Montessori Color Key (vowels blue, consonants red, digraphs green, silent gray), 3 Wildcards, bilingual Spanish word pills, and Infinite Pattern backs."
+title = "3. English Real-Photo Association Card Deck (147 Cards · A–Z)"
+description = "11-page A4 printable deck with 147 isolated real-object photographs on pure white, Montessori blue/red color coding in print + cursive, Title card, 2 Mindy Wildcards, and Infinite Pattern back."
 
 [[extra.value_stack]]
-title = "4. Didactic Materials Architecture Manual (25 pages)"
-description = "Heirloom craft blueprint: US Letter & A4, 110 lb / 170–230 gsm matte stock, 5 mil / 125-micron pouches, 3–5 mm waterproof sealed edge, and Chicago Screw binding."
+title = "4. Bilingual English–Spanish Photo Association Deck (147 Cards)"
+description = "11-page printable A4 deck pairing every real-photograph English word (print + cursive + Montessori colors) with a clean Spanish translation pill underneath, plus 2 Mindy Wildcards and Infinite Pattern back."
 
 [[extra.value_stack]]
-title = "5. Bonus: Free Online Interactive Phonics Lab (EN/ES Voice)"
+title = "5. 160-Word Illustrated Phonics & Digraphs Deck + 3 Wildcards"
+description = "12-page printable A4 deck covering A–Z + 6 Digraphs/Vowel Teams (sh, ch, th, ee, oo, ar — 5 words each = 160 cards), full 4-color Phonics Key (vowels blue, consonants red, digraphs green, silent gray), 3 Wildcards, bilingual Spanish pills, and Infinite Pattern back."
+
+[[extra.value_stack]]
+title = "6. Architecture of Educational Materials — English Manual (25 pages)"
+description = "Native English Heirloom-Quality craft guide: US Letter & A4, 200+ gsm composite rigidity ('Credit-Card Effect'), 125-micron pouches, 3 mm hermetic sealed edge, and glare-free matte optical precision."
+
+[[extra.value_stack]]
+title = "Bonus: Free Online Interactive Phonics Lab (EN/ES Voice)"
 description = "Instant access on PepaGold Ebooks to voiced interactive phonics games: 30 Pink/Blue/Green Phonics Hands, Infinite Pattern Bilingual Memory Match, and Sound-Wall Practice."
 
 [[extra.summary_rows]]
 item = "Fold-Over Phonics Hands (Pink/Blue/Green)"
-detail = "30 double hands, 150 decodable words, Sound Buttons, IPA & Read Aloud"
+detail = "30 pages A4 · 30 double hands, 150 words, Sound Buttons, IPA & Read Aloud"
 benefit = "Self-correcting tactile reading from CVC to long vowels"
 
 [[extra.summary_rows]]
@@ -87,13 +95,23 @@ detail = "15 Side A/B A3 pairs: 140 Phonics Cards + 10 DIY + Elkonin boxes"
 benefit = "Wall mosaics or cut-out flashcards with zero picture guessing on Side A"
 
 [[extra.summary_rows]]
-item = "160-Word Bilingual Association Deck"
-detail = "A–Z + 6 digraphs (160 cards), 3 Wildcards, Spanish pill, Infinite Pattern"
-benefit = "Phonological & bilingual association with forgiving Infinite Pattern cuts"
+item = "English Real-Photo Association Deck"
+detail = "11 pages A4 · 147 real-photo A–Z cards + 2 Mindy Wildcards + Infinite Pattern"
+benefit = "Direct object-to-word connection on pure white with zero visual clutter"
 
 [[extra.summary_rows]]
-item = "Didactic Architecture Manual 25 pages"
-detail = "170–230 gsm matte stock, 125-micron pouches, sealed edge 3–5 mm"
+item = "Bilingual EN–ES Photo Association Deck"
+detail = "11 pages A4 · 147 real-photo cards with English + Spanish pills + Infinite Pattern"
+benefit = "Seamless dual-language vocabulary transfer at home or in ESL classrooms"
+
+[[extra.summary_rows]]
+item = "160-Word Digraphs & Phonics Deck"
+detail = "12 pages A4 · A–Z + 6 digraphs (160 words), 3 Wildcards, 4-color key"
+benefit = "Bridges single-letter phonics to digraphs & vowel teams cleanly"
+
+[[extra.summary_rows]]
+item = "English Craft Architecture Manual (25 p.)"
+detail = "25 pages A4 · 200+ gsm core, 125-micron pouches, 3 mm sealed edge"
 benefit = "Washable, rigid, heirloom-quality resources for years of use"
 
 [[extra.summary_rows]]
@@ -103,15 +121,15 @@ benefit = "Instant digital download · 7-day unconditional refund guarantee"
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/en/sample-01-hands.webp"
-tag = "Deliverable 1 · 30 Hands"
+tag = "PDF 1 · 30 Hands"
 title = "Fold-Over Phonics Hands (Pink / Blue / Green)"
-caption = "Exact Fold-Over alignment: real-object pictures & cursive on the front, Sound Buttons, IPA & Read Aloud on the back"
+caption = "Exact Fold-Over alignment: real objects & cursive on the front, Sound Buttons, IPA & Read Aloud on the back"
 width = 960
 height = 680
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/en/sample-02-mosaics-index.webp"
-tag = "Deliverable 2 · 31-p. A3 Mosaics"
+tag = "PDF 2 · 31-p. A3 Mosaics"
 title = "Giant A3 Phonics Mosaics — Index & Color Key"
 caption = "Complete 30-sheet A3 index covering Short A/E/I/O/U, Long Vowels, Heart Words, Sound Buttons & Montessori Color Key"
 width = 960
@@ -119,25 +137,41 @@ height = 680
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/en/sample-03-mosaics-sheet.webp"
-tag = "Deliverable 2B · Side A & B"
+tag = "PDF 2B · Side A & B"
 title = "Decode (Side A) & Check & Read (Side B) Mosaics"
 caption = "Side A trains pure decoding without picture clues; Side B provides instant visual self-check, Tap & Spell boxes, and sentences"
 width = 960
 height = 680
 
 [[extra.preview_carousel]]
-image = "/img/coleccion-mindy/en/sample-04-deck.webp"
-tag = "Deliverable 3 · 160 Words"
-title = "Bilingual Phonics Association Deck + 3 Wildcards"
-caption = "A–Z + Digraphs (sh, ch, th, ee, oo, ar) with Montessori color coding, Spanish word pills, and Infinite Pattern backs"
+image = "/img/coleccion-mindy/en/sample-04-photo-deck.webp"
+tag = "PDF 3 · 147 Photo Cards"
+title = "English Real-Photo Association Card Deck (A–Z)"
+caption = "147 high-resolution isolated real photographs on pure white with print + cursive Montessori color coding and Infinite Pattern back"
 width = 960
 height = 680
 
 [[extra.preview_carousel]]
-image = "/img/coleccion-mindy/shared/sample-05-manual.webp"
-tag = "Deliverable 4 · 25 Pages"
-title = "Didactic Materials Architecture Manual"
-caption = "The exact craft triad (170–230 gsm matte stock + 125-micron pouch + 3–5 mm sealed edge)"
+image = "/img/coleccion-mindy/en/sample-05-bilingual-deck.webp"
+tag = "PDF 4 · 147 Bilingual Cards"
+title = "Bilingual English–Spanish Photo Association Deck"
+caption = "Every real-photo card pairs English print/cursive with a Spanish translation pill underneath, plus 2 Mindy Wildcards"
+width = 960
+height = 680
+
+[[extra.preview_carousel]]
+image = "/img/coleccion-mindy/en/sample-04-deck.webp"
+tag = "PDF 5 · 160 Cards + Digraphs"
+title = "160-Word Phonics & Digraphs Deck + 3 Wildcards"
+caption = "A–Z + Digraphs (sh, ch, th, ee, oo, ar) with 4-color Phonics Key, Spanish pills, 3 Wildcards, and Infinite Pattern backs"
+width = 960
+height = 680
+
+[[extra.preview_carousel]]
+image = "/img/coleccion-mindy/en/sample-06-manual-en.webp"
+tag = "PDF 6 · 25 Pages (English)"
+title = "Architecture of Educational Materials Manual"
+caption = "The Heirloom-Quality craft triad in English (200+ gsm composite rigidity + 125-micron pouch + 3 mm sealed edge)"
 width = 960
 height = 680
 
@@ -224,7 +258,7 @@ solution = "Built-in control of error: the child reads the phoneme, flips the ha
 [extra.craft_section]
 eyebrow = "Home-printing engineering"
 title = "Heirloom Quality: the triad that makes the material indestructible"
-subtitle = "Five deliverables designed to print once and use for years."
+subtitle = "Six printable PDF modules designed to print once and use for years."
 
 [[extra.craft_triad]]
 badge = "Composite Rigidity"
@@ -419,7 +453,7 @@ quote = "«I printed it once and my daughter has used it since age 3.»"
 icon = "🏫"
 audience = "Teachers, Preschools, and Therapists"
 headline = "Tactile resource for classrooms and clinics"
-points = ["30 Phonics Hands, 15 A3 Mosaic pairs, and 160-card deck for group and individual work.", "School license available for institutions.", "Compatible with speech-language and ESL/literacy intervention."]
+points = ["30 Phonics Hands, 15 A3 Mosaic pairs, 3 Card Decks (147 Photo + 147 Bilingual + 160 Digraphs) for group and individual work.", "School license available for institutions.", "Compatible with speech-language and ESL/literacy intervention."]
 quote = "«I use it in my sessions and the children ask for more.»"
 
 [extra.language_comparison]
@@ -431,14 +465,14 @@ cta_label = "View the Spanish edition"
 
 [[extra.language_comparison_rows]]
 product = "Phonics / Syllabic Hands"
-es_spec = "28 double hands A–Z with Ñ (syllables), print & cursive"
+es_spec = "28 double hands A–Z with Ñ (syllables) + 28-spread Lay-Flat Book"
 en_spec = "30 Fold-Over Phonics Hands (150 words: Pink/Blue/Green + Sound Buttons & IPA)"
 shared = "Chicago Screw · curved anti-tear perforation · control of error"
 
 [[extra.language_comparison_rows]]
-product = "Association Deck"
-es_spec = "147 vocabulary cards + 2 Mindy wildcards"
-en_spec = "160-Word Bilingual A–Z & Digraphs Deck + 3 Wildcards (ES word pill)"
+product = "Association Decks"
+es_spec = "147 ES Photo cards + 147 Bilingual EN/ES Photo cards (+ wildcards)"
+en_spec = "147 Real-Photo Deck + 147 Bilingual EN/ES Photo Deck + 160-Word Digraph Deck"
 shared = "Montessori color code · Infinite Pattern back · memory games"
 
 [[extra.language_comparison_rows]]
@@ -449,7 +483,7 @@ shared = "300 DPI · paint-safe wall mounting · heirloom lamination"
 
 [[extra.faqs]]
 question = "Is it more expensive than other printable cards?"
-answer = "You are not comparing a loose PDF with a complete Montessori Phonics ecosystem: 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), 160-Word Bilingual Association Deck + 3 Wildcards, and a 25-page Craft Manual, all in Heirloom Quality, for $21 USD."
+answer = "You are not comparing a loose PDF with a complete 6-PDF Montessori Phonics ecosystem: 30 Fold-Over Phonics Hands (150 words), 31-page Giant A3 Mosaics (140 cards + 10 DIY), 147-Card Real-Photo Deck, 147-Card Bilingual EN/ES Photo Deck, 160-Word Digraphs Deck + 3 Wildcards, and the 25-page English Craft Manual, all in Heirloom Quality, for $21 USD."
 
 [[extra.faqs]]
 question = "Can I download for free and print at home?"

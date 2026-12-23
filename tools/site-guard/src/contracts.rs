@@ -1110,7 +1110,7 @@ utm_allowed_keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "
             ("public/infantil/las-siete-estrellas-de-navidad/index.html", "https://pay.hotmart.com/A109090205S", "Las siete estrellas de Navidad"),
             ("public/en/infantil/las-siete-estrellas-de-navidad/index.html", "https://pay.hotmart.com/P109091093Q", "The Seven Stars of Christmas"),
             ("public/montessori/coleccion-mindy/index.html", "https://pay.hotmart.com/N103590503V", "Colección Mindy"),
-            ("public/en/montessori/coleccion-mindy/index.html", "https://pay.hotmart.com/N103590503V", "Mindy Collection"),
+            ("public/en/montessori/coleccion-mindy/index.html", "https://pay.hotmart.com/H109155946I", "Mindy Collection"),
         ];
         for (rel, hotmart_url, title) in expected {
             let html = std::fs::read_to_string(project_root.join(rel))

@@ -25,7 +25,7 @@ Sello editorial independiente fundado por el autor **José Ramiro Burgos**, pres
 
 * **[El regalo de la vida](/infantil/el-regalo-de-la-vida/)** *(4 a 9 años)* — 7 cuentos cotidianos de Carlita, José, la abuela y la tortuga Lenteja, 35 láminas A4 para colorear, 7 guías de charla, 7 juegos de 5 minutos y audiolibro de 10 pistas (`$21.00 USD`).
 * **[Las siete estrellas de Navidad](/infantil/las-siete-estrellas-de-navidad/)** *(4 a 9 años)* — Edición especial navideña con 7 cuentos, 35 láminas A4, guías, juegos, Diploma de Guardián y audiolibro de 10 pistas (`$21.00 USD`).
-* **[Colección Mindy — Método de Lectura Táctil Montessori](/montessori/coleccion-mindy/)** *(3 a 7 años)* — Ecosistema imprimible 5 en 1 (147 murales A3 y mosaico A4, 28 manos silábicas Fold-Over en llavero, libro de 28 pliegos, baraja de 147 fichas con Patrón Infinito y manual técnico de 25 páginas) acompañado de nuestro [Laboratorio Interactivo gratuito con voz](/montessori/coleccion-mindy/practicar/) (`$21.00 USD`).
+* **[Colección Mindy — Método de Lectura Táctil Montessori](/montessori/coleccion-mindy/)** *(3 a 7 años)* — Ecosistema imprimible 6 en 1 (147 murales A3 y 294 hojas Mosaico A4, 28 manos silábicas Fold-Over en llavero, libro de 28 pliegos, baraja de 147 fichas en español + baraja fotográfica bilingüe EN/ES de 147 fichas con Patrón Infinito y manual técnico de 25 páginas) acompañado de nuestro [Laboratorio Interactivo gratuito con voz](/montessori/coleccion-mindy/practicar/) (`$21.00 USD`).
 
 ## Docentes, bibliotecas y licencias de aula
 

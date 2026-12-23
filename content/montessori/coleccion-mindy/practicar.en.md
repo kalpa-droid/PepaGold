@@ -1,6 +1,6 @@
 +++
-title = "Learn by Playing — Free Montessori Phonics Hands, 140 Flip Cards & Reading Games"
-description = "Free interactive Science of Reading games for ages 3–7: 30 Foldable 3D Phonics Hands (Pink, Blue & Green Montessori Series), 140 two-sided Flip & Read cards with Sound Buttons, Elkonin Boxes & Heart Words, Build the Family, and Spanish Memory."
+title = "Learn by Playing — Free Montessori Phonics Hands, Mosaics & Reading Games"
+description = "Free interactive Science of Reading games for ages 3–7: 30 Foldable 3D Phonics Hands (Pink, Blue & Green Montessori Series), Bilingual Memory Match, Build the Family, and English/Spanish Phonetic Sound-Wall Cards."
 template = "mindy_lab.html"
 weight = 1
 [extra]
