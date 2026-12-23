@@ -56,6 +56,11 @@
   <!-- Libro Pop-Up 3D Nativo (Three.js + xikhar/papercraft — 5 hojas por cuento, 0 videos, 0 GIFs) -->
   <section class="popup-book-stage" id="popup-book-stage" aria-label="{{ _s.title }}">
     <div class="popup-book-viewport">
+      <button type="button" id="fullscreen-toggle" class="popup-fs-btn" title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+      </button>
       <button type="button" class="popup-side-arrow is-prev" id="popup-side-prev" disabled aria-label="{% if _lang == 'en' %}Previous page{% else %}Hoja anterior{% endif %}">‹</button>
       <div class="popup-book-canvas" id="popup-book-canvas" role="img" aria-label="{{ _e.scenes[0].alt | default(value=_s.title) }}"></div>
       <button type="button" class="popup-side-arrow is-next" id="popup-side-next" aria-label="{% if _lang == 'en' %}Next page{% else %}Siguiente hoja{% endif %}">›</button>
@@ -216,4 +221,4 @@
     </div>
   </div>
 </div>
-<script type="module" src="/js/papercraft/popup_book_3d.js?v=12"></script>
+<script type="module" src="/js/papercraft/popup_book_3d.js?v=14"></script>

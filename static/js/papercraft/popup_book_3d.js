@@ -359,11 +359,8 @@ class PopUpBookEngine {
     this.texCache = new Map();
     this.imgCache = new Map();
 
-    // Soft paper foley from xikhar/papercraft
-    this.sfx = new PaperSound({ preset: "soft", gain: 0.72 });
-    const unlock = () => this.sfx.unlock();
-    window.addEventListener("pointerdown", unlock, { once: true });
-    window.addEventListener("keydown", unlock, { once: true });
+    // Silent page turns (no paper sound foley)
+    this.sfx = null;
 
     this._initRenderer();
     this._initSceneAndLights();
@@ -887,9 +884,6 @@ class PopUpBookEngine {
 
     // Phase A: Fold current pop-up panels smoothly flat onto the open page
     this._setPiecesOpen(0, false);
-    try {
-      this.sfx.flap({ size: 0.65, up: false, pan: forward ? 0.15 : -0.15 });
-    } catch (_) {}
 
     await new Promise((r) => setTimeout(r, 340));
     const nextBundle = await bundlePromise;
@@ -898,9 +892,6 @@ class PopUpBookEngine {
     // Phase B: Physical 3D curved cardstock leaf sweeps 180 deg across the spine
     this.turningLeaf.setTurn(forward ? 0 : 1);
     this.turningLeaf.group.visible = true;
-    try {
-      this.sfx.flap({ size: 0.85, up: true, pan: forward ? 0.25 : -0.25 });
-    } catch (_) {}
 
     const turnDuration = 660;
     const t0 = performance.now();
