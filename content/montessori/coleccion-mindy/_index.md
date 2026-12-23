@@ -78,7 +78,7 @@ description = "Guía de Calidad de Herencia: tríada de Rigidez Compuesta (Efect
 
 [[extra.value_stack]]
 title = "Bonus: Laboratorio Interactivo Online con Voz ES / EN"
-description = "Acceso libre en PepaGold Ebooks a los 4 juegos web con las 27 Manos Silábicas, Memotest con Patrón Infinito, Los 5 Dedos y Murales A–Z con pronunciación natural."
+description = "Acceso libre en PepaGold Ebooks a los 4 juegos web con las 27 Manos Silábicas A–Z, Memotest con Patrón Infinito, Arma la Fila y Tarjetas Bilingües ES/EN con pronunciación natural."
 
 [[extra.summary_rows]]
 item = "Libro Manos Silábicas Lay-Flat 180°"
@@ -457,26 +457,26 @@ quote = "«Lo uso en mis sesiones y los niños piden más.»"
 
 [extra.language_comparison]
 eyebrow = "ES / EN"
-title = "Misma calidad, dos idiomas"
-subtitle = "Elige la edición que hable en casa de tu niño."
+title = "Dos arquitecturas nativas, una misma calidad Montessori"
+subtitle = "Español enseña lectura silábica (A–Z con Ñ); inglés enseña Phonics nativo (Pink/Blue/Green + Sound Buttons)."
 cta_url = "/en/montessori/coleccion-mindy/"
 cta_label = "Ver edición en inglés"
 
 [[extra.language_comparison_rows]]
-product = "Manos Silábicas Fold-Over"
-es_spec = "28 manos dobles A–Z con Ñ, imprenta y cursiva escolar"
-en_spec = "28 double hands A–Z with Ñ, print and school cursive"
+product = "Manos Silábicas / Phonics Hands"
+es_spec = "28 manos dobles A–Z con Ñ (sílabas), imprenta y cursiva escolar"
+en_spec = "30 Fold-Over Phonics Hands (150 palabras: Pink/Blue/Green + Sound Buttons e IPA)"
 shared = "Tornillo Chicago · perforado curvo antidesgarro · control de error"
 
 [[extra.language_comparison_rows]]
 product = "Baraja de Asociación"
 es_spec = "147 fichas vocabulario + 2 comodines Mindy"
-en_spec = "147 vocabulary cards + 2 Mindy wild cards"
-shared = "Control de error · reverso Patrón Infinito · memotest"
+en_spec = "Baraja bilingüe de 160 palabras (A–Z + 6 dígrafos) + 3 comodines"
+shared = "Código de color Montessori · reverso Patrón Infinito · memotest"
 
 [[extra.language_comparison_rows]]
-product = "Murales Gigantes"
+product = "Murales Gigantes A3 / Mosaics"
 es_spec = "147 láminas A3 + 294 hojas Mosaico A4"
-en_spec = "147 A3 posters + 294 A4 mosaic sheets"
-shared = "Solape de 1 cm · montaje sin daño a la pintura · 300 DPI"
+en_spec = "31 págs. Giant A3 Mosaics (15 pares Side A/B: 140 tarjetas Phonics + 10 DIY)"
+shared = "300 DPI · montaje sin daño a la pintura · laminado Calidad de Herencia"
 +++
