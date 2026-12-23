@@ -30,11 +30,11 @@ interactive_url = "/montessori/coleccion-mindy/practicar/"
 interactive_label = "Practicar Abecedario y 4 Juegos Gratis"
 cover_image = "/img/coleccion-mindy/shared/cover.webp"
 pack_mockup_image = "/img/coleccion-mindy/es/pack-mockup.webp"
-hero_hook = "¿Tu niño «adivina» palabras en lugar de leerlas?"
-hero_hook_body = "Activa su cerebro con Colección Mindy, el sistema de ingeniería pedagógica que transforma el papel en Cognición Corporizada. No es solo un PDF; es tecnología de impresión «Cero Errores» para lograr un acabado profesional y duradero desde casa."
-hero_value_title = "Convierte tu impresora en una fábrica de aprendizaje de alta gama"
-hero_value_body = "Cada recurso está diseñado a escala milimétrica (100 % sin deformación) para combinar rigidez compuesta tipo tarjeta de crédito, sellado hermético lavable y precisión óptica mate sin reflejos."
-closing_headline = "Transforma el papel en lectura táctil real hoy mismo."
+hero_hook = "¿Tu niño «adivina» palabras en lugar de decodificarlas con las manos?"
+hero_hook_body = "Colección Mindy transforma el papel en lectura táctil de Calidad de Herencia: libros que se abren planos a 180°, llaveros con Tornillo Chicago, barajas con control de error y murales que se montan sin dañar la pintura. Cero error, autonomía total."
+hero_value_title = "Imprime en casa materiales con acabado de tarjeta de crédito y durabilidad de herencia"
+hero_value_body = "Cada pliego está diseñado a escala 100 % real para lograr rigidez compuesta tipo tarjeta de crédito, sellado hermético lavable y precisión óptica mate sin reflejos. Imprime una vez, úsalo por años."
+closing_headline = "Convierte el papel en lectura táctil de Calidad de Herencia hoy mismo."
 author_quote = "Colección Mindy une neurociencia Montessori, fotografías reales sobre blanco puro e ingeniería de impresión hogareña para que el niño lea con sus manos, se autocorrija sin miedo al error y disfrute cada descubrimiento."
 ai_summary = "Colección Mindy es un sistema digital imprimible 5 en 1 de lectoescritura Montessori para niños de 3 a 7 años, publicado por Editorial Kalpagráfica en PepaGold Ebooks. Incluye 147 murales gigantes A3 y mosaico A4 con solape de 1 cm, 28 manos silábicas Fold-Over en llavero, 28 pliegos de libro, 147 fichas con Patrón Infinito y manual técnico de 25 páginas."
 inside_preview_images = ["/img/coleccion-mindy/shared/sample-01-llavero.webp", "/img/coleccion-mindy/shared/sample-02-libro.webp", "/img/coleccion-mindy/shared/sample-03-mural-mosaico.webp", "/img/coleccion-mindy/shared/sample-04-baraja.webp", "/img/coleccion-mindy/shared/sample-05-manual.webp"]
@@ -57,57 +57,57 @@ title = "3. Autonomía y Autocorrección"
 description = "Ingeniería de control de error incorporada: el niño lee la sílaba en el anverso y gira la mano para validar por sí mismo con la foto real, eliminando la frustración."
 
 [[extra.value_stack]]
-title = "1. Llavero Manos Silábicas (28 manos dobles)"
-description = "Ingeniería «Fold-Over» para alineación milimétrica al plegar. El niño lee la sílaba en imprenta y gira la mano para validar con fotografías reales y cursiva, fomentando la autonomía."
+title = "1. Libro Manos Silábicas — Apertura Lay-Flat 180°"
+description = "Cuerda cosida que permite abrir el libro completamente plano para lectura sin tensar la columna. 28 pliegos dobles en código Montessori (vocales azules, consonantes rojas) que estimulan el cruce de la línea media."
 
 [[extra.value_stack]]
-title = "2. Libro Manos Silábicas (28 pliegos dobles)"
-description = "Lectura secuencial del abecedario completo (A–Z con la Ñ) que estimula el cruce de la línea media y la integración de ambos hemisferios cerebrales. Preparado para armado resistente."
+title = "2. Llaveros Fold-Over — Tornillo Chicago y Perforado Curvo"
+description = "28 manos dobles con ingeniería Fold-Over para alineación milimétrica al plegar. Perforado curvo antidesgarro y Tornillo Chicago para ensamblado resistente que el niño manipula sin romper el material."
 
 [[extra.value_stack]]
-title = "3. Murales Gigantes (147 Láminas A3 y Mosaico A4)"
-description = "Crea pósters de gran formato incluso con tu impresora hogareña A4. El sistema de solapamiento inteligente de 1 cm garantiza un empalme profesional e invisible."
+title = "3. Baraja de Asociación — Control de Error y Patrón Infinito"
+description = "147 fichas + 2 comodines Mindy con control de error incorporado: el niño lee la sílaba y valida por sí mismo con la foto real. Reverso con Patrón Infinito para que cada corte luzca perfecto."
 
 [[extra.value_stack]]
-title = "4. Baraja de Asociación (147 fichas + Comodines Mindy)"
-description = "Un mazo masivo de gamificación para asociación fonológica, memotest y ampliación de vocabulario. Incluye «Patrón Infinito» en el reverso para que cada corte luzca perfecto."
+title = "4. Murales Gigantes — A3 y Mosaico A4 sin Daño a la Pintura"
+description = "147 láminas fotográficas A3 + 294 hojas Mosaico A4 con solape de 1 cm. Sistema de montaje con cinta removible que no daña la pintura de la pared y permite reposicionar los pósters."
 
 [[extra.value_stack]]
-title = "5. Manual: Arquitectura de Materiales Didácticos (25 págs.)"
-description = "La Guía de Calidad de Herencia definitiva para padres y docentes: domina la tríada de Rigidez Compuesta (Efecto Tarjeta de Crédito), Blindaje Hermético de 3 mm y Precisión Óptica Mate."
+title = "5. Manual de Arquitectura de Materiales Didácticos — 25 págs."
+description = "Guía de Calidad de Herencia: tríada de Rigidez Compuesta (Efecto Tarjeta de Crédito), Blindaje Hermético de 3 mm y Precisión Óptica Mate. Papel 170–230 g, fundas 125 micras, sellado 3 mm."
 
 [[extra.value_stack]]
 title = "Bonus: Laboratorio Interactivo Online con Voz ES / EN"
 description = "Acceso libre en PepaGold Ebooks a los 4 juegos web con las 27 Manos Silábicas, Memotest con Patrón Infinito, Los 5 Dedos y Murales A–Z con pronunciación natural."
 
 [[extra.summary_rows]]
-item = "Murales Gigantes (A3 y Mosaico A4)"
-detail = "147 láminas fotográficas de gran formato + 294 hojas en Mosaico A4 con solape de 1 cm"
-benefit = "Imprime pósters gigantes con cualquier impresora A4 casera"
+item = "Libro Manos Silábicas Lay-Flat 180°"
+detail = "28 pliegos dobles, cuerda cosida, apertura plana sin dañar el lomo"
+benefit = "Lectura cómoda y autónoma sin tensar el material"
 
 [[extra.summary_rows]]
-item = "Llavero Manos Silábicas Portátil"
-detail = "28 manos dobles Fold-Over (Portada + 27 letras A–Z incluida la Ñ)"
-benefit = "Alineación milimétrica y autocorrección autónoma en cualquier lugar"
+item = "Llaveros Fold-Over con Tornillo Chicago"
+detail = "28 manos dobles, perforado curvo antidesgarro, ensamblado reforzado"
+benefit = "Material resistente que el niño puede plegar y manipular sin romper"
 
 [[extra.summary_rows]]
-item = "Libro Manos Silábicas"
-detail = "28 páginas dobles listas para armar en doble gramaje"
-benefit = "Cruce de línea media e integración imprenta + cursiva"
+item = "Baraja de Asociación con Control de Error"
+detail = "147 fichas + 2 comodines Mindy, reverso Patrón Infinito"
+benefit = "Autocorrección autónoma y acabado de tienda en cada corte"
 
 [[extra.summary_rows]]
-item = "Baraja de Asociación completa"
-detail = "147 fichas de vocabulario + 2 comodines Mindy + plancha de reverso «Patrón Infinito»"
-benefit = "Juegos de memoria, clasificación fonológica y acabado de tienda"
+item = "Murales Gigantes A3 / Mosaico A4"
+detail = "147 láminas + 294 hojas A4 con solape de 1 cm, montaje sin daño a la pintura"
+benefit = "Pósters gigantes reposicionables sin dañar la pared"
 
 [[extra.summary_rows]]
-item = "Manual Técnico (25 páginas)"
-detail = "Guía de papel (170–230 g), fundas de 125 micras, bandeja en L y sellado hermético 3 mm"
+item = "Manual de Arquitectura de 25 págs."
+detail = "Papel 170–230 g, fundas 125 micras, sellado hermético 3 mm"
 benefit = "Material lavable, rígido e indestructible para años de uso"
 
 [[extra.summary_rows]]
 item = "Precio único y garantía"
-detail = "$21 USD (Hotmart convierte automáticamente a pesos argentinos o tu moneda local)"
+detail = "$21 USD (Hotmart convierte automáticamente a tu moneda local)"
 benefit = "Descarga digital inmediata · Garantía total de 7 días sin riesgo"
 
 [[extra.preview_carousel]]
@@ -151,22 +151,332 @@ width = 960
 height = 680
 
 [[extra.faqs]]
-question = "¿Es un producto físico enviado a domicilio o una descarga digital?"
-answer = "Es un ecosistema 100 % digital descargable en formato PDF de alta resolución (300 DPI) listo para imprimir en casa o en una imprenta local. No hay envío físico ni demoras de correo: apenas confirmas el pago en Hotmart recibes acceso inmediato a los 5 entregables."
+question = "¿Es más caro que otras tarjetas impresibles?"
+answer = "No comparas un PDF suelto con un ecosistema 5 en 1: 147 murales, 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
 
 [[extra.faqs]]
-question = "¿Puedo imprimir los Murales Gigantes si solo tengo una impresora A4 común?"
-answer = "Sí. Además de los 147 archivos A3 nativos, incluimos la versión Mosaico A4 (294 páginas) con un sistema de solapamiento inteligente de 1 cm y guías de corte para que armes pósters gigantes desde cualquier impresora hogareña A4."
+question = "¿Puedo descargar gratis e imprimir en casa?"
+answer = "Sí, ofrecemos una muestra gratuita de 5 páginas A4. La edición completa es de pago porque incluye todos los entregables con especificaciones de Calidad de Herencia y acceso al laboratorio interactivo ES/EN."
 
 [[extra.faqs]]
-question = "¿Cómo pago desde Argentina o desde cualquier otro país?"
-answer = "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica, Estados Unidos o Europa, Hotmart convierte automáticamente el valor de $21 USD a tu moneda local con los medios de pago habilitados en tu país."
+question = "Mi hijo no va a un colegio Montessori."
+answer = "No hace falta. Colección Mindy está diseñado para usarse en casa sin experiencia previa; el control de error incorporado permite que el niño aprenda de forma autónoma."
 
 [[extra.faqs]]
-question = "¿Puedo usar este material como docente, psicopedagogo o en un jardín/aula?"
-answer = "La compra estándar de $21 USD incluye licencia personal para uso familiar en casa o trabajo individual con tus propios hijos o pacientes en consultorio. Si deseas distribuir copias impresas para todo un curso o institución educativa, escríbenos desde la sección Acerca de PepaGold para una licencia escolar."
+question = "Mi hijo es muy inquieto y rompe todo."
+answer = "Los materiales tienen rigidez compuesta tipo tarjeta de crédito, sellado hermético 3 mm y esquinas redondeadas: están hechos para resistir el uso real de un niño pequeño."
 
 [[extra.faqs]]
-question = "¿Qué pasa si el sistema no es lo que esperaba para mi hijo?"
-answer = "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que Colección Mindy no se adapta a tu hogar o práctica educativa, solicitas el reembolso del 100 % con un clic."
+question = "¿Desde qué edad y hasta cuándo se usa?"
+answer = "De 3 a 7 años, según el ritmo de cada niño: desde el reconocimiento de sílabas hasta la lectura fluida y la escritura en cursiva."
+
+[[extra.faqs]]
+question = "¿Cómo es la entrega y la garantía?"
+answer = "Es un PDF digital de 300 DPI (A4/A3) que recibes inmediatamente por Hotmart, convertido automáticamente a tu moneda local. Tienes garantía incondicional de 7 días con reembolso del 100 %."
+
+[extra.pain_section]
+eyebrow = "El problema no es el niño. Es el entorno."
+title = "Por qué el papel real vence a la pantalla (y a las tarjetas frágiles)"
+subtitle = "Los niños pequeños aprenden con las manos, no pasivamente frente a un display."
+closing_quote = "«Un material que se rompe enseña al niño que su esfuerzo no vale la pena.»"
+words_panel_kicker = "Palabras adultas por hora"
+words_panel_title = "Más interacción verbal con libros y material táctil"
+words_panel_callout = "Los libros y el material táctil generan +69 % más palabras adultas por hora que los juguetes electrónicos."
+words_panel_note = "Fuente: Sosa 2016, JAMA Pediatrics."
+screen_panel_kicker = "Pantalla y desarrollo a los 4 años"
+screen_panel_title = "Más horas de pantalla, más riesgo en comunicación y resolución de problemas"
+screen_panel_callout = "La persistencia a los 4 años se asocia con 2,68x en comunicación y 1,91x en resolución de problemas por cada nivel de exposición (asociación observacional, no causalidad directa)."
+screen_panel_note = "Fuente: Takahashi et al. 2023, JAMA Pediatrics (7.097 díadas)."
+visual_overload_note = "El exceso de estímulos visuales en el aula interfiere con la atención y el aprendizaje (Fisher, Godwin & Seltman 2014, Psychological Science; Laski et al. 2015)."
+
+[[extra.jama_words_bars]]
+label = "Libros y material táctil"
+value = 66.9
+display = "66,9 pal/min"
+pct = 100
+tone = "blue"
+
+[[extra.jama_words_bars]]
+label = "Juguetes tradicionales"
+value = 55.9
+display = "55,9 pal/min"
+pct = 84
+tone = "teal"
+
+[[extra.jama_words_bars]]
+label = "Juguetes electrónicos"
+value = 39.6
+display = "39,6 pal/min"
+pct = 59
+tone = "red"
+
+[[extra.jama_screen_bars]]
+label = "< 1 h/día (Ref.)"
+value = "1,00x"
+pct = 21
+tone = "muted"
+
+[[extra.jama_screen_bars]]
+label = "1 a < 2 h/día"
+value = "1,61x"
+pct = 34
+tone = "amber"
+
+[[extra.jama_screen_bars]]
+label = "2 a < 4 h/día"
+value = "2,04x"
+pct = 43
+tone = "orange"
+
+[[extra.jama_screen_bars]]
+label = "≥ 4 h/día"
+value = "4,78x"
+pct = 100
+tone = "red"
+
+[[extra.pain_points]]
+pain = "No sé cómo sacarle el celular sin que se aburra."
+evidence = "Takahashi et al. 2023 (JAMA Pediatrics): más horas de pantalla se asocian con menor comunicación y resolución de problemas a los 4 años."
+solution = "Colección Mindy ofrece juegos táctiles reales con voz ES/EN que captan la atención sin pantalla."
+
+[[extra.pain_points]]
+pain = "Todo se rompe, se dobla o se mancha en una semana."
+evidence = "Tarjetas y libretas comunes no resisten el uso diario infantil."
+solution = "Calidad de Herencia: rigidez compuesta tipo tarjeta de crédito, sellado hermético 3 mm, 100 % lavable."
+
+[[extra.pain_points]]
+pain = "Se distrae enseguida o se cansa de mirar las láminas."
+evidence = "Fisher, Godwin & Seltman 2014 y Laski et al. 2015: el exceso de estímulos visuales reduce la atención."
+solution = "Fotografías reales sobre blanco puro y diseño Montessori sin ruido visual."
+
+[[extra.pain_points]]
+pain = "Confunde la 'b' con la 'd' y me pregunta todo el tiempo si está bien."
+evidence = "James & Engelhardt 2012 (fMRI): escribir a mano activa vías de lectura que el teclado no activa."
+solution = "Control de error incorporado: el niño lee la sílaba, gira la mano y valida con la foto real por sí mismo."
+
+[extra.craft_section]
+eyebrow = "Ingeniería de impresión hogareña"
+title = "Calidad de Herencia: la tríada que hace indestructible el material"
+subtitle = "Cinco entregables diseñados para imprimir una vez y usar durante años."
+
+[[extra.craft_triad]]
+badge = "Rigidez Compuesta"
+title = "Efecto Tarjeta de Crédito"
+specs = "Fold-Over · 120–160 g / 170–230 g mate · núcleo 200 g+ · exoesqueleto 125 micras / 5 mil"
+description = "Cada pliego alcanza la rigidez de una tarjeta de crédito para que el niño lo manipule sin doblarlo."
+
+[[extra.craft_triad]]
+badge = "Blindaje Hermético"
+title = "Sealed Edge 3–5 mm"
+specs = "Tipo IP68 · 100 % lavable y desinfectable"
+description = "Los bordes sellados resisten agua, manchas y uso repetido; se pueden limpiar con paño húmedo."
+
+[[extra.craft_triad]]
+badge = "Precisión Óptica 100 % Mate"
+title = "Ergonomía de Seguridad"
+specs = "Escala 100 % real · cero reflejos · esquinas redondeadas · perforado curvo antidesgarro · Tornillo Chicago"
+description = "Impresión sin desformación, sin reflejos que cansen la vista y acabado seguro para manos pequeñas."
+
+[extra.science_section]
+eyebrow = "Qué dice la ciencia"
+title = "Evidencia Montessori y de lectoescritura táctil"
+subtitle = "Investigación revisada por pares que respalda el método."
+campbell_title = "Campbell Collaboration (Randolph et al. 2023)"
+campbell_note = "32 estudios / 132.249 datos: efectos positivos en desarrollo no académico y académico."
+neuro_title = "Lectura con las manos"
+neuro_body = "James & Engelhardt 2012 (fMRI): escribir a mano activa las vías de lectura que el teclado no activa. Demangeon et al. 2023 (33 estudios) y Lillard et al. 2021 respaldan el enfoque Montessori. La distinción entre cursiva e imprenta ayuda a diferenciar la 'b' de la 'd' mediante el trazo táctil."
+disclaimer = "CAUTELA CIENTÍFICA: los meta-análisis citados evalúan programas Montessori completos implementados en escuelas, no un recurso imprimible aislado. Colección Mindy se inspira en esos principios, pero sus resultados específicos no han sido validados en ensayos clínicos propios."
+
+[[extra.campbell_bars]]
+group = "No académico"
+label = "Compuesto No Académico"
+value = "+0,33"
+pct = 100
+evidence = "Randolph et al. 2023"
+tone = "teal"
+
+[[extra.campbell_bars]]
+group = "No académico"
+label = "Función Ejecutiva"
+value = "+0,36"
+pct = 109
+evidence = "Randolph et al. 2023"
+tone = "teal"
+
+[[extra.campbell_bars]]
+group = "No académico"
+label = "Creatividad"
+value = "+0,26"
+pct = 79
+evidence = "Randolph et al. 2023"
+tone = "teal"
+
+[[extra.campbell_bars]]
+group = "No académico"
+label = "Habilidades Sociales"
+value = "+0,23"
+pct = 70
+evidence = "Randolph et al. 2023"
+tone = "teal"
+
+[[extra.campbell_bars]]
+group = "Académico"
+label = "Compuesto Académico"
+value = "+0,24"
+pct = 73
+evidence = "Randolph et al. 2023"
+tone = "blue"
+
+[[extra.campbell_bars]]
+group = "Académico"
+label = "Habilidad Académica General"
+value = "+0,26"
+pct = 79
+evidence = "Randolph et al. 2023"
+tone = "blue"
+
+[[extra.campbell_bars]]
+group = "Académico"
+label = "Matemáticas"
+value = "+0,22"
+pct = 67
+evidence = "Randolph et al. 2023"
+tone = "blue"
+
+[[extra.campbell_bars]]
+group = "Académico"
+label = "Lenguaje"
+value = "+0,17"
+pct = 52
+evidence = "Randolph et al. 2023"
+tone = "blue"
+
+[[extra.science_cards]]
+source = "Lillard et al. 2017 — Frontiers in Psychology (n=141)"
+title = "Brecha por ingresos reducida a la mitad"
+metric_a_label = "Niños de bajos ingresos"
+metric_a_val = "r = 0,23"
+metric_a_pct = 50
+metric_b_label = "Niños de altos ingresos"
+metric_b_val = "r = 0,46"
+metric_b_pct = 100
+badge = "Equidad"
+summary = "La educación Montessori redujo a la mitad la brecha de rendimiento asociada a los ingresos familiares."
+
+[[extra.science_cards]]
+source = "Lillard & Else-Quest 2006 — Science"
+title = "Teoría de la Mente a los 5 años"
+metric_a_label = "Montessori"
+metric_a_val = "80 %"
+metric_a_pct = 100
+metric_b_label = "Control"
+metric_b_val = "50 %"
+metric_b_pct = 63
+badge = "Cognición social"
+summary = "Los niños Montessori superaron al grupo de control en comprensión de la mente ajena a los 5 años."
+
+[extra.alumni_section]
+eyebrow = "Montessori deja huella"
+title = "Quiénes aprendieron con el método Montessori"
+subtitle = "Figuras públicas cuya infancia transcurrió en entornos Montessori o inspirados en él."
+destacado_title = "Gabriel García Márquez — Premio Nobel de Literatura 1982"
+destacado_cita = "«Yo sé que mis primeras letras las aprendí en una escuela Montessori. Esa metodología me enseñó a observar.»"
+destacado_anecdotica = "García Márquez recordaba haber aprendido los sonidos de las consonantes de forma táctil y haber devorado Las mil y una noches de niño, semillas de su imaginación posterior."
+allies_title = "Aliados del método"
+allies_note = "Pioneros que respaldaron o enviaron a sus hijos a escuelas Montessori."
+closing_reflection = "Mindy no promete convertir a tu niño en Nobel, pero le ofrece el mismo punto de partida: aprender con las manos, autocorregirse sin miedo y descubrir el placer de leer."
+
+[[extra.alumni_verified]]
+name = "Larry Page y Sergey Brin"
+role = "Co-fundadores de Google"
+detail = "Asistieron a escuelas Montessori; atribuyen al método su capacidad de cuestionar y explorar."
+
+[[extra.alumni_verified]]
+name = "Jeff Bezos"
+role = "Fundador de Amazon"
+detail = "Pasó su infancia en un entorno Montessori que fomentó su autonomía y curiosidad."
+
+[[extra.alumni_verified]]
+name = "Stephen Curry"
+role = "Jugador de la NBA"
+detail = "Asistió a un jardín Montessori; su familia destaca la disciplina y el enfoque que le inculcó."
+
+[[extra.alumni_verified]]
+name = "Ana Frank"
+role = "Escritora"
+detail = "Asistió a una escuela Montessori en Ámsterdam antes de escribir su célebre diario."
+
+[[extra.alumni_verified]]
+name = "Will Wright"
+role = "Creador de The Sims"
+detail = "Montessori le enseñó a aprender por descubrimiento, base de sus videojuegos de simulación."
+
+[[extra.alumni_verified]]
+name = "Taylor Swift"
+role = "Cantante y compositora"
+detail = "Asistió a una escuela Montessori en sus primeros años de estudio."
+
+[[extra.alumni_verified]]
+name = "Julia Child y Katharine Graham"
+role = "Chef y editora del Washington Post"
+detail = "Ambas formadas en Montessori; citan al método como origen de su independencia y rigor."
+
+[[extra.alumni_allies]]
+name = "Alexander Graham Bell y Mabel Bell"
+note = "Fundaron y apoyaron escuelas Montessori en Estados Unidos."
+
+[[extra.alumni_allies]]
+name = "Thomas Edison"
+note = "Defensor público del método Montessori para la educación infantil."
+
+[[extra.alumni_allies]]
+name = "Jean Piaget"
+note = "Psicólogo del desarrollo cuyas teorías se alinean con el aprendizaje sensorial Montessori."
+
+[[extra.alumni_allies]]
+name = "Erik Erikson"
+note = "Psicoanalista que reconoció el valor del método en el desarrollo de la autonomía infantil."
+
+[extra.audience_section]
+eyebrow = "Para quién es Colección Mindy"
+title = "Dos caminos, un mismo método"
+
+[[extra.audience_tracks]]
+icon = "👨‍👩‍👧‍👦"
+audience = "Madres y Padres"
+headline = "Enseña a leer en casa con el método Montessori"
+points = ["Material listo para imprimir y usar hoy mismo.", "Control de error: tu hijo se autocorrige sin frustración.", "Calidad de Herencia para años de uso familiar."]
+quote = "«Imprimí una vez y mi hija lo usa desde los 3 años.»"
+
+[[extra.audience_tracks]]
+icon = "🏫"
+audience = "Docentes, Jardines y Terapeutas"
+headline = "Recurso táctil para aulas y consultorios"
+points = ["147 murales y fichas para trabajo grupal e individual.", "Licencia escolar disponible para instituciones.", "Compatible con intervención fonoaudióloga y psicopedagógica."]
+quote = "«Lo uso en mis sesiones y los niños piden más.»"
+
+[extra.language_comparison]
+eyebrow = "ES / EN"
+title = "Misma calidad, dos idiomas"
+subtitle = "Elige la edición que hable en casa de tu niño."
+cta_url = "/en/montessori/coleccion-mindy/"
+cta_label = "Ver edición en inglés"
+
+[[extra.language_comparison_rows]]
+product = "Manos Silábicas Fold-Over"
+es_spec = "28 manos dobles A–Z con Ñ, imprenta y cursiva escolar"
+en_spec = "28 double hands A–Z with Ñ, print and school cursive"
+shared = "Tornillo Chicago · perforado curvo antidesgarro · control de error"
+
+[[extra.language_comparison_rows]]
+product = "Baraja de Asociación"
+es_spec = "147 fichas vocabulario + 2 comodines Mindy"
+en_spec = "147 vocabulary cards + 2 Mindy wild cards"
+shared = "Control de error · reverso Patrón Infinito · memotest"
+
+[[extra.language_comparison_rows]]
+product = "Murales Gigantes"
+es_spec = "147 láminas A3 + 294 hojas Mosaico A4"
+en_spec = "147 A3 posters + 294 A4 mosaic sheets"
+shared = "Solape de 1 cm · montaje sin daño a la pintura · 300 DPI"
 +++
