@@ -15,7 +15,7 @@
           <span class="ms-campbell-kicker">{{ section.extra.science_section.campbell_title }}</span>
           <p class="ms-campbell-note">{{ section.extra.science_section.campbell_note }}</p>
         </div>
-        {% set _groups = ["No académico", "Académico"] %}
+        {% set _groups = ["Non-academic", "Academic"] if _lang == "en" else ["No académico", "Académico"] %}
         {% for _group in _groups %}
           <div class="ms-campbell-group">
             <h4 class="ms-campbell-group-title">{{ _group }}</h4>

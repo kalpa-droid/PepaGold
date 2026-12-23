@@ -700,10 +700,10 @@
               "name": "José Ramiro Burgos"
             },
             "bookFormat": "https://schema.org/EBook",
-            "description": "Mindy Phonics Collection is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
+            "description": "Mindy Collection (English Phonics Edition) is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
             "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
             "inLanguage": "en-US",
-            "name": "Mindy Phonics Collection — English Montessori Reading Ecosystem",
+            "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
             "numberOfPages": 350,
             "publisher": {
               "@type": "Organization",
@@ -718,9 +718,9 @@
               "@type": "Brand",
               "name": "Editorial Kalpagráfica"
             },
-            "description": "Mindy Phonics Collection is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
+            "description": "Mindy Collection (English Phonics Edition) is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
             "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
-            "name": "Mindy Phonics Collection — English Montessori Reading Ecosystem",
+            "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
             "offers": [
               {
                 "@type": "Offer",
@@ -755,7 +755,7 @@
               {
                 "@type": "ListItem",
                 "item": "https://pepagold.blog/en/montessori/coleccion-mindy/",
-                "name": "Mindy Phonics Collection — English Montessori Reading Ecosystem",
+                "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
                 "position": 3
               }
             ]
@@ -829,7 +829,7 @@
         "slug": "coleccion-mindy",
         "stories": [],
         "subtitle": "Montessori Phonics Engineering: Decodable Reading & Sound-Wall Fluency",
-        "title": "Mindy Phonics Collection — English Montessori Reading Ecosystem",
+        "title": "Mindy Collection — Native English Montessori Phonics Ecosystem",
         "tropes": null,
         "universe": "montessori",
         "url": "/en/montessori/coleccion-mindy/",
@@ -2565,10 +2565,10 @@
                   "name": "José Ramiro Burgos"
                 },
                 "bookFormat": "https://schema.org/EBook",
-                "description": "Mindy Phonics Collection is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
+                "description": "Mindy Collection (English Phonics Edition) is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
                 "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
                 "inLanguage": "en-US",
-                "name": "Mindy Phonics Collection — English Montessori Reading Ecosystem",
+                "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
                 "numberOfPages": 350,
                 "publisher": {
                   "@type": "Organization",
@@ -2583,9 +2583,9 @@
                   "@type": "Brand",
                   "name": "Editorial Kalpagráfica"
                 },
-                "description": "Mindy Phonics Collection is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
+                "description": "Mindy Collection (English Phonics Edition) is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
                 "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
-                "name": "Mindy Phonics Collection — English Montessori Reading Ecosystem",
+                "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
                 "offers": [
                   {
                     "@type": "Offer",
@@ -2620,7 +2620,7 @@
                   {
                     "@type": "ListItem",
                     "item": "https://pepagold.blog/en/montessori/coleccion-mindy/",
-                    "name": "Mindy Phonics Collection — English Montessori Reading Ecosystem",
+                    "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
                     "position": 3
                   }
                 ]
@@ -2694,7 +2694,7 @@
             "slug": "coleccion-mindy",
             "stories": [],
             "subtitle": "Montessori Phonics Engineering: Decodable Reading & Sound-Wall Fluency",
-            "title": "Mindy Phonics Collection — English Montessori Reading Ecosystem",
+            "title": "Mindy Collection — Native English Montessori Phonics Ecosystem",
             "tropes": null,
             "universe": "montessori",
             "url": "/en/montessori/coleccion-mindy/",

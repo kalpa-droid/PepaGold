@@ -1,5 +1,5 @@
 +++
-title = "Mindy Phonics Collection — English Montessori Reading Ecosystem"
+title = "Mindy Collection — Native English Montessori Phonics Ecosystem"
 description = "5-in-1 Printable English Montessori Phonics System (Ages 3–7): 30 Fold-Over Phonics Hands (Pink/Blue/Green Series), 30-Spread Lay-Flat Book, 30 Sound-Wall Anchor Posters + Mosaic, 140-Card Phonics Deck with Heart Words & Infinite Pattern back, and 25-page Craft Manual. $21 USD via Hotmart · 7-day guarantee."
 template = "book_checkout.html"
 sort_by = "weight"
@@ -36,7 +36,7 @@ hero_value_title = "Print at home materials with credit-card rigidity and heirlo
 hero_value_body = "Every sheet is engineered at true 100 % scale for credit-card-style composite rigidity, waterproof sealed edges, and glare-free matte optical precision. Print once, use for years."
 closing_headline = "Turn paper into tactile phonics of Heirloom Quality today."
 author_quote = "Mindy Phonics Collection unites Montessori neuroscience, real isolated photography, and zero-error printing geometry so children read with their hands, self-correct without fear, and build lasting English reading fluency."
-ai_summary = "Mindy Phonics Collection is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual."
+ai_summary = "Mindy Collection (English Phonics Edition) is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual."
 inside_preview_images = ["/img/coleccion-mindy/shared/sample-01-llavero.webp", "/img/coleccion-mindy/shared/sample-02-libro.webp", "/img/coleccion-mindy/shared/sample-03-mural-mosaico.webp", "/img/coleccion-mindy/shared/sample-04-baraja.webp", "/img/coleccion-mindy/shared/sample-05-manual.webp"]
 sections_enabled = ["hero", "look_inside", "value_stack", "pillars", "author_guarantee", "sticky_cta"]
 quick_pills = ["🖐️ 30 Fold-Over Hands", "📖 30-Spread Lay-Flat Book", "🖼️ 30 Sound-Wall Posters", "🃏 140 Cards + Infinite Back", "📘 25-p. Craft Manual"]
@@ -168,45 +168,45 @@ visual_overload_note = "Excessive visual stimulation in the classroom interferes
 [[extra.jama_words_bars]]
 label = "Books and tactile material"
 value = 66.9
-display = "66,9 words/min"
+display = "66.9 words/min"
 pct = 100
 tone = "blue"
 
 [[extra.jama_words_bars]]
 label = "Traditional toys"
 value = 55.9
-display = "55,9 words/min"
+display = "55.9 words/min"
 pct = 84
 tone = "teal"
 
 [[extra.jama_words_bars]]
 label = "Electronic toys"
 value = 39.6
-display = "39,6 words/min"
+display = "39.6 words/min"
 pct = 59
 tone = "red"
 
 [[extra.jama_screen_bars]]
 label = "< 1 hour/day (Ref.)"
-value = "1,00x"
+value = "1.00x"
 pct = 21
 tone = "muted"
 
 [[extra.jama_screen_bars]]
 label = "1 to < 2 hours/day"
-value = "1,61x"
+value = "1.61x"
 pct = 34
 tone = "amber"
 
 [[extra.jama_screen_bars]]
 label = "2 to < 4 hours/day"
-value = "2,04x"
+value = "2.04x"
 pct = 43
 tone = "orange"
 
 [[extra.jama_screen_bars]]
 label = "≥ 4 hours/day"
-value = "4,78x"
+value = "4.78x"
 pct = 100
 tone = "red"
 
@@ -266,7 +266,7 @@ disclaimer = "SCIENTIFIC CAUTION: the meta-analyses cited evaluate complete Mont
 [[extra.campbell_bars]]
 group = "Non-academic"
 label = "Composite Non-academic"
-value = "+0,33"
+value = '+0.33 '
 pct = 100
 evidence = "Randolph et al. 2023"
 tone = "teal"
@@ -274,7 +274,7 @@ tone = "teal"
 [[extra.campbell_bars]]
 group = "Non-academic"
 label = "Executive Function"
-value = "+0,36"
+value = '+0.36 '
 pct = 109
 evidence = "Randolph et al. 2023"
 tone = "teal"
@@ -282,7 +282,7 @@ tone = "teal"
 [[extra.campbell_bars]]
 group = "Non-academic"
 label = "Creativity"
-value = "+0,26"
+value = '+0.26 '
 pct = 79
 evidence = "Randolph et al. 2023"
 tone = "teal"
@@ -290,7 +290,7 @@ tone = "teal"
 [[extra.campbell_bars]]
 group = "Non-academic"
 label = "Social Skills"
-value = "+0,23"
+value = '+0.23 '
 pct = 70
 evidence = "Randolph et al. 2023"
 tone = "teal"
@@ -298,7 +298,7 @@ tone = "teal"
 [[extra.campbell_bars]]
 group = "Academic"
 label = "Composite Academic"
-value = "+0,24"
+value = '+0.24 '
 pct = 73
 evidence = "Randolph et al. 2023"
 tone = "blue"
@@ -306,7 +306,7 @@ tone = "blue"
 [[extra.campbell_bars]]
 group = "Academic"
 label = "General Academic Ability"
-value = "+0,26"
+value = '+0.26 '
 pct = 79
 evidence = "Randolph et al. 2023"
 tone = "blue"
@@ -314,7 +314,7 @@ tone = "blue"
 [[extra.campbell_bars]]
 group = "Academic"
 label = "Mathematics"
-value = "+0,22"
+value = '+0.22 '
 pct = 67
 evidence = "Randolph et al. 2023"
 tone = "blue"
@@ -322,7 +322,7 @@ tone = "blue"
 [[extra.campbell_bars]]
 group = "Academic"
 label = "Language"
-value = "+0,17"
+value = '+0.17 '
 pct = 52
 evidence = "Randolph et al. 2023"
 tone = "blue"
