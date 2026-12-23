@@ -44,13 +44,13 @@ Total de cuentos (ES+EN): 28
 
 - coleccion-mindy
   Category: montessori
-  Title: Mindy Collection — Spanish Montessori Tactile Reading System
+  Title: Mindy Phonics Collection — English Montessori Reading Ecosystem
   Author: José Ramiro Burgos
   Price USD: $21.00
   Book URL: https://pepagold.blog/en/montessori/coleccion-mindy/
   URL Hotmart: https://pay.hotmart.com/N103590503V
   Stories: 0
-  Summary: Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.
+  Summary: Mindy Phonics Collection is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.
 
 - el-regalo-de-la-vida
   Category: infantil
