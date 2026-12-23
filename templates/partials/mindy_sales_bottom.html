@@ -1,0 +1,180 @@
+<!-- ===== MINDY SALES BOTTOM (después de Pilares, antes de Autor / Garantía / FAQs) ===== -->
+
+{% if section.extra.science_section %}
+  <section class="ms-science" id="evidencia-montessori">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow ms-science-eyebrow">{{ section.extra.science_section.eyebrow }}</span>
+        <h2 class="ms-science-title">{{ section.extra.science_section.title }}</h2>
+        <p class="ms-science-subtitle">{{ section.extra.science_section.subtitle }}</p>
+      </div>
+
+      <!-- Campbell Collaboration panel con barras horizontales por grupo -->
+      <div class="ms-campbell-panel">
+        <div class="ms-campbell-head">
+          <span class="ms-campbell-kicker">{{ section.extra.science_section.campbell_title }}</span>
+          <p class="ms-campbell-note">{{ section.extra.science_section.campbell_note }}</p>
+        </div>
+        {% set _groups = ["No académico", "Académico"] %}
+        {% for _group in _groups %}
+          <div class="ms-campbell-group">
+            <h4 class="ms-campbell-group-title">{{ _group }}</h4>
+            <div class="ms-campbell-chart">
+              {% for bar in section.extra.campbell_bars %}
+                {% if bar.group == _group %}
+                  <div class="ms-campbell-bar ms-campbell-bar--{{ bar.tone }}" style="width: {{ bar.pct }}%">
+                    <span class="ms-campbell-label">{{ bar.label }}</span>
+                    <span class="ms-campbell-value">{{ bar.value }}</span>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- 2 tarjetas Lillard (2017 y 2006) -->
+      <div class="ms-science-cards">
+        {% for card in section.extra.science_cards %}
+          <article class="ms-science-card">
+            <span class="ms-science-source">{{ card.source }}</span>
+            <h3 class="ms-science-card-title">{{ card.title }}</h3>
+            <div class="ms-science-metrics">
+              <div class="ms-science-metric">
+                <span class="ms-science-metric-label">{{ card.metric_a_label }}</span>
+                <span class="ms-science-metric-val">{{ card.metric_a_val }}</span>
+                <div class="ms-science-bar" style="width: {{ card.metric_a_pct }}%"></div>
+              </div>
+              <div class="ms-science-metric">
+                <span class="ms-science-metric-label">{{ card.metric_b_label }}</span>
+                <span class="ms-science-metric-val">{{ card.metric_b_val }}</span>
+                <div class="ms-science-bar" style="width: {{ card.metric_b_pct }}%"></div>
+              </div>
+            </div>
+            <span class="ms-science-badge">{{ card.badge }}</span>
+            <p class="ms-science-summary">{{ card.summary }}</p>
+          </article>
+        {% endfor %}
+      </div>
+
+      <!-- Caja neurociencia -->
+      <div class="ms-neuro-box">
+        <h4 class="ms-neuro-title">{{ section.extra.science_section.neuro_title }}</h4>
+        <p class="ms-neuro-body">{{ section.extra.science_section.neuro_body }}</p>
+      </div>
+
+      <!-- Caja disclaimer obligatorio -->
+      <div class="ms-disclaimer-box">
+        <p class="ms-disclaimer-text">{{ section.extra.science_section.disclaimer }}</p>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% if section.extra.alumni_section %}
+  <section class="ms-alumni" id="mentes-montessori">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow ms-alumni-eyebrow">{{ section.extra.alumni_section.eyebrow }}</span>
+        <h2 class="ms-alumni-title">{{ section.extra.alumni_section.title }}</h2>
+        <p class="ms-alumni-subtitle">{{ section.extra.alumni_section.subtitle }}</p>
+      </div>
+
+      <!-- Destacado Gabriel García Márquez -->
+      <article class="ms-destacado-card">
+        <h3 class="ms-destacado-title">{{ section.extra.alumni_section.destacado_title }}</h3>
+        <blockquote class="ms-destacado-cita">{{ section.extra.alumni_section.destacado_cita }}</blockquote>
+        <p class="ms-destacado-anecdotica">{{ section.extra.alumni_section.destacado_anecdotica }}</p>
+      </article>
+
+      <!-- Mosaico 7 tarjetas verificadas -->
+      <div class="ms-alumni-mosaic">
+        {% for a in section.extra.alumni_verified %}
+          <article class="ms-alumni-card">
+            <h4 class="ms-alumni-name">{{ a.name }}</h4>
+            <p class="ms-alumni-role">{{ a.role }}</p>
+            <p class="ms-alumni-detail">{{ a.detail }}</p>
+          </article>
+        {% endfor %}
+      </div>
+
+      <!-- Caja Aliados Históricos -->
+      <div class="ms-allies-box">
+        <h4 class="ms-allies-title">{{ section.extra.alumni_section.allies_title }}</h4>
+        <p class="ms-allies-note">{{ section.extra.alumni_section.allies_note }}</p>
+        <div class="ms-allies-list">
+          {% for al in section.extra.alumni_allies %}
+            <div class="ms-ally-card">
+              <span class="ms-ally-name">{{ al.name }}</span>
+              <span class="ms-ally-note">{{ al.note }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Reflexión final -->
+      <p class="ms-alumni-closing">{{ section.extra.alumni_section.closing_reflection }}</p>
+    </div>
+  </section>
+{% endif %}
+
+{% if section.extra.audience_section %}
+  <section class="ms-audience" id="familias-y-docentes">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow ms-audience-eyebrow">{{ section.extra.audience_section.eyebrow }}</span>
+        <h2 class="ms-audience-title">{{ section.extra.audience_section.title }}</h2>
+      </div>
+      <div class="ms-audience-grid">
+        {% for track in section.extra.audience_tracks %}
+          <article class="ms-track-card">
+            <span class="ms-track-icon">{{ track.icon }}</span>
+            <h3 class="ms-track-audience">{{ track.audience }}</h3>
+            <h4 class="ms-track-headline">{{ track.headline }}</h4>
+            <ul class="ms-points">
+              {% for p in track.points %}
+                <li class="ms-point">{{ p }}</li>
+              {% endfor %}
+            </ul>
+            <p class="ms-track-quote">“{{ track.quote }}”</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% if _lang == "es" and section.extra.language_comparison %}
+  <section class="ms-lang" id="es-vs-en">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow ms-lang-eyebrow">{{ section.extra.language_comparison.eyebrow }}</span>
+        <h2 class="ms-lang-title">{{ section.extra.language_comparison.title }}</h2>
+        <p class="ms-lang-subtitle">{{ section.extra.language_comparison.subtitle }}</p>
+      </div>
+      <div class="ck-table-wrap ms-lang-table-wrap">
+        <table class="ck-table ms-lang-table">
+          <thead>
+            <tr>
+              <th>{% if _lang == "en" %}Product{% else %}Producto{% endif %}</th>
+              <th>{% if _lang == "en" %}ES{% else %}ES{% endif %}</th>
+              <th>{% if _lang == "en" %}EN{% else %}EN{% endif %}</th>
+              <th>{% if _lang == "en" %}Shared{% else %}Compartido{% endif %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in section.extra.language_comparison_rows %}
+              <tr class="ms-lang-row">
+                <td class="ms-lang-cell">{{ row.product }}</td>
+                <td class="ms-lang-cell">{{ row.es_spec }}</td>
+                <td class="ms-lang-cell">{{ row.en_spec }}</td>
+                <td class="ms-lang-cell">{{ row.shared }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="ms-lang-cta"><a href="{{ section.extra.language_comparison.cta_url }}" class="btn-solid btn-sm">{{ section.extra.language_comparison.cta_label }}</a></p>
+    </div>
+  </section>
+{% endif %}
