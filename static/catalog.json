@@ -95,41 +95,49 @@
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Es un ecosistema 100 % digital descargable en formato PDF de alta resolución (300 DPI) listo para imprimir en casa o en una imprenta local. No hay envío físico ni demoras de correo: apenas confirmas el pago en Hotmart recibes acceso inmediato a los 5 entregables."
+                "text": "No comparas un PDF suelto con un ecosistema 5 en 1: 147 murales, 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
               },
-              "name": "¿Es un producto físico enviado a domicilio o una descarga digital?"
+              "name": "¿Es más caro que otras tarjetas impresibles?"
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Sí. Además de los 147 archivos A3 nativos, incluimos la versión Mosaico A4 (294 páginas) con un sistema de solapamiento inteligente de 1 cm y guías de corte para que armes pósters gigantes desde cualquier impresora hogareña A4."
+                "text": "Sí, ofrecemos una muestra gratuita de 5 páginas A4. La edición completa es de pago porque incluye todos los entregables con especificaciones de Calidad de Herencia y acceso al laboratorio interactivo ES/EN."
               },
-              "name": "¿Puedo imprimir los Murales Gigantes si solo tengo una impresora A4 común?"
+              "name": "¿Puedo descargar gratis e imprimir en casa?"
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica, Estados Unidos o Europa, Hotmart convierte automáticamente el valor de $21 USD a tu moneda local con los medios de pago habilitados en tu país."
+                "text": "No hace falta. Colección Mindy está diseñado para usarse en casa sin experiencia previa; el control de error incorporado permite que el niño aprenda de forma autónoma."
               },
-              "name": "¿Cómo pago desde Argentina o desde cualquier otro país?"
+              "name": "Mi hijo no va a un colegio Montessori."
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "La compra estándar de $21 USD incluye licencia personal para uso familiar en casa o trabajo individual con tus propios hijos o pacientes en consultorio. Si deseas distribuir copias impresas para todo un curso o institución educativa, escríbenos desde la sección Acerca de PepaGold para una licencia escolar."
+                "text": "Los materiales tienen rigidez compuesta tipo tarjeta de crédito, sellado hermético 3 mm y esquinas redondeadas: están hechos para resistir el uso real de un niño pequeño."
               },
-              "name": "¿Puedo usar este material como docente, psicopedagogo o en un jardín/aula?"
+              "name": "Mi hijo es muy inquieto y rompe todo."
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que Colección Mindy no se adapta a tu hogar o práctica educativa, solicitas el reembolso del 100 % con un clic."
+                "text": "De 3 a 7 años, según el ritmo de cada niño: desde el reconocimiento de sílabas hasta la lectura fluida y la escritura en cursiva."
               },
-              "name": "¿Qué pasa si el sistema no es lo que esperaba para mi hijo?"
+              "name": "¿Desde qué edad y hasta cuándo se usa?"
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Es un PDF digital de 300 DPI (A4/A3) que recibes inmediatamente por Hotmart, convertido automáticamente a tu moneda local. Tienes garantía incondicional de 7 días con reembolso del 100 %."
+              },
+              "name": "¿Cómo es la entrega y la garantía?"
             }
           ]
         }
@@ -672,11 +680,11 @@
         "audio_tracks_count": 0,
         "author": "José Ramiro Burgos",
         "book_id": "coleccion-mindy",
-        "collection_tag": "5-in-1 System · Spanish Montessori",
+        "collection_tag": "5-in-1 System · English Montessori Phonics",
         "cover_image": "/img/coleccion-mindy/shared/cover.webp",
         "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
         "cta_mp_ars_url": "",
-        "interactive_label": "Play 4 Free Alphabet Games (ES/EN Voice)",
+        "interactive_label": "Play 4 Free Phonics Games (ES/EN Voice)",
         "interactive_url": "/en/montessori/coleccion-mindy/practicar/",
         "json_ld": [
           {
@@ -692,10 +700,10 @@
               "name": "José Ramiro Burgos"
             },
             "bookFormat": "https://schema.org/EBook",
-            "description": "Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.",
+            "description": "Mindy Collection (English Phonics Edition) is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
             "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
             "inLanguage": "en-US",
-            "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+            "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
             "numberOfPages": 350,
             "publisher": {
               "@type": "Organization",
@@ -710,9 +718,9 @@
               "@type": "Brand",
               "name": "Editorial Kalpagráfica"
             },
-            "description": "Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.",
+            "description": "Mindy Collection (English Phonics Edition) is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
             "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
-            "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+            "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
             "offers": [
               {
                 "@type": "Offer",
@@ -747,7 +755,7 @@
               {
                 "@type": "ListItem",
                 "item": "https://pepagold.blog/en/montessori/coleccion-mindy/",
-                "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+                "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
                 "position": 3
               }
             ]
@@ -760,41 +768,49 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Mindy Collection is specifically engineered to teach Spanish reading and syllables (all 27 Spanish letters A–Z including Ñ, 147 Spanish vocabulary words, and the 25-page craft manual in Spanish). It is ideal for bilingual families, Spanish immersion schools, and parents teaching Spanish literacy alongside our bilingual ES/EN interactive web games."
+                  "text": "You are not comparing a loose PDF with a 5-in-1 ecosystem: 30 phonics hands, a 30-spread book, 30 posters, a 140-card deck, and a 25-page manual, all in Heirloom Quality, for $21 USD."
                 },
-                "name": "What language are the printable PDF materials in?"
+                "name": "Is it more expensive than other printable cards?"
               },
               {
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "It is a 100% digital high-resolution (300 DPI) printable PDF ecosystem. There is no physical shipping—immediately after completing checkout on Hotmart, you receive instant email access to download and print all 5 deliverables at home or at a local print shop."
+                  "text": "Yes, we offer a free 5-page A4 sample. The complete edition is paid because it includes all deliverables with Heirloom Quality specifications and access to the interactive ES/EN lab."
                 },
-                "name": "Is this a physical shipped box or a digital download?"
+                "name": "Can I download for free and print at home?"
               },
               {
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes! Alongside all 147 native A3 posters, you receive the 294-page A4 Mosaic edition engineered with a 1 cm smart-overlap seam so you can print and join large wall posters cleanly at home."
+                  "text": "Not necessary. Mindy Phonics is designed for home use with no prior experience; the control of error built in lets the child learn autonomously."
                 },
-                "name": "Can I print the Giant Posters on a standard home A4/Letter printer?"
+                "name": "My child does not attend a Montessori school."
               },
               {
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The standard $21 USD purchase covers personal family use at home or one-on-one tutoring/therapy sessions. For school-wide distribution or classroom sets for multiple students, please contact us via About PepaGold to arrange a classroom license."
+                  "text": "The materials have credit-card composite rigidity, a 3–5 mm sealed edge, and rounded corners: made to withstand real use by a young child."
                 },
-                "name": "Can teachers, therapists, or bilingual classrooms use this kit?"
+                "name": "My child is very restless and breaks everything."
               },
               {
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "You are backed by Hotmart's unconditional 7-day refund guarantee. Request a 100% refund directly from Hotmart within 7 days with no questions asked."
+                  "text": "Ages 3 to 7, at each child's own pace: from phoneme recognition to fluent reading and cursive writing."
                 },
-                "name": "What if it isn't the right fit for my family?"
+                "name": "From what age and until when is it used?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is a 300 DPI digital PDF (A4/A3) that you receive immediately via Hotmart, converted automatically to your local currency. You have an unconditional 7-day guarantee with a 100 % refund."
+                },
+                "name": "How is delivery and the guarantee?"
               }
             ]
           }
@@ -812,8 +828,8 @@
         "sample_download_url": "/samples/muestra-coleccion-mindy-en.pdf",
         "slug": "coleccion-mindy",
         "stories": [],
-        "subtitle": "Montessori Pedagogical Engineering: Tactile Spanish Reading & Muscle Memory",
-        "title": "Mindy Collection — Spanish Montessori Tactile Reading System",
+        "subtitle": "Montessori Phonics Engineering: Decodable Reading & Sound-Wall Fluency",
+        "title": "Mindy Collection — Native English Montessori Phonics Ecosystem",
         "tropes": null,
         "universe": "montessori",
         "url": "/en/montessori/coleccion-mindy/",
@@ -1424,41 +1440,49 @@
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Es un ecosistema 100 % digital descargable en formato PDF de alta resolución (300 DPI) listo para imprimir en casa o en una imprenta local. No hay envío físico ni demoras de correo: apenas confirmas el pago en Hotmart recibes acceso inmediato a los 5 entregables."
+                  "text": "No comparas un PDF suelto con un ecosistema 5 en 1: 147 murales, 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
                 },
-                "name": "¿Es un producto físico enviado a domicilio o una descarga digital?"
+                "name": "¿Es más caro que otras tarjetas impresibles?"
               },
               {
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Sí. Además de los 147 archivos A3 nativos, incluimos la versión Mosaico A4 (294 páginas) con un sistema de solapamiento inteligente de 1 cm y guías de corte para que armes pósters gigantes desde cualquier impresora hogareña A4."
+                  "text": "Sí, ofrecemos una muestra gratuita de 5 páginas A4. La edición completa es de pago porque incluye todos los entregables con especificaciones de Calidad de Herencia y acceso al laboratorio interactivo ES/EN."
                 },
-                "name": "¿Puedo imprimir los Murales Gigantes si solo tengo una impresora A4 común?"
+                "name": "¿Puedo descargar gratis e imprimir en casa?"
               },
               {
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica, Estados Unidos o Europa, Hotmart convierte automáticamente el valor de $21 USD a tu moneda local con los medios de pago habilitados en tu país."
+                  "text": "No hace falta. Colección Mindy está diseñado para usarse en casa sin experiencia previa; el control de error incorporado permite que el niño aprenda de forma autónoma."
                 },
-                "name": "¿Cómo pago desde Argentina o desde cualquier otro país?"
+                "name": "Mi hijo no va a un colegio Montessori."
               },
               {
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "La compra estándar de $21 USD incluye licencia personal para uso familiar en casa o trabajo individual con tus propios hijos o pacientes en consultorio. Si deseas distribuir copias impresas para todo un curso o institución educativa, escríbenos desde la sección Acerca de PepaGold para una licencia escolar."
+                  "text": "Los materiales tienen rigidez compuesta tipo tarjeta de crédito, sellado hermético 3 mm y esquinas redondeadas: están hechos para resistir el uso real de un niño pequeño."
                 },
-                "name": "¿Puedo usar este material como docente, psicopedagogo o en un jardín/aula?"
+                "name": "Mi hijo es muy inquieto y rompe todo."
               },
               {
                 "@type": "Question",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que Colección Mindy no se adapta a tu hogar o práctica educativa, solicitas el reembolso del 100 % con un clic."
+                  "text": "De 3 a 7 años, según el ritmo de cada niño: desde el reconocimiento de sílabas hasta la lectura fluida y la escritura en cursiva."
                 },
-                "name": "¿Qué pasa si el sistema no es lo que esperaba para mi hijo?"
+                "name": "¿Desde qué edad y hasta cuándo se usa?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Es un PDF digital de 300 DPI (A4/A3) que recibes inmediatamente por Hotmart, convertido automáticamente a tu moneda local. Tienes garantía incondicional de 7 días con reembolso del 100 %."
+                },
+                "name": "¿Cómo es la entrega y la garantía?"
               }
             ]
           }
@@ -2521,11 +2545,11 @@
             "audio_tracks_count": 0,
             "author": "José Ramiro Burgos",
             "book_id": "coleccion-mindy",
-            "collection_tag": "5-in-1 System · Spanish Montessori",
+            "collection_tag": "5-in-1 System · English Montessori Phonics",
             "cover_image": "/img/coleccion-mindy/shared/cover.webp",
             "cta_hotmart_url": "https://pay.hotmart.com/N103590503V",
             "cta_mp_ars_url": "",
-            "interactive_label": "Play 4 Free Alphabet Games (ES/EN Voice)",
+            "interactive_label": "Play 4 Free Phonics Games (ES/EN Voice)",
             "interactive_url": "/en/montessori/coleccion-mindy/practicar/",
             "json_ld": [
               {
@@ -2541,10 +2565,10 @@
                   "name": "José Ramiro Burgos"
                 },
                 "bookFormat": "https://schema.org/EBook",
-                "description": "Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.",
+                "description": "Mindy Collection (English Phonics Edition) is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
                 "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
                 "inLanguage": "en-US",
-                "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+                "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
                 "numberOfPages": 350,
                 "publisher": {
                   "@type": "Organization",
@@ -2559,9 +2583,9 @@
                   "@type": "Brand",
                   "name": "Editorial Kalpagráfica"
                 },
-                "description": "Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual.",
+                "description": "Mindy Collection (English Phonics Edition) is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual.",
                 "image": "https://pepagold.blog/img/coleccion-mindy/en/pack-mockup.webp",
-                "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+                "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
                 "offers": [
                   {
                     "@type": "Offer",
@@ -2596,7 +2620,7 @@
                   {
                     "@type": "ListItem",
                     "item": "https://pepagold.blog/en/montessori/coleccion-mindy/",
-                    "name": "Mindy Collection — Spanish Montessori Tactile Reading System",
+                    "name": "Mindy Collection — Native English Montessori Phonics Ecosystem",
                     "position": 3
                   }
                 ]
@@ -2609,41 +2633,49 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Mindy Collection is specifically engineered to teach Spanish reading and syllables (all 27 Spanish letters A–Z including Ñ, 147 Spanish vocabulary words, and the 25-page craft manual in Spanish). It is ideal for bilingual families, Spanish immersion schools, and parents teaching Spanish literacy alongside our bilingual ES/EN interactive web games."
+                      "text": "You are not comparing a loose PDF with a 5-in-1 ecosystem: 30 phonics hands, a 30-spread book, 30 posters, a 140-card deck, and a 25-page manual, all in Heirloom Quality, for $21 USD."
                     },
-                    "name": "What language are the printable PDF materials in?"
+                    "name": "Is it more expensive than other printable cards?"
                   },
                   {
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "It is a 100% digital high-resolution (300 DPI) printable PDF ecosystem. There is no physical shipping—immediately after completing checkout on Hotmart, you receive instant email access to download and print all 5 deliverables at home or at a local print shop."
+                      "text": "Yes, we offer a free 5-page A4 sample. The complete edition is paid because it includes all deliverables with Heirloom Quality specifications and access to the interactive ES/EN lab."
                     },
-                    "name": "Is this a physical shipped box or a digital download?"
+                    "name": "Can I download for free and print at home?"
                   },
                   {
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Yes! Alongside all 147 native A3 posters, you receive the 294-page A4 Mosaic edition engineered with a 1 cm smart-overlap seam so you can print and join large wall posters cleanly at home."
+                      "text": "Not necessary. Mindy Phonics is designed for home use with no prior experience; the control of error built in lets the child learn autonomously."
                     },
-                    "name": "Can I print the Giant Posters on a standard home A4/Letter printer?"
+                    "name": "My child does not attend a Montessori school."
                   },
                   {
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "The standard $21 USD purchase covers personal family use at home or one-on-one tutoring/therapy sessions. For school-wide distribution or classroom sets for multiple students, please contact us via About PepaGold to arrange a classroom license."
+                      "text": "The materials have credit-card composite rigidity, a 3–5 mm sealed edge, and rounded corners: made to withstand real use by a young child."
                     },
-                    "name": "Can teachers, therapists, or bilingual classrooms use this kit?"
+                    "name": "My child is very restless and breaks everything."
                   },
                   {
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "You are backed by Hotmart's unconditional 7-day refund guarantee. Request a 100% refund directly from Hotmart within 7 days with no questions asked."
+                      "text": "Ages 3 to 7, at each child's own pace: from phoneme recognition to fluent reading and cursive writing."
                     },
-                    "name": "What if it isn't the right fit for my family?"
+                    "name": "From what age and until when is it used?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "It is a 300 DPI digital PDF (A4/A3) that you receive immediately via Hotmart, converted automatically to your local currency. You have an unconditional 7-day guarantee with a 100 % refund."
+                    },
+                    "name": "How is delivery and the guarantee?"
                   }
                 ]
               }
@@ -2661,8 +2693,8 @@
             "sample_download_url": "/samples/muestra-coleccion-mindy-en.pdf",
             "slug": "coleccion-mindy",
             "stories": [],
-            "subtitle": "Montessori Pedagogical Engineering: Tactile Spanish Reading & Muscle Memory",
-            "title": "Mindy Collection — Spanish Montessori Tactile Reading System",
+            "subtitle": "Montessori Phonics Engineering: Decodable Reading & Sound-Wall Fluency",
+            "title": "Mindy Collection — Native English Montessori Phonics Ecosystem",
             "tropes": null,
             "universe": "montessori",
             "url": "/en/montessori/coleccion-mindy/",
@@ -3285,41 +3317,49 @@
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Es un ecosistema 100 % digital descargable en formato PDF de alta resolución (300 DPI) listo para imprimir en casa o en una imprenta local. No hay envío físico ni demoras de correo: apenas confirmas el pago en Hotmart recibes acceso inmediato a los 5 entregables."
+                      "text": "No comparas un PDF suelto con un ecosistema 5 en 1: 147 murales, 28 llaveros Fold-Over, 28 pliegos Lay-Flat, 147 fichas con Patrón Infinito y un manual de 25 págs., todo con Calidad de Herencia, por $21 USD."
                     },
-                    "name": "¿Es un producto físico enviado a domicilio o una descarga digital?"
+                    "name": "¿Es más caro que otras tarjetas impresibles?"
                   },
                   {
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Sí. Además de los 147 archivos A3 nativos, incluimos la versión Mosaico A4 (294 páginas) con un sistema de solapamiento inteligente de 1 cm y guías de corte para que armes pósters gigantes desde cualquier impresora hogareña A4."
+                      "text": "Sí, ofrecemos una muestra gratuita de 5 páginas A4. La edición completa es de pago porque incluye todos los entregables con especificaciones de Calidad de Herencia y acceso al laboratorio interactivo ES/EN."
                     },
-                    "name": "¿Puedo imprimir los Murales Gigantes si solo tengo una impresora A4 común?"
+                    "name": "¿Puedo descargar gratis e imprimir en casa?"
                   },
                   {
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Toda la compra se procesa de forma 100 % segura a través de Hotmart. Si estás en Argentina o en otro país de Latinoamérica, Estados Unidos o Europa, Hotmart convierte automáticamente el valor de $21 USD a tu moneda local con los medios de pago habilitados en tu país."
+                      "text": "No hace falta. Colección Mindy está diseñado para usarse en casa sin experiencia previa; el control de error incorporado permite que el niño aprenda de forma autónoma."
                     },
-                    "name": "¿Cómo pago desde Argentina o desde cualquier otro país?"
+                    "name": "Mi hijo no va a un colegio Montessori."
                   },
                   {
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "La compra estándar de $21 USD incluye licencia personal para uso familiar en casa o trabajo individual con tus propios hijos o pacientes en consultorio. Si deseas distribuir copias impresas para todo un curso o institución educativa, escríbenos desde la sección Acerca de PepaGold para una licencia escolar."
+                      "text": "Los materiales tienen rigidez compuesta tipo tarjeta de crédito, sellado hermético 3 mm y esquinas redondeadas: están hechos para resistir el uso real de un niño pequeño."
                     },
-                    "name": "¿Puedo usar este material como docente, psicopedagogo o en un jardín/aula?"
+                    "name": "Mi hijo es muy inquieto y rompe todo."
                   },
                   {
                     "@type": "Question",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Cuentas con una garantía incondicional de 7 días directamente en Hotmart. Si sientes que Colección Mindy no se adapta a tu hogar o práctica educativa, solicitas el reembolso del 100 % con un clic."
+                      "text": "De 3 a 7 años, según el ritmo de cada niño: desde el reconocimiento de sílabas hasta la lectura fluida y la escritura en cursiva."
                     },
-                    "name": "¿Qué pasa si el sistema no es lo que esperaba para mi hijo?"
+                    "name": "¿Desde qué edad y hasta cuándo se usa?"
+                  },
+                  {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Es un PDF digital de 300 DPI (A4/A3) que recibes inmediatamente por Hotmart, convertido automáticamente a tu moneda local. Tienes garantía incondicional de 7 días con reembolso del 100 %."
+                    },
+                    "name": "¿Cómo es la entrega y la garantía?"
                   }
                 ]
               }

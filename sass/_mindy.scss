@@ -1911,3 +1911,659 @@ body.app-body .mcf-bilingual {
     line-height: 1.1;
   }
 }
+
+// ============================================================================
+// LOTE 4 — Bloques comerciales Mindy (estilos .ms-*, día/noche WCAG AA)
+// Todos los fondos/textos/bordes usan variables --app-* de _app_shell.scss.
+// Los rellenos de barra usan los tonos especificados en el requerimiento.
+// ============================================================================
+
+/* ---------- Dolores + Evidencia (top) ---------- */
+.ms-dolores { margin-bottom: 4rem; }
+.ms-pain-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  margin-bottom: 0.4rem;
+}
+.ms-pain-title {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--app-ink);
+  margin: 0 0 0.5rem;
+}
+.ms-pain-subtitle {
+  color: var(--app-muted);
+  font-size: 1.03rem;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+.ms-jama-panel {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+.ms-jama-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  margin-bottom: 0.5rem;
+}
+.ms-jama-title {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+  color: var(--app-ink);
+  margin: 0 0 1rem;
+}
+.ms-jama-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.ms-jama-bar {
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--app-ink);
+}
+.ms-jama-chart--horizontal .ms-jama-bar {
+  height: 14px;
+  align-items: center;
+}
+.ms-jama-chart--vertical {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: 0.75rem;
+  min-height: 200px;
+}
+.ms-jama-chart--vertical .ms-jama-bar {
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.ms-jama-label {
+  font-size: 0.78rem;
+  color: var(--app-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-jama-value { color: var(--app-ink); }
+.ms-jama-note {
+  font-size: 0.82rem;
+  color: var(--app-muted);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
+.ms-overload-note {
+  font-size: 0.85rem;
+  color: var(--app-muted);
+  margin: 1.5rem 0 2rem;
+  font-style: italic;
+}
+.ms-pain-table-wrap { margin-top: 1.5rem; }
+.ms-pain-row { border-bottom: 1px solid var(--app-border); }
+.ms-pain-cell { color: var(--app-ink); }
+.ms-pain-pullquote {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-style: italic;
+  color: var(--app-ink);
+  border-left: 4px solid var(--app-terra);
+  padding: 1rem 1.25rem;
+  margin: 2rem 0;
+  background: var(--app-bg-alt);
+  border-radius: 0 12px 12px 0;
+}
+
+/* JAMA paneles en grid 2 columnas desktop -> 1 columna mobile */
+.ms-dolores .ck-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+.ms-dolores .ck-container > .ck-head { grid-column: 1 / -1; }
+@media (min-width: 861px) {
+  .ms-dolores .ck-container {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ms-dolores .ck-container > :nth-child(1) { grid-column: 1 / -1; }
+  .ms-dolores .ck-container > :nth-child(4) { grid-column: 1 / -1; }
+  .ms-dolores .ck-container > :nth-child(5) { grid-column: 1 / -1; }
+  .ms-dolores .ck-container > :nth-child(6) { grid-column: 1 / -1; }
+}
+
+/* ---------- Calidad de Herencia (top) ---------- */
+.ms-calidad { margin-bottom: 4rem; }
+.ms-craft-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  margin-bottom: 0.4rem;
+}
+.ms-craft-title {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--app-ink);
+  margin: 0 0 0.5rem;
+}
+.ms-craft-subtitle {
+  color: var(--app-muted);
+  font-size: 1.03rem;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+.ms-triad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.ms-triad-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.ms-triad-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  background: var(--app-bg-alt);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  display: inline-block;
+  width: fit-content;
+}
+.ms-triad-title {
+  font-family: var(--pg-font-heading);
+  font-size: 1.15rem;
+  color: var(--app-ink);
+  margin: 0;
+}
+.ms-triad-specs {
+  font-size: 0.82rem;
+  color: var(--app-muted);
+  margin: 0;
+}
+.ms-triad-desc {
+  font-size: 0.94rem;
+  color: var(--app-ink);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- Comparativa ES vs EN (top EN / bottom ES) ---------- */
+.ms-lang { margin-bottom: 4rem; }
+.ms-lang-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  margin-bottom: 0.4rem;
+}
+.ms-lang-title {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--app-ink);
+  margin: 0 0 0.5rem;
+}
+.ms-lang-subtitle {
+  color: var(--app-muted);
+  font-size: 1.03rem;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+.ms-lang-table-wrap { margin-top: 1.5rem; }
+.ms-lang-row { border-bottom: 1px solid var(--app-border); }
+.ms-lang-cell { color: var(--app-ink); }
+.ms-lang-cta { margin-top: 1.5rem; text-align: center; }
+
+/* ---------- Evidencia Montessori (bottom) ---------- */
+.ms-science { margin-bottom: 4rem; }
+.ms-science-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  margin-bottom: 0.4rem;
+}
+.ms-science-title {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--app-ink);
+  margin: 0 0 0.5rem;
+}
+.ms-science-subtitle {
+  color: var(--app-muted);
+  font-size: 1.03rem;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+.ms-campbell-panel {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+.ms-campbell-head { margin-bottom: 1.5rem; }
+.ms-campbell-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  margin-bottom: 0.5rem;
+}
+.ms-campbell-note {
+  font-size: 0.85rem;
+  color: var(--app-muted);
+  line-height: 1.5;
+}
+.ms-campbell-group { margin-bottom: 1.75rem; }
+.ms-campbell-group-title {
+  font-family: var(--pg-font-heading);
+  font-size: 1.1rem;
+  color: var(--app-ink);
+  margin: 0 0 0.75rem;
+}
+.ms-campbell-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.ms-campbell-bar {
+  border-radius: 7px;
+  overflow: hidden;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--app-ink);
+}
+.ms-campbell-label {
+  font-size: 0.78rem;
+  color: var(--app-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-campbell-value { color: var(--app-ink); }
+.ms-science-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.ms-science-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.ms-science-source {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+}
+.ms-science-card-title {
+  font-family: var(--pg-font-heading);
+  font-size: 1.1rem;
+  color: var(--app-ink);
+  margin: 0;
+}
+.ms-science-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.ms-science-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ms-science-metric-label {
+  font-size: 0.8rem;
+  color: var(--app-muted);
+  font-weight: 600;
+}
+.ms-science-metric-val {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--app-ink);
+}
+.ms-science-bar {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--app-accent-text);
+  width: 100%;
+}
+.ms-science-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  background: var(--app-bg-alt);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  display: inline-block;
+  width: fit-content;
+  align-self: flex-start;
+}
+.ms-science-summary {
+  font-size: 0.94rem;
+  color: var(--app-ink);
+  line-height: 1.55;
+  margin: 0;
+}
+.ms-neuro-box {
+  background: var(--app-bg-alt);
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.ms-neuro-title {
+  font-family: var(--pg-font-heading);
+  font-size: 1.05rem;
+  color: var(--app-ink);
+  margin: 0 0 0.5rem;
+}
+.ms-neuro-body {
+  font-size: 0.94rem;
+  color: var(--app-ink);
+  line-height: 1.6;
+  margin: 0;
+}
+.ms-disclaimer-box {
+  background: var(--app-surface);
+  border: 1px dashed var(--app-border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.ms-disclaimer-text {
+  font-size: 0.88rem;
+  color: var(--app-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- Mentes Brillantes (bottom) ---------- */
+.ms-alumni { margin-bottom: 4rem; }
+.ms-alumni-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  margin-bottom: 0.4rem;
+}
+.ms-alumni-title {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--app-ink);
+  margin: 0 0 0.5rem;
+}
+.ms-alumni-subtitle {
+  color: var(--app-muted);
+  font-size: 1.03rem;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+.ms-destacado-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-left: 4px solid var(--app-terra);
+  border-radius: 0 18px 18px 0;
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+}
+.ms-destacado-title {
+  font-family: var(--pg-font-heading);
+  font-size: 1.35rem;
+  color: var(--app-ink);
+  margin: 0 0 0.75rem;
+}
+.ms-destacado-cita {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-style: italic;
+  color: var(--app-ink);
+  margin: 0 0 0.75rem;
+  quotes: "“" "”" "‘" "’";
+}
+.ms-destacado-anecdotica {
+  font-size: 0.94rem;
+  color: var(--app-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+.ms-alumni-mosaic {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.ms-alumni-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ms-alumni-name {
+  font-family: var(--pg-font-heading);
+  font-size: 1.05rem;
+  color: var(--app-ink);
+  margin: 0;
+}
+.ms-alumni-role {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--app-accent-text);
+  margin: 0 0 0.4rem;
+}
+.ms-alumni-detail {
+  font-size: 0.88rem;
+  color: var(--app-ink);
+  line-height: 1.5;
+  margin: 0;
+}
+.ms-allies-box {
+  background: var(--app-bg-alt);
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+}
+.ms-allies-title {
+  font-family: var(--pg-font-heading);
+  font-size: 1.05rem;
+  color: var(--app-ink);
+  margin: 0 0 0.5rem;
+}
+.ms-allies-note {
+  font-size: 0.85rem;
+  color: var(--app-muted);
+  margin: 0 0 1rem;
+}
+.ms-allies-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+}
+.ms-ally-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.ms-ally-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--app-ink);
+  margin: 0;
+}
+.ms-ally-note {
+  font-size: 0.82rem;
+  color: var(--app-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+.ms-alumni-closing {
+  font-family: var(--pg-font-heading);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--app-ink);
+  line-height: 1.6;
+  margin: 1.5rem 0 0;
+}
+
+/* ---------- Familias vs Docentes (bottom) ---------- */
+.ms-audience { margin-bottom: 4rem; }
+.ms-audience-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--app-accent-text);
+  margin-bottom: 0.4rem;
+}
+.ms-audience-title {
+  font-family: var(--pg-font-heading);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--app-ink);
+  margin: 0 0 1.5rem;
+}
+.ms-audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+.ms-track-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.ms-track-icon { font-size: 1.8rem; line-height: 1; }
+.ms-track-audience {
+  font-family: var(--pg-font-heading);
+  font-size: 1.1rem;
+  color: var(--app-ink);
+  margin: 0.25rem 0 0.4rem;
+}
+.ms-track-headline {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--app-ink);
+  margin: 0 0 0.6rem;
+}
+.ms-points { margin: 0; padding-left: 1.1rem; list-style: none; }
+.ms-point {
+  font-size: 0.9rem;
+  color: var(--app-ink);
+  line-height: 1.55;
+  margin: 0 0 0.4rem;
+  position: relative;
+  padding-left: 0.9rem;
+}
+.ms-point::before {
+  content: "•";
+  color: var(--app-terra);
+  font-weight: 700;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ms-track-quote {
+  font-family: var(--pg-font-heading);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--app-accent-text);
+  margin: 0.5rem 0 0;
+}
+
+/* ---------- Tonos de barra (Jama + Campbell) ---------- */
+.ms-jama-bar--blue { background: #0B46D4; }
+.ms-jama-bar--teal { background: #0E8A91; }
+.ms-jama-bar--red { background: #C81E24; }
+.ms-jama-bar--amber { background: #D99018; }
+.ms-jama-bar--orange { background: #D95F18; }
+.ms-jama-bar--muted { background: #8B95A1; }
+.ms-campbell-bar--blue { background: #0B46D4; }
+.ms-campbell-bar--teal { background: #0E8A91; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .ms-triad-grid { grid-template-columns: 1fr; }
+  .ms-science-cards { grid-template-columns: 1fr; }
+  .ms-audience-grid { grid-template-columns: 1fr; }
+  .ms-jama-chart--vertical {
+    grid-template-columns: repeat(2, 1fr);
+    min-height: 150px;
+  }
+}
+@media (max-width: 640px) {
+  .ms-jama-chart--vertical {
+    grid-template-columns: repeat(2, 1fr);
+    min-height: 120px;
+  }
+}
+
+/* ---------- Variantes de clase usadas en combinaciones HTML ---------- */
+.ms-jama-words,
+.ms-jama-screen {
+  /* variantes de panel JAMA; estilos base en .ms-jama-panel */
+}
+.ms-pain-table,
+.ms-lang-table {
+  /* extensiones de tabla; estructura base en .ck-table */
+}

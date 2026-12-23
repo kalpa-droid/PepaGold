@@ -1,0 +1,127 @@
+<!-- ===== MINDY SALES TOP (después del Hero, antes de Look Inside) ===== -->
+
+{% if section.extra.pain_section %}
+  <section class="ms-dolores" id="dolores-evidencia">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow ms-pain-eyebrow">{{ section.extra.pain_section.eyebrow }}</span>
+        <h2 class="ms-pain-title">{{ section.extra.pain_section.title }}</h2>
+        <p class="ms-pain-subtitle">{{ section.extra.pain_section.subtitle }}</p>
+      </div>
+
+      <!-- Gráfico 1: barras horizontales Sosa 2016 (palabras adultas por hora) -->
+      <div class="ms-jama-panel ms-jama-words">
+        <div class="ms-jama-kicker">{{ section.extra.pain_section.words_panel_kicker }}</div>
+        <h3 class="ms-jama-title">{{ section.extra.pain_section.words_panel_title }}</h3>
+        <div class="ms-jama-chart ms-jama-chart--horizontal">
+          {% for bar in section.extra.jama_words_bars %}
+            <div class="ms-jama-bar ms-jama-bar--{{ bar.tone }}" style="width: {{ bar.pct }}%">
+              <span class="ms-jama-label">{{ bar.label }}</span>
+              <span class="ms-jama-value">{{ bar.display }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <p class="ms-jama-note">{{ section.extra.pain_section.words_panel_note }}</p>
+      </div>
+
+      <!-- Gráfico 2: columnas verticales Takahashi 2023 (horas de pantalla) -->
+      <div class="ms-jama-panel ms-jama-screen">
+        <div class="ms-jama-kicker">{{ section.extra.pain_section.screen_panel_kicker }}</div>
+        <h3 class="ms-jama-title">{{ section.extra.pain_section.screen_panel_title }}</h3>
+        <div class="ms-jama-chart ms-jama-chart--vertical">
+          {% for bar in section.extra.jama_screen_bars %}
+            <div class="ms-jama-bar ms-jama-bar--{{ bar.tone }}" style="height: {{ bar.pct }}%">
+              <span class="ms-jama-label">{{ bar.label }}</span>
+              <span class="ms-jama-value">{{ bar.value }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <p class="ms-jama-note">{{ section.extra.pain_section.screen_panel_note }}</p>
+      </div>
+
+      <p class="ms-overload-note">{{ section.extra.pain_section.visual_overload_note }}</p>
+
+      <!-- Tabla de los 4 dolores -->
+      <div class="ck-table-wrap ms-pain-table-wrap">
+        <table class="ck-table ms-pain-table">
+          <thead>
+            <tr>
+              <th>{% if _lang == "en" %}Pain{% else %}Dolor{% endif %}</th>
+              <th>{% if _lang == "en" %}Evidence{% else %}Evidencia{% endif %}</th>
+              <th>{% if _lang == "en" %}Solution{% else %}Solución{% endif %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pp in section.extra.pain_points %}
+              <tr class="ms-pain-row">
+                <td class="ms-pain-cell">{{ pp.pain }}</td>
+                <td class="ms-pain-cell">{{ pp.evidence }}</td>
+                <td class="ms-pain-cell">{{ pp.solution }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pullquote -->
+      <blockquote class="ms-pain-pullquote">{{ section.extra.pain_section.closing_quote }}</blockquote>
+    </div>
+  </section>
+{% endif %}
+
+{% if section.extra.craft_section %}
+  <section class="ms-calidad" id="calidad-herencia">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow ms-craft-eyebrow">{{ section.extra.craft_section.eyebrow }}</span>
+        <h2 class="ms-craft-title">{{ section.extra.craft_section.title }}</h2>
+        <p class="ms-craft-subtitle">{{ section.extra.craft_section.subtitle }}</p>
+      </div>
+      <div class="ms-triad-grid">
+        {% for t in section.extra.craft_triad %}
+          <article class="ms-triad-card">
+            <span class="ms-triad-badge">{{ t.badge }}</span>
+            <h3 class="ms-triad-title">{{ t.title }}</h3>
+            <p class="ms-triad-specs">{{ t.specs }}</p>
+            <p class="ms-triad-desc">{{ t.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% if _lang == "en" and section.extra.language_comparison %}
+  <section class="ms-lang" id="es-vs-en">
+    <div class="ck-container">
+      <div class="ck-head">
+        <span class="ck-eyebrow ms-lang-eyebrow">{{ section.extra.language_comparison.eyebrow }}</span>
+        <h2 class="ms-lang-title">{{ section.extra.language_comparison.title }}</h2>
+        <p class="ms-lang-subtitle">{{ section.extra.language_comparison.subtitle }}</p>
+      </div>
+      <div class="ck-table-wrap ms-lang-table-wrap">
+        <table class="ck-table ms-lang-table">
+          <thead>
+            <tr>
+              <th>{% if _lang == "en" %}Product{% else %}Producto{% endif %}</th>
+              <th>{% if _lang == "en" %}ES{% else %}ES{% endif %}</th>
+              <th>{% if _lang == "en" %}EN{% else %}EN{% endif %}</th>
+              <th>{% if _lang == "en" %}Shared{% else %}Compartido{% endif %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in section.extra.language_comparison_rows %}
+              <tr class="ms-lang-row">
+                <td class="ms-lang-cell">{{ row.product }}</td>
+                <td class="ms-lang-cell">{{ row.es_spec }}</td>
+                <td class="ms-lang-cell">{{ row.en_spec }}</td>
+                <td class="ms-lang-cell">{{ row.shared }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="ms-lang-cta"><a href="{{ section.extra.language_comparison.cta_url }}" class="btn-solid btn-sm">{{ section.extra.language_comparison.cta_label }}</a></p>
+    </div>
+  </section>
+{% endif %}
