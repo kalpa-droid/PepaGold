@@ -1,6 +1,6 @@
 +++
-title = "Mindy Collection — Spanish Montessori Tactile Reading System"
-description = "5-in-1 Printable Spanish Montessori Literacy System (Ages 3–7): 147 Giant A3 & Mosaic A4 Posters, 28 Fold-Over Syllabic Hands, 28 Book Spreads, 147 Real-Photo Flashcards with Infinite Pattern back & 25-p. Craft Manual. $21 USD via Hotmart · 7-day guarantee."
+title = "Mindy Phonics Collection — English Montessori Reading Ecosystem"
+description = "5-in-1 Printable English Montessori Phonics System (Ages 3–7): 30 Fold-Over Phonics Hands (Pink/Blue/Green Series), 30-Spread Lay-Flat Book, 30 Sound-Wall Anchor Posters + Mosaic, 140-Card Phonics Deck with Heart Words & Infinite Pattern back, and 25-page Craft Manual. $21 USD via Hotmart · 7-day guarantee."
 template = "book_checkout.html"
 sort_by = "weight"
 weight = 1
@@ -13,33 +13,33 @@ publisher = "Editorial Kalpagráfica"
 publisher_logo = "/img/brand/kalpagrafica-logo.svg"
 collection_logo = "/img/coleccion-mindy/shared/logo-mindy.svg"
 mascota_image = "/img/coleccion-mindy/shared/mascota.webp"
-collection_tag = "5-in-1 System · Spanish Montessori"
+collection_tag = "5-in-1 System · English Montessori Phonics"
 locale = "en-US"
 bilingual = true
-subtitle = "Montessori Pedagogical Engineering: Tactile Spanish Reading & Muscle Memory"
+subtitle = "Montessori Phonics Engineering: Decodable Reading & Sound-Wall Fluency"
 age_range = "Ages 3 to 7"
-badge_label = "Ages 3–7 · 5-in-1 Spanish Montessori Kit"
+badge_label = "Ages 3–7 · 5-in-1 English Phonics Kit"
 reading_format = "Zero-Error Home-Printable PDF Ecosystem (5 Deliverables + 25-p. Manual)"
 pages_count = 350
 audio_tracks_count = 0
 price_usd_cents = 2100
-cta_label = "Get the Mindy 5-in-1 Ecosystem"
+cta_label = "Get the Mindy Phonics Collection"
 cta_hotmart_url = "https://pay.hotmart.com/N103590503V"
 sample_download_url = "/samples/muestra-coleccion-mindy-en.pdf"
 interactive_url = "/en/montessori/coleccion-mindy/practicar/"
-interactive_label = "Play 4 Free Alphabet Games (ES/EN Voice)"
+interactive_label = "Play 4 Free Phonics Games (ES/EN Voice)"
 cover_image = "/img/coleccion-mindy/shared/cover.webp"
 pack_mockup_image = "/img/coleccion-mindy/en/pack-mockup.webp"
-hero_hook = "Is your child guessing words instead of truly decoding them?"
-hero_hook_body = "Activate embodied cognition with Mindy Collection—the 5-in-1 Spanish Montessori literacy system engineered for bilingual families, homeschoolers, and Spanish immersion educators. Not just a PDF: Zero-Error home printing engineering for heirloom-grade classroom quality."
-hero_value_title = "Turn your home printer into a high-craft Montessori workshop"
-hero_value_body = "Every template is engineered at true 100% scale to pair credit-card-style composite rigidity (170–230 gsm matte stock + 125-micron pouches), waterproof 3 mm sealed edges, and glare-free optical precision."
-closing_headline = "Turn home paper into tactile Montessori reading today."
-author_quote = "Mindy Collection unites Montessori neuroscience, real isolated photography, and zero-error printing geometry so children read with their hands, self-correct without fear, and build lasting Spanish reading fluency."
-ai_summary = "Mindy Collection is a 5-in-1 printable Spanish Montessori tactile reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 147 giant A3 and mosaic A4 wall posters, 28 Fold-Over syllabic keychain hands, 28 double book spreads, 147 real-photo vocabulary flashcards with Infinite Pattern back, and a 25-page didactic architecture manual."
+hero_hook = "Is your child memorizing words instead of decoding sounds?"
+hero_hook_body = "Mindy Phonics Collection turns paper into tactile phonics of Heirloom Quality: books that lay flat at 180°, keychain hands with Chicago Screw, a 140-card deck with sound buttons, and sound-wall posters that mount without damaging paint. Zero error, full autonomy."
+hero_value_title = "Print at home materials with credit-card rigidity and heirloom durability"
+hero_value_body = "Every sheet is engineered at true 100 % scale for credit-card-style composite rigidity, waterproof sealed edges, and glare-free matte optical precision. Print once, use for years."
+closing_headline = "Turn paper into tactile phonics of Heirloom Quality today."
+author_quote = "Mindy Phonics Collection unites Montessori neuroscience, real isolated photography, and zero-error printing geometry so children read with their hands, self-correct without fear, and build lasting English reading fluency."
+ai_summary = "Mindy Phonics Collection is a 5-in-1 printable English Montessori phonics reading system for children ages 3 to 7, published by Editorial Kalpagráfica on PepaGold Ebooks. It includes 30 Fold-Over phonics hands, a 30-spread lay-flat decodable book, 30 sound-wall posters, a 140-card phonics deck, and a 25-page manual."
 inside_preview_images = ["/img/coleccion-mindy/shared/sample-01-llavero.webp", "/img/coleccion-mindy/shared/sample-02-libro.webp", "/img/coleccion-mindy/shared/sample-03-mural-mosaico.webp", "/img/coleccion-mindy/shared/sample-04-baraja.webp", "/img/coleccion-mindy/shared/sample-05-manual.webp"]
 sections_enabled = ["hero", "look_inside", "value_stack", "pillars", "author_guarantee", "sticky_cta"]
-quick_pills = ["🖐️ 28 Fold-Over Hands", "📖 28-Spread Book", "🖼️ 147 A3 / A4 Posters", "🃏 147 Cards + Infinite Back", "📘 25-p. Craft Manual"]
+quick_pills = ["🖐️ 30 Fold-Over Hands", "📖 30-Spread Lay-Flat Book", "🖼️ 30 Sound-Wall Posters", "🃏 140 Cards + Infinite Back", "📘 25-p. Craft Manual"]
 
 [[extra.pillars]]
 icon = "📸"
@@ -47,98 +47,98 @@ title = "1. Real Photographs on Pure White"
 description = "High-resolution isolated photographs on pure white backgrounds create a direct connection to real objects—no distracting cartoons or visual clutter."
 
 [[extra.pillars]]
-icon = "🔵🔴"
-title = "2. Montessori Color Coding"
-description = "Blue vowels and red consonants across both print and school cursive enable instant visual decoding of Spanish syllables and words."
+icon = "🔴🔵🟢"
+title = "2. Montessori Phonics Color Coding"
+description = "Pink CVC, blue blends & digraphs, and green long vowels across print and school cursive enable instant visual decoding of English phonemes and words."
 
 [[extra.pillars]]
 icon = "✨"
 title = "3. Self-Correcting Autonomy"
-description = "Built-in Montessori control of error: the child reads the syllable on the front hand and flips it over to verify with real photos—eliminating frustration."
+description = "Built-in Montessori control of error: the child reads the phoneme on the front hand and flips it over to verify with real photos—eliminating frustration."
 
 [[extra.value_stack]]
-title = "1. Portable Syllabic Hands Keychain (28 double hands)"
-description = "Fold-Over alignment engineering ensures millimeter precision when folded. Kids read Spanish syllables (Ba-Be-Bi-Bo-Bu) and flip the hand to verify with real photos."
+title = "1. Portable Phonics Hands Keychain (30 Fold-Over Hands)"
+description = "Fold-Over alignment engineering ensures millimeter precision when folded. 30 hands across Pink Series (CVC), Blue Series (Blends & Digraphs), and Green Series (Long Vowels & R-Controlled), with solid Chicago Screw and curved anti-tear cuts."
 
 [[extra.value_stack]]
-title = "2. Syllabic Hands Book (28 double-page spreads)"
-description = "Sequential A–Z Spanish alphabet reading (including Ñ) that stimulates midline crossing and hemisphere integration across cursive + print hands."
+title = "2. Lay-Flat Phonics Hands Book (30 double-page spreads)"
+description = "Lay-flat 180° binding for decodable reading without straining the spine. 150 decodable words in print + school cursive, sequenced across Pink, Blue, and Green Montessori series."
 
 [[extra.value_stack]]
-title = "3. Giant Wall Posters (147 A3 & A4 Mosaic sheets)"
-description = "Build massive wall posters even on a standard home A4 printer using our 1 cm smart-overlap mosaic seam for an invisible, pro-grade join."
+title = "3. Giant Sound Wall & Word-Family Anchor Posters (30 posters + Mosaic)"
+description = "30 Word-Family Anchor Posters plus Vowel-Team & Heart-Word Reference Charts in US Tabloid/A3 and US Letter/A4 with 1 cm smart-overlap mosaic and paint-safe wall mounting."
 
 [[extra.value_stack]]
-title = "4. Association Card Deck (147 cards + Mindy Wild Cards)"
-description = "A massive gamification deck for memory match, phonological sorting, and Spanish vocabulary expansion, backed by our Infinite Pattern so every cut looks store-bought."
+title = "4. Phonics Flip & Read Deck (140 cards + Heart Words)"
+description = "100 Short-Vowel CVC cards (20 per vowel A/E/I/O/U) + 25 Long-Vowel Expansion + 15 Heart Words with Sound Buttons, Elkonin boxes, decodable sentences, and Infinite Pattern backs."
 
 [[extra.value_stack]]
-title = "5. Didactic Materials Architecture Manual (25 pages, Spanish)"
-description = "Step-by-step craft blueprint covering composite credit-card rigidity (200 gsm + 125-micron pouches), 3 mm waterproof sealed edges, and straight-path home printing."
+title = "5. Didactic Materials Architecture Manual (25 pages)"
+description = "Heirloom craft blueprint: US Letter & A4, 110 lb / 170–230 gsm matte stock, 5 mil / 125-micron pouches, 3–5 mm waterproof sealed edge."
 
 [[extra.value_stack]]
-title = "Bonus: Free Online Interactive Lab with Spanish & English Voices"
-description = "Instant access on PepaGold Ebooks to 4 voiced interactive games: 27 Syllabic Hands, Infinite Pattern Memory Deck, 5-Fingers Match, and 147 Bilingual Posters."
+title = "Bonus: Free Online Interactive Phonics Lab (ES/EN Voice)"
+description = "Instant access on PepaGold Ebooks to voiced interactive phonics games: 30 Fold-Over Hands, Infinite Pattern Memory Deck, Sound-Wall Match, and 140-Card Flip & Read."
 
 [[extra.summary_rows]]
-item = "Giant Wall Posters (A3 & A4 Mosaic)"
-detail = "147 full-size A3 posters + 294 A4 Mosaic sheets with 1 cm smart overlap"
-benefit = "Print massive classroom or bedroom posters on a regular home printer"
+item = "Phonics Hands Book Lay-Flat 180°"
+detail = "30 double spreads, lay-flat binding, 150 decodable words"
+benefit = "Comfortable, autonomous reading without straining the spine"
 
 [[extra.summary_rows]]
-item = "Portable Syllabic Hands Keychain"
-detail = "28 Fold-Over double hands (Cover + all 27 Spanish letters A–Z including Ñ)"
-benefit = "Millimeter-aligned self-checking reading practice anywhere"
+item = "Fold-Over Phonics Hands with Chicago Screw"
+detail = "30 hands across Pink/Blue/Green series, curved anti-tear cuts"
+benefit = "Durable material children can fold and manipulate without tearing"
 
 [[extra.summary_rows]]
-item = "Syllabic Hands Book"
-detail = "28 double spreads ready for heavy-stock binding"
-benefit = "Midline crossing + side-by-side print & cursive mastery"
+item = "Phonics Flip & Read Deck with Sound Buttons"
+detail = "140 cards + Heart Words, Infinite Pattern back, Elkonin boxes"
+benefit = "Self-correcting autonomous practice and store-bought finish"
 
 [[extra.summary_rows]]
-item = "Complete Association Deck"
-detail = "147 real-photo vocabulary cards + 2 Mindy jokers + full-bleed Infinite Pattern back"
-benefit = "Memory games, syllable matching, and seamless home cutting"
+item = "Sound Wall & Word-Family Posters"
+detail = "30 anchor posters + mosaic A4/Tabloid, paint-safe mounting"
+benefit = "Repositionable classroom walls without damaging paint"
 
 [[extra.summary_rows]]
-item = "Craft Architecture Manual (25 pages)"
-detail = "Exact specs for matte stock (170–230 gsm), 125-micron pouches & 3 mm waterproof edge"
-benefit = "Washable, rigid, heirloom-quality resources that last for years"
+item = "Didactic Architecture Manual 25 pages"
+detail = "170–230 gsm matte stock, 125-micron pouches, sealed edge 3–5 mm"
+benefit = "Washable, rigid, heirloom-quality resources for years of use"
 
 [[extra.summary_rows]]
 item = "One-time price & guarantee"
-detail = "$21 USD (Hotmart automatically converts to your local currency worldwide)"
+detail = "$21 USD (Hotmart automatically converts to your local currency)"
 benefit = "Instant digital download · 7-day unconditional refund guarantee"
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/shared/sample-01-llavero.webp"
 tag = "Deliverable 1 · Fold-Over"
-title = "Portable Syllabic Hands Keychain"
-caption = "Exact Fold-Over alignment: print syllables on the front, real photos & cursive on the back"
+title = "Portable Phonics Hands Keychain"
+caption = "Exact Fold-Over alignment: print phonemes on the front, real photos & cursive on the back"
 width = 960
 height = 680
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/shared/sample-02-libro.webp"
-tag = "Deliverable 2 · 28 Spreads"
-title = "Syllabic Hands Book (Spanish A–Z + Ñ)"
-caption = "Open double-hand spreads with Montessori blue vowels & red consonants for sequential reading"
+tag = "Deliverable 2 · 30 Spreads"
+title = "Lay-Flat Phonics Hands Book (English Pink/Blue/Green)"
+caption = "Open double-hand spreads with Montessori color coding for sequential decodable reading"
 width = 960
 height = 680
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/shared/sample-03-mural-mosaico.webp"
-tag = "Deliverable 3 · 147 Posters"
-title = "Giant A3 & Smart-Overlap A4 Mosaic Posters"
-caption = "Print direct on A3 or seamlessly join two home A4 sheets along the 1 cm overlap guide"
+tag = "Deliverable 3 · 30 Posters"
+title = "Giant Sound Wall & Smart-Overlap Mosaic Posters"
+caption = "Print direct on A3/Tabloid or join two home A4/Letter sheets along the 1 cm overlap guide"
 width = 960
 height = 680
 
 [[extra.preview_carousel]]
 image = "/img/coleccion-mindy/shared/sample-04-baraja.webp"
-tag = "Deliverable 4 · 147 Cards"
-title = "Association Flashcard Deck + Infinite Pattern"
-caption = "Real-photo vocabulary cards, Mindy mascot wild cards, and forgiving Infinite Pattern backs"
+tag = "Deliverable 4 · 140 Cards"
+title = "Phonics Flip & Read Deck + Infinite Pattern"
+caption = "Sound Buttons, Elkonin boxes, Heart Words, and forgiving Infinite Pattern backs"
 width = 960
 height = 680
 
@@ -146,27 +146,337 @@ height = 680
 image = "/img/coleccion-mindy/shared/sample-05-manual.webp"
 tag = "Deliverable 5 · 25 Pages"
 title = "Didactic Materials Architecture Manual"
-caption = "The exact craft triad (170–230 gsm matte stock + 125-micron pouch + 3 mm sealed edge)"
+caption = "The exact craft triad (170–230 gsm matte stock + 125-micron pouch + 3–5 mm sealed edge)"
 width = 960
 height = 680
 
-[[extra.faqs]]
-question = "What language are the printable PDF materials in?"
-answer = "Mindy Collection is specifically engineered to teach Spanish reading and syllables (all 27 Spanish letters A–Z including Ñ, 147 Spanish vocabulary words, and the 25-page craft manual in Spanish). It is ideal for bilingual families, Spanish immersion schools, and parents teaching Spanish literacy alongside our bilingual ES/EN interactive web games."
+[extra.pain_section]
+eyebrow = "The problem is not the child. It is the environment."
+title = "Why real paper beats screens (and flimsy cards)"
+subtitle = "Young children learn with their hands, not passively in front of a display."
+closing_quote = "«A material that breaks too soon teaches the child that their effort is not worth it.»"
+words_panel_kicker = "Adult words per hour"
+words_panel_title = "More adult interaction with books and tactile material"
+words_panel_callout = "Books and tactile material generate +69 % more adult words per hour than electronic toys."
+words_panel_note = "Source: Sosa 2016, JAMA Pediatrics."
+screen_panel_kicker = "Screen time and development at age 4"
+screen_panel_title = "More screen hours, more risk in communication and problem solving"
+screen_panel_callout = "Persistence at age 4 is associated with 2.68x in communication and 1.91x in problem solving per exposure level (observational association, not direct causality)."
+screen_panel_note = "Source: Takahashi et al. 2023, JAMA Pediatrics (7,097 dyads)."
+visual_overload_note = "Excessive visual stimulation in the classroom interferes with attention and learning (Fisher, Godwin & Seltman 2014, Psychological Science; Laski et al. 2015)."
+
+[[extra.jama_words_bars]]
+label = "Books and tactile material"
+value = 66.9
+display = "66,9 words/min"
+pct = 100
+tone = "blue"
+
+[[extra.jama_words_bars]]
+label = "Traditional toys"
+value = 55.9
+display = "55,9 words/min"
+pct = 84
+tone = "teal"
+
+[[extra.jama_words_bars]]
+label = "Electronic toys"
+value = 39.6
+display = "39,6 words/min"
+pct = 59
+tone = "red"
+
+[[extra.jama_screen_bars]]
+label = "< 1 hour/day (Ref.)"
+value = "1,00x"
+pct = 21
+tone = "muted"
+
+[[extra.jama_screen_bars]]
+label = "1 to < 2 hours/day"
+value = "1,61x"
+pct = 34
+tone = "amber"
+
+[[extra.jama_screen_bars]]
+label = "2 to < 4 hours/day"
+value = "2,04x"
+pct = 43
+tone = "orange"
+
+[[extra.jama_screen_bars]]
+label = "≥ 4 hours/day"
+value = "4,78x"
+pct = 100
+tone = "red"
+
+[[extra.pain_points]]
+pain = "I don't know how to take the phone away without them getting bored."
+evidence = "Takahashi et al. 2023 (JAMA Pediatrics): more screen hours are associated with lower communication and problem solving at age 4."
+solution = "Mindy Phonics offers tactile games with ES/EN voice that capture attention without a screen."
+
+[[extra.pain_points]]
+pain = "Everything breaks, bends, or stains within a week."
+evidence = "Common cards and notebooks do not withstand daily child use."
+solution = "Heirloom Quality: credit-card composite rigidity, 3–5 mm sealed edge, 100 % washable."
+
+[[extra.pain_points]]
+pain = "They get distracted right away or tire of looking at the sheets."
+evidence = "Fisher, Godwin & Seltman 2014 and Laski et al. 2015: excessive visual stimulation reduces attention."
+solution = "Real photographs on pure white and Montessori design without visual noise."
+
+[[extra.pain_points]]
+pain = "They confuse 'b' with 'd' and ask me all the time if it is right."
+evidence = "James & Engelhardt 2012 (fMRI): handwriting activates reading pathways the keyboard does not."
+solution = "Built-in control of error: the child reads the phoneme, flips the hand, and verifies with the real photo by themselves."
+
+[extra.craft_section]
+eyebrow = "Home-printing engineering"
+title = "Heirloom Quality: the triad that makes the material indestructible"
+subtitle = "Five deliverables designed to print once and use for years."
+
+[[extra.craft_triad]]
+badge = "Composite Rigidity"
+title = "Credit-Card Effect"
+specs = "Fold-Over · 120–160 g / 170–230 g matte · 200 g+ core · 125-micron / 5-mil exoskeleton"
+description = "Each sheet reaches credit-card rigidity so the child can handle it without bending."
+
+[[extra.craft_triad]]
+badge = "Hermetic Sealing"
+title = "Sealed Edge 3–5 mm"
+specs = "IP68 type · 100 % washable and disinfectable"
+description = "Sealed edges resist water, stains, and repeated use; they can be wiped with a damp cloth."
+
+[[extra.craft_triad]]
+badge = "100 % Matte Optical Precision"
+title = "Safety Ergonomics"
+specs = "True 100 % scale · zero glare · rounded corners · curved anti-tear perforation · Chicago Screw"
+description = "Print without deformation, without glare that tires the eyes, and a safe finish for small hands."
+
+[extra.science_section]
+eyebrow = "What science says"
+title = "Montessori and tactile-literacy evidence"
+subtitle = "Peer-reviewed research supporting the method."
+campbell_title = "Campbell Collaboration (Randolph et al. 2023)"
+campbell_note = "32 studies / 132,249 data points: positive effects on non-academic and academic development."
+neuro_title = "Reading with the hands"
+neuro_body = "James & Engelhardt 2012 (fMRI): handwriting activates reading pathways that the keyboard does not. Demangeon et al. 2023 (33 studies) and Lillard et al. 2021 support the Montessori approach. The distinction between cursive and print helps differentiate 'b' from 'd' through tactile tracing."
+disclaimer = "SCIENTIFIC CAUTION: the meta-analyses cited evaluate complete Montessori programs implemented in schools, not an isolated printable resource. Mindy Phonics Collection is inspired by those principles, but its specific results have not been validated in its own clinical trials."
+
+[[extra.campbell_bars]]
+group = "Non-academic"
+label = "Composite Non-academic"
+value = "+0,33"
+pct = 100
+evidence = "Randolph et al. 2023"
+tone = "teal"
+
+[[extra.campbell_bars]]
+group = "Non-academic"
+label = "Executive Function"
+value = "+0,36"
+pct = 109
+evidence = "Randolph et al. 2023"
+tone = "teal"
+
+[[extra.campbell_bars]]
+group = "Non-academic"
+label = "Creativity"
+value = "+0,26"
+pct = 79
+evidence = "Randolph et al. 2023"
+tone = "teal"
+
+[[extra.campbell_bars]]
+group = "Non-academic"
+label = "Social Skills"
+value = "+0,23"
+pct = 70
+evidence = "Randolph et al. 2023"
+tone = "teal"
+
+[[extra.campbell_bars]]
+group = "Academic"
+label = "Composite Academic"
+value = "+0,24"
+pct = 73
+evidence = "Randolph et al. 2023"
+tone = "blue"
+
+[[extra.campbell_bars]]
+group = "Academic"
+label = "General Academic Ability"
+value = "+0,26"
+pct = 79
+evidence = "Randolph et al. 2023"
+tone = "blue"
+
+[[extra.campbell_bars]]
+group = "Academic"
+label = "Mathematics"
+value = "+0,22"
+pct = 67
+evidence = "Randolph et al. 2023"
+tone = "blue"
+
+[[extra.campbell_bars]]
+group = "Academic"
+label = "Language"
+value = "+0,17"
+pct = 52
+evidence = "Randolph et al. 2023"
+tone = "blue"
+
+[[extra.science_cards]]
+source = "Lillard et al. 2017 — Frontiers in Psychology (n=141)"
+title = "Income gap reduced by half"
+metric_a_label = "Low-income children"
+metric_a_val = "r = 0,23"
+metric_a_pct = 50
+metric_b_label = "High-income children"
+metric_b_val = "r = 0,46"
+metric_b_pct = 100
+badge = "Equity"
+summary = "Montessori education halved the achievement gap associated with family income."
+
+[[extra.science_cards]]
+source = "Lillard & Else-Quest 2006 — Science"
+title = "Theory of Mind at age 5"
+metric_a_label = "Montessori"
+metric_a_val = "80 %"
+metric_a_pct = 100
+metric_b_label = "Control"
+metric_b_val = "50 %"
+metric_b_pct = 63
+badge = "Social cognition"
+summary = "Montessori children outperformed the control group in understanding others' minds at age 5."
+
+[extra.alumni_section]
+eyebrow = "Montessori leaves a mark"
+title = "Who learned with the Montessori method"
+subtitle = "Public figures whose childhood took place in Montessori or Montessori-inspired environments."
+destacado_title = "Gabriel García Márquez — Nobel Prize in Literature 1982"
+destacado_cita = "«I know I learned my first letters in a Montessori school. That methodology taught me to observe.»"
+destacado_anecdotica = "García Márquez remembered learning consonant sounds tactilely and devouring One Thousand and One Nights as a child, seeds of his later imagination."
+allies_title = "Method allies"
+allies_note = "Pioneers who supported or sent their children to Montessori schools."
+closing_reflection = "Mindy does not promise to turn your child into a Nobel laureate, but it offers the same starting point: learn with the hands, self-correct without fear, and discover the pleasure of reading."
+
+[[extra.alumni_verified]]
+name = "Larry Page and Sergey Brin"
+role = "Google co-founders"
+detail = "Attended Montessori schools; credit the method with their ability to question and explore."
+
+[[extra.alumni_verified]]
+name = "Jeff Bezos"
+role = "Amazon founder"
+detail = "Spent his childhood in a Montessori environment that fostered his autonomy and curiosity."
+
+[[extra.alumni_verified]]
+name = "Stephen Curry"
+role = "NBA player"
+detail = "Attended a Montessori preschool; his family highlights the discipline and focus it instilled."
+
+[[extra.alumni_verified]]
+name = "Anne Frank"
+role = "Writer"
+detail = "Attended a Montessori school in Amsterdam before writing her famous diary."
+
+[[extra.alumni_verified]]
+name = "Will Wright"
+role = "Creator of The Sims"
+detail = "Montessori taught him to learn by discovery, the basis of his simulation video games."
+
+[[extra.alumni_verified]]
+name = "Taylor Swift"
+role = "Singer and songwriter"
+detail = "Attended a Montessori school in her early years of study."
+
+[[extra.alumni_verified]]
+name = "Julia Child and Katharine Graham"
+role = "Chef and Washington Post editor"
+detail = "Both trained in Montessori; both cite the method as the origin of their independence and rigor."
+
+[[extra.alumni_allies]]
+name = "Alexander Graham Bell and Mabel Bell"
+note = "Founded and supported Montessori schools in the United States."
+
+[[extra.alumni_allies]]
+name = "Thomas Edison"
+note = "Public defender of the Montessori method for early childhood education."
+
+[[extra.alumni_allies]]
+name = "Jean Piaget"
+note = "Developmental psychologist whose theories align with Montessori sensory learning."
+
+[[extra.alumni_allies]]
+name = "Erik Erikson"
+note = "Psychoanalyst who recognized the value of the method in the development of childhood autonomy."
+
+[extra.audience_section]
+eyebrow = "Who is Mindy Phonics for"
+title = "Two paths, one method"
+
+[[extra.audience_tracks]]
+icon = "👨‍👩‍👧‍👦"
+audience = "Mothers and Fathers"
+headline = "Teach reading at home with the Montessori method"
+points = ["Material ready to print and use today.", "Control of error: your child self-corrects without frustration.", "Heirloom Quality for years of family use."]
+quote = "«I printed it once and my daughter has used it since age 3.»"
+
+[[extra.audience_tracks]]
+icon = "🏫"
+audience = "Teachers, Preschools, and Therapists"
+headline = "Tactile resource for classrooms and clinics"
+points = ["30 posters and cards for group and individual work.", "School license available for institutions.", "Compatible with speech-language and psychopedagogical intervention."]
+quote = "«I use it in my sessions and the children ask for more.»"
+
+[extra.language_comparison]
+eyebrow = "ES / EN"
+title = "Same quality, two languages"
+subtitle = "Choose the edition spoken in your child's home."
+cta_url = "/en/montessori/coleccion-mindy/"
+cta_label = "View the Spanish edition"
+
+[[extra.language_comparison_rows]]
+product = "Phonics Hands Fold-Over"
+es_spec = "28 manos dobles A–Z con Ñ, imprenta y cursiva escolar"
+en_spec = "30 double hands Pink/Blue/Green series, print and school cursive"
+shared = "Chicago Screw · curved anti-tear perforation · control of error"
+
+[[extra.language_comparison_rows]]
+product = "Phonics Deck"
+es_spec = "147 fichas vocabulario + 2 comodines Mindy"
+en_spec = "140 cards + 15 Heart Words"
+shared = "Control of error · Infinite Pattern back · memory games"
+
+[[extra.language_comparison_rows]]
+product = "Giant Posters"
+es_spec = "147 láminas A3 + 294 hojas Mosaico A4"
+en_spec = "30 anchor posters + mosaic A4/Tabloid"
+shared = "1 cm overlap · paint-safe mounting · 300 DPI"
 
 [[extra.faqs]]
-question = "Is this a physical shipped box or a digital download?"
-answer = "It is a 100% digital high-resolution (300 DPI) printable PDF ecosystem. There is no physical shipping—immediately after completing checkout on Hotmart, you receive instant email access to download and print all 5 deliverables at home or at a local print shop."
+question = "Is it more expensive than other printable cards?"
+answer = "You are not comparing a loose PDF with a 5-in-1 ecosystem: 30 phonics hands, a 30-spread book, 30 posters, a 140-card deck, and a 25-page manual, all in Heirloom Quality, for $21 USD."
 
 [[extra.faqs]]
-question = "Can I print the Giant Posters on a standard home A4/Letter printer?"
-answer = "Yes! Alongside all 147 native A3 posters, you receive the 294-page A4 Mosaic edition engineered with a 1 cm smart-overlap seam so you can print and join large wall posters cleanly at home."
+question = "Can I download for free and print at home?"
+answer = "Yes, we offer a free 5-page A4 sample. The complete edition is paid because it includes all deliverables with Heirloom Quality specifications and access to the interactive ES/EN lab."
 
 [[extra.faqs]]
-question = "Can teachers, therapists, or bilingual classrooms use this kit?"
-answer = "The standard $21 USD purchase covers personal family use at home or one-on-one tutoring/therapy sessions. For school-wide distribution or classroom sets for multiple students, please contact us via About PepaGold to arrange a classroom license."
+question = "My child does not attend a Montessori school."
+answer = "Not necessary. Mindy Phonics is designed for home use with no prior experience; the control of error built in lets the child learn autonomously."
 
 [[extra.faqs]]
-question = "What if it isn't the right fit for my family?"
-answer = "You are backed by Hotmart's unconditional 7-day refund guarantee. Request a 100% refund directly from Hotmart within 7 days with no questions asked."
+question = "My child is very restless and breaks everything."
+answer = "The materials have credit-card composite rigidity, a 3–5 mm sealed edge, and rounded corners: made to withstand real use by a young child."
+
+[[extra.faqs]]
+question = "From what age and until when is it used?"
+answer = "Ages 3 to 7, at each child's own pace: from phoneme recognition to fluent reading and cursive writing."
+
+[[extra.faqs]]
+question = "How is delivery and the guarantee?"
+answer = "It is a 300 DPI digital PDF (A4/A3) that you receive immediately via Hotmart, converted automatically to your local currency. You have an unconditional 7-day guarantee with a 100 % refund."
 +++
