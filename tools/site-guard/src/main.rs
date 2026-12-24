@@ -227,7 +227,7 @@ fn enrich_multilingual_sitemap(project_root: &Path, public_dir: &Path) -> Result
     images.insert(
         format!("{base_url}/en/montessori/coleccion-mindy/practicar/"),
         (
-            format!("{base_url}/img/coleccion-mindy/en/pack-mockup.webp"),
+            "https://res.cloudinary.com/pjp2thpt/image/upload/v1798070060/1.jpg".to_string(),
             "Mindy Montessori Phonics Lab — 30 Foldable Phonics Hands, Mosaics & Reading Flashcards".to_string(),
         ),
     );

@@ -40,18 +40,23 @@
 {% elif page and page.extra and page.extra.cover_image %}
   {% set _og_img = page.extra.cover_image %}
 {% endif %}
+{% if "https://" in _og_img or "http://" in _og_img %}
+  {% set _og_img_abs = _og_img %}
+{% else %}
+  {% set _og_img_abs = config.base_url ~ _og_img %}
+{% endif %}
 <meta property="og:site_name" content="PepaGold Ebooks">
 <meta property="og:type" content="{% if section and section.extra and section.extra.book_id %}product{% else %}website{% endif %}">
 <meta property="og:url" content="{{ _canonical }}">
 <meta property="og:title" content="{{ _title | default(value=config.title) | trim }}">
 <meta property="og:description" content="{{ _meta_desc | trim }}">
-<meta property="og:image" content="{{ config.base_url }}{{ _og_img }}">
+<meta property="og:image" content="{{ _og_img_abs }}">
 <meta property="og:locale" content="{% if _lang == 'en' %}en_US{% else %}es_AR{% endif %}">
 <meta property="og:locale:alternate" content="{% if _lang == 'en' %}es_AR{% else %}en_US{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ _title | default(value=config.title) | trim }}">
 <meta name="twitter:description" content="{{ _meta_desc | trim }}">
-<meta name="twitter:image" content="{{ config.base_url }}{{ _og_img }}">
+<meta name="twitter:image" content="{{ _og_img_abs }}">
 
 {# hreflang ES <-> EN + x-default (Google Search Console) #}
 {% if page and page.extra and page.extra.story_id and catalog.translation_map.stories %}

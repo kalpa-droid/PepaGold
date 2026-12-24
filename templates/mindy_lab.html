@@ -347,7 +347,7 @@
   <section class="reader-footer-cta mindy-end-section">
     <div class="end-buy-card">
       <a href="{{ _buy_url }}" class="end-buy-pack" data-pg-origin="mindy-lab-end">
-        <img src="/img/coleccion-mindy/{{ _lang }}/pack-mockup.webp" alt="{% if _lang == 'en' %}Mindy Montessori Phonics Collection{% else %}Colección Mindy Completa{% endif %}" width="168" height="168" loading="lazy">
+        <img src="{% if _lang == 'en' %}https://res.cloudinary.com/pjp2thpt/image/upload/v1798070060/1.jpg{% else %}/img/coleccion-mindy/es/pack-mockup.webp{% endif %}" alt="{% if _lang == 'en' %}Mindy Montessori Phonics Collection{% else %}Colección Mindy Completa{% endif %}" width="168" height="168" loading="lazy">
       </a>
       <div class="end-buy-copy">
         <span class="end-buy-eyebrow">{% if _lang == "en" %}Take this method from screen to real tactile paper{% else %}Lleva este método de la pantalla al papel táctil real{% endif %}</span>

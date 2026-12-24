@@ -149,7 +149,11 @@ fn jsonld_book(
         "@type": "Book",
         "name": fm.title,
         "url": format!("{}{}", base_url, book_url_rel),
-        "image": format!("{}{}", base_url, fm.extra.pack_mockup_image),
+        "image": if fm.extra.pack_mockup_image.starts_with("https://") {
+            fm.extra.pack_mockup_image.clone()
+        } else {
+            format!("{}{}", base_url, fm.extra.pack_mockup_image)
+        },
         "description": fm.extra.ai_summary,
         "author": {
             "@type": "Person",
@@ -211,7 +215,11 @@ fn jsonld_product_offer(
         "@type": "Product",
         "name": fm.title,
         "sku": fm.extra.book_id,
-        "image": format!("{}{}", base_url, fm.extra.pack_mockup_image),
+        "image": if fm.extra.pack_mockup_image.starts_with("https://") {
+            fm.extra.pack_mockup_image.clone()
+        } else {
+            format!("{}{}", base_url, fm.extra.pack_mockup_image)
+        },
         "description": fm.extra.ai_summary,
         "brand": {
             "@type": "Brand",

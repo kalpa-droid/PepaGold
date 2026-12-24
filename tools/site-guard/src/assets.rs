@@ -41,6 +41,9 @@ pub fn verify_book_assets(
     ];
 
     for (field, path_str) in paths_to_check {
+        if path_str.starts_with("https://") {
+            continue;
+        }
         let clean_path = path_str.strip_prefix('/').unwrap_or(path_str);
         let full_path = static_dir.join(clean_path);
         if !full_path.exists() {
