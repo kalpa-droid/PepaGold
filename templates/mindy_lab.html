@@ -80,6 +80,14 @@
     <div class="mindy-stage-card manos-clean-stage">
       <div class="manos-stage-head">
         <div class="manos-letter-display" id="en-hand-header"></div>
+        <button type="button" class="mindy-fs-btn" data-mindy-fs title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}" aria-pressed="false">
+          <svg class="mindy-fs-icon-enter" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+          <svg class="mindy-fs-icon-exit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+          </svg>
+        </button>
       </div>
 
       <div class="manos-canvas-stage">
@@ -114,9 +122,19 @@
             <button type="button" class="mc-btn" data-mem-pairs="8">16</button>
           </div>
         </div>
-        <div class="game-stats">
-          <span class="gstat" id="en-mem-pairs-stat">0 / 6</span>
-          <span class="gstat" id="en-mem-moves-stat">0 turns</span>
+        <div class="game-bar-right">
+          <button type="button" class="mindy-fs-btn" data-mindy-fs title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}" aria-pressed="false">
+            <svg class="mindy-fs-icon-enter" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <svg class="mindy-fs-icon-exit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+            </svg>
+          </button>
+          <div class="game-stats">
+            <span class="gstat" id="en-mem-pairs-stat">0 / 6</span>
+            <span class="gstat" id="en-mem-moves-stat">0 turns</span>
+          </div>
         </div>
       </div>
 
@@ -140,8 +158,18 @@
           <button type="button" class="btn-solid btn-sm" id="en-fam-random">🎲 Random family</button>
         </div>
         <div class="game-bar-center" id="en-fam-target-wrap"></div>
-        <div class="game-stats">
-          <span class="gstat" id="en-fam-progress">0 / 5</span>
+        <div class="game-bar-right">
+          <button type="button" class="mindy-fs-btn" data-mindy-fs title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}" aria-pressed="false">
+            <svg class="mindy-fs-icon-enter" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <svg class="mindy-fs-icon-exit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+            </svg>
+          </button>
+          <div class="game-stats">
+            <span class="gstat" id="en-fam-progress">0 / 5</span>
+          </div>
         </div>
       </div>
 
@@ -169,8 +197,18 @@
         <div class="game-bar-controls">
           <button type="button" class="btn-ghost btn-sm" id="en-deck-shuffle">🔀 Shuffle</button>
         </div>
-        <div class="game-stats">
-          <span class="gstat" id="en-deck-counter">1 / 140</span>
+        <div class="game-bar-right">
+          <button type="button" class="mindy-fs-btn" data-mindy-fs title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}" aria-pressed="false">
+            <svg class="mindy-fs-icon-enter" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <svg class="mindy-fs-icon-exit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+            </svg>
+          </button>
+          <div class="game-stats">
+            <span class="gstat" id="en-deck-counter">1 / 140</span>
+          </div>
         </div>
       </div>
 
@@ -221,6 +259,14 @@
     <div class="mindy-stage-card manos-clean-stage">
       <div class="manos-stage-head">
         <div class="manos-letter-display" id="manos-letter-display"></div>
+        <button type="button" class="mindy-fs-btn" data-mindy-fs title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}" aria-pressed="false">
+          <svg class="mindy-fs-icon-enter" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+          <svg class="mindy-fs-icon-exit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+          </svg>
+        </button>
       </div>
 
       <div class="manos-canvas-stage">
@@ -259,9 +305,19 @@
             <button type="button" class="mc-btn" data-mem-pairs="8">16</button>
           </div>
         </div>
-        <div class="game-stats">
-          <span class="gstat" id="mem-pairs-stat">0 / 6</span>
-          <span class="gstat" id="mem-moves-stat">0 intentos</span>
+        <div class="game-bar-right">
+          <button type="button" class="mindy-fs-btn" data-mindy-fs title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}" aria-pressed="false">
+            <svg class="mindy-fs-icon-enter" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <svg class="mindy-fs-icon-exit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+            </svg>
+          </button>
+          <div class="game-stats">
+            <span class="gstat" id="mem-pairs-stat">0 / 6</span>
+            <span class="gstat" id="mem-moves-stat">0 intentos</span>
+          </div>
         </div>
       </div>
 
@@ -282,8 +338,18 @@
         <div class="game-bar-center">
           <div class="dedos-palm" id="dedos-palm" role="button" tabindex="0" aria-label="Toca para escuchar el sonido de la letra"></div>
         </div>
-        <div class="game-stats">
-          <span class="gstat" id="dedos-progress-stat">0 / 5</span>
+        <div class="game-bar-right">
+          <button type="button" class="mindy-fs-btn" data-mindy-fs title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}" aria-pressed="false">
+            <svg class="mindy-fs-icon-enter" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <svg class="mindy-fs-icon-exit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+            </svg>
+          </button>
+          <div class="game-stats">
+            <span class="gstat" id="dedos-progress-stat">0 / 5</span>
+          </div>
         </div>
       </div>
 
@@ -302,8 +368,18 @@
         <div class="game-bar-controls">
           <button type="button" class="btn-ghost btn-sm" id="mural-shuffle">🔀 Mezclar</button>
         </div>
-        <div class="game-stats">
-          <span class="gstat" id="mural-counter">1 / 147</span>
+        <div class="game-bar-right">
+          <button type="button" class="mindy-fs-btn" data-mindy-fs title="{{ ui.app.fullscreen_btn }}" aria-label="{{ ui.app.fullscreen_btn }}" aria-pressed="false">
+            <svg class="mindy-fs-icon-enter" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <svg class="mindy-fs-icon-exit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+            </svg>
+          </button>
+          <div class="game-stats">
+            <span class="gstat" id="mural-counter">1 / 147</span>
+          </div>
         </div>
       </div>
 

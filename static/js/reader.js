@@ -69,39 +69,39 @@
 
   // 3. Fullscreen Zen Reader Mode (hides topbar & chrome; horizontal page + text only)
   var fsBtn = document.getElementById("fullscreen-toggle");
-  var fsExitBtn = document.createElement("button");
-  fsExitBtn.type = "button";
-  fsExitBtn.className = "zen-fs-exit";
-  fsExitBtn.setAttribute("aria-label", document.body.getAttribute("data-lang") === "en" ? "Exit fullscreen" : "Salir de pantalla completa");
-  fsExitBtn.innerHTML = "✕";
-  fsExitBtn.hidden = true;
-  document.body.appendChild(fsExitBtn);
-
-  function setFullscreenState(active) {
-    document.body.classList.toggle("is-fullscreen", active);
-    fsExitBtn.hidden = !active;
-    if (fsBtn) fsBtn.setAttribute("aria-pressed", active ? "true" : "false");
-    // Let Three.js PopUpBookEngine recalculate aspect & camera immediately
-    window.setTimeout(function () {
-      window.dispatchEvent(new Event("resize"));
-    }, 60);
-  }
-
-  function enterZenFullscreen() {
-    setFullscreenState(true);
-    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(function () {});
-    }
-  }
-
-  function exitZenFullscreen() {
-    if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(function () {});
-    }
-    setFullscreenState(false);
-  }
-
   if (fsBtn) {
+    var fsExitBtn = document.createElement("button");
+    fsExitBtn.type = "button";
+    fsExitBtn.className = "zen-fs-exit";
+    fsExitBtn.setAttribute("aria-label", document.body.getAttribute("data-lang") === "en" ? "Exit fullscreen" : "Salir de pantalla completa");
+    fsExitBtn.innerHTML = "✕";
+    fsExitBtn.hidden = true;
+    document.body.appendChild(fsExitBtn);
+
+    function setFullscreenState(active) {
+      document.body.classList.toggle("is-fullscreen", active);
+      fsExitBtn.hidden = !active;
+      fsBtn.setAttribute("aria-pressed", active ? "true" : "false");
+      // Let Three.js PopUpBookEngine recalculate aspect & camera immediately
+      window.setTimeout(function () {
+        window.dispatchEvent(new Event("resize"));
+      }, 60);
+    }
+
+    function enterZenFullscreen() {
+      setFullscreenState(true);
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      }
+    }
+
+    function exitZenFullscreen() {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+      setFullscreenState(false);
+    }
+
     fsBtn.addEventListener("click", function () {
       if (document.body.classList.contains("is-fullscreen") || document.fullscreenElement) {
         exitZenFullscreen();
@@ -109,16 +109,69 @@
         enterZenFullscreen();
       }
     });
+    fsExitBtn.addEventListener("click", exitZenFullscreen);
+    document.addEventListener("fullscreenchange", function () {
+      if (document.body.classList.contains("is-mindy-fullscreen")) return;
+      setFullscreenState(!!document.fullscreenElement);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("is-fullscreen")) {
+        exitZenFullscreen();
+      }
+    });
   }
-  fsExitBtn.addEventListener("click", exitZenFullscreen);
-  document.addEventListener("fullscreenchange", function () {
-    setFullscreenState(!!document.fullscreenElement);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && document.body.classList.contains("is-fullscreen")) {
-      exitZenFullscreen();
+
+  // 3b. Mindy Interactive Lab Fullscreen Mode (active activity + its selector bar only)
+  var mindyShell = document.getElementById("mindy-lab");
+  var mindyFsBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mindy-fs]"));
+  if (mindyShell && mindyFsBtns.length) {
+    var mindyIsEn = document.body.getAttribute("data-lang") === "en";
+    var mindyEnterLabel = mindyIsEn ? "Fullscreen" : "Pantalla completa";
+    var mindyExitLabel = mindyIsEn ? "Exit fullscreen" : "Salir de pantalla completa";
+
+    function syncMindyFsButtons(active) {
+      document.body.classList.toggle("is-mindy-fullscreen", active);
+      mindyFsBtns.forEach(function (btn) {
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.setAttribute("title", active ? mindyExitLabel : mindyEnterLabel);
+        btn.setAttribute("aria-label", active ? mindyExitLabel : mindyEnterLabel);
+      });
     }
-  });
+
+    function enterMindyFullscreen() {
+      syncMindyFsButtons(true);
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function exitMindyFullscreen() {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+      syncMindyFsButtons(false);
+    }
+
+    mindyFsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (document.body.classList.contains("is-mindy-fullscreen") || document.fullscreenElement) {
+          exitMindyFullscreen();
+        } else {
+          enterMindyFullscreen();
+        }
+      });
+    });
+    document.addEventListener("fullscreenchange", function () {
+      syncMindyFsButtons(!!document.fullscreenElement);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("is-mindy-fullscreen")) {
+        exitMindyFullscreen();
+      }
+    });
+  }
 
   // 4. Story Audio Player + MediaSession API
   var audio = document.getElementById("story-audio");

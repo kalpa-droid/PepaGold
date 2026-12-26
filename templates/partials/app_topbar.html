@@ -6,6 +6,8 @@
 {% set_global _active_book_id = "el-regalo-de-la-vida" %}
 {% set_global _active_story_id = false %}
 {% set_global _is_checkout = false %}
+{% set_global _is_mindy_lab = false %}
+{% set _mindy_lab_url = "/en/montessori/coleccion-mindy/practicar/" if _lang == "en" else "/montessori/coleccion-mindy/practicar/" %}
 
 {% if section and section.extra and section.extra.book_id %}
   {% set_global _active_book_id = section.extra.book_id %}
@@ -13,6 +15,7 @@
 {% elif page and page.extra and page.extra.interactive_lab %}
   {% set_global _active_book_id = page.extra.book_id | default(value="coleccion-mindy") %}
   {% set_global _is_checkout = false %}
+  {% set_global _is_mindy_lab = true %}
 {% elif page and page.extra and page.extra.story_id %}
   {% set_global _active_book_id = page.extra.book_id %}
   {% set_global _active_story_id = page.extra.story_id %}
@@ -99,6 +102,19 @@
         <path d="m6 9 6 6 6-6"/>
       </svg>
     </button>
+    <a href="{{ _mindy_lab_url }}"
+       class="topbar-pill topbar-mindy{% if _is_mindy_lab %} is-active{% endif %}"
+       {% if _is_mindy_lab %}aria-current="page"{% endif %}
+       title="{% if _lang == 'en' %}Mindy — Interactive games{% else %}Mindy — Juegos interactivos{% endif %}"
+       aria-label="{% if _lang == 'en' %}Mindy — Interactive games{% else %}Mindy — Juegos interactivos{% endif %}"
+       data-pg-origin="topbar-mindy">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/>
+        <line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/>
+        <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+      </svg>
+      <span>Mindy</span>
+    </a>
   </div>
 
   <div class="topbar-right">
